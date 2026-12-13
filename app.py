@@ -24,11 +24,11 @@ def details(row):
     st.caption(
         f"{row['provider']} · retrieved {row['retrieved']} · {row['availability']}"
     )
-    price_label = (
-        "Published price snapshot"
-        if row["price_status"] == "published" and row["kind"] in {"flight", "hotel"}
-        else row["price_status"]
-    )
+    price_label = row["price_status"]
+    if row["kind"] == "flight":
+        price_label = "Fare found at search time"
+    elif price_label == "published":
+        price_label = "Published price snapshot"
     st.write(
         f"{price_label} · "
         + (
@@ -44,6 +44,8 @@ def details(row):
             and row["kind"] == "flight"
             else "View source"
         )
+        if row["provider"] == "Kiwi.com":
+            label = "View fare on Kiwi.com"
         st.markdown(
             f"[{label}](<"
             + row["source"].replace(">", "%3E").replace("<", "%3C")
@@ -83,11 +85,26 @@ def results(report):
         for assumption in trip["assumptions"]:
             st.caption("Assumption · " + assumption)
         st.metric(
-            "Partial total for the party",
+            "Incomplete party subtotal"
+            if selected["total_status"] == "incomplete"
+            else "Partial total for the party",
             f"{selected['currency']} {selected['known_total']}"
             if selected["known_total"] is not None
             else "No verified prices",
         )
+        tickets = list(
+            dict.fromkeys(
+                item["evidence"]
+                for item in selected["items"]
+                if item["kind"] == "flight"
+            )
+        )
+        for ref in tickets:
+            row = evidence[ref]
+            separate = len(tickets) > 1 or row["details"].get("ticket") == "separate"
+            label = "Separate ticket" if separate else "Flight fare"
+            st.write(f"**{label} {ref} · {row['name']}**")
+            details(row)
         for problem in selected["issues"]:
             st.error(problem)
         last_day = None
@@ -98,7 +115,9 @@ def results(report):
                 last_day = day
             with st.expander(item["start"][11:16] + " · " + item["name"]):
                 st.write(f"{item['start']} → {item['end']} · {item['timing']} times")
-                if item["evidence"]:
+                if item["kind"] == "flight":
+                    st.caption(f"Included in ticket {item['evidence']} above")
+                elif item["evidence"]:
                     details(evidence[item["evidence"]])
         if selected["gaps"]:
             with st.expander("Unresolved trip details", expanded=True):
@@ -115,7 +134,13 @@ def results(report):
             st.write(row["name"])
             details(row)
     with st.expander("travelAGENT research activity"):
-        st.caption(report["model"] + " · " + str(report["api_mode"]))
+        st.caption(
+            report["provider"]
+            + " · "
+            + report["model"]
+            + " · "
+            + str(report["api_mode"])
+        )
         st.json(report["trace"], expanded=False)
 
 
@@ -129,22 +154,6 @@ with st.sidebar:
         st.session_state.pop("conversation", None)
         st.session_state["turns"] = []
         st.rerun()
-    if st.button("Load available models"):
-        try:
-            response = httpx.get(api + "/models", timeout=30)
-            response.raise_for_status()
-            st.session_state["models"] = response.json()["models"]
-        except httpx.HTTPError:
-            st.warning(
-                "travelAGENT couldn't load the model list. Enter a model ID or use the server default."
-            )
-    model = st.selectbox(
-        "Planning model",
-        st.session_state.get("models", []),
-        index=None,
-        accept_new_options=True,
-        placeholder="Server default",
-    )
 for prompt, report in st.session_state.setdefault("turns", []):
     st.chat_message("user").write(prompt)
     with st.chat_message("travelAGENT", avatar=mark):
@@ -156,7 +165,6 @@ if prompt := st.chat_input("Where would you like to go?"):
             body = {
                 "prompt": prompt,
                 "conversation": st.session_state.get("conversation"),
-                "model": model,
             }
             with st.status(
                 "travelAGENT is researching your trip", expanded=True

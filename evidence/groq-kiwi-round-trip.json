@@ -1,0 +1,210 @@
+{
+  "model_provider": "groq",
+  "ui": "Streamlit AppTest \u2192 FastAPI /plan/stream",
+  "configured_credentials": [
+    "GROQ_API_KEY"
+  ],
+  "steps": [
+    {
+      "tool": "model",
+      "state": "reasoning"
+    },
+    {
+      "tool": "model",
+      "state": "reasoning"
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded"
+    },
+    {
+      "tool": "model",
+      "state": "reasoning"
+    },
+    {
+      "tool": "search_flights",
+      "state": "started"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned"
+    },
+    {
+      "tool": "model",
+      "state": "reasoning"
+    },
+    {
+      "tool": "finish",
+      "state": "validating"
+    }
+  ],
+  "provider_endpoint": "https://mcp.kiwi.com",
+  "model": "openai/gpt-oss-20b",
+  "transport": "chat",
+  "provider": "Kiwi.com live MCP",
+  "prompt": "Search round-trip flights only for 2 adults from STN to DUB departing 2027-03-16 returning 2027-03-19. Exact airport codes. USD. Select the cheapest offer. No hotels or other research.",
+  "flight_events": [
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "STN",
+            "destination": "DUB",
+            "departure_date": "2027-03-16"
+          },
+          {
+            "origin": "DUB",
+            "destination": "STN",
+            "departure_date": "2027-03-19"
+          }
+        ],
+        "adults": 2
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "fares": {
+        "E1": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "186.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-16T17:00:00+00:00",
+              "end": "2027-03-16T18:20:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-03-19T20:40:00+00:00",
+              "end": "2027-03-19T22:00:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E2": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "187.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-16T17:00:00+00:00",
+              "end": "2027-03-16T18:20:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-03-19T06:45:00+00:00",
+              "end": "2027-03-19T08:05:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E3": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "190.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-16T17:00:00+00:00",
+              "end": "2027-03-16T18:20:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-03-19T10:45:00+00:00",
+              "end": "2027-03-19T12:05:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E4": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "215.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-16T17:00:00+00:00",
+              "end": "2027-03-16T18:20:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-03-19T21:55:00+00:00",
+              "end": "2027-03-19T23:15:00+00:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    }
+  ],
+  "ledger": [
+    {
+      "evidence": "E1",
+      "item": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+      "amount": "186.0",
+      "currency": "USD",
+      "basis": "party total",
+      "status": "published",
+      "converted_party_cost": "186.0",
+      "exchange_source": null
+    }
+  ],
+  "metric": {
+    "label": "Partial total for the party",
+    "value": "USD 186.00"
+  },
+  "display": "Fare found at search time \u00b7 USD 186.0 (party total)",
+  "lookup_utc": "2026-12-13T22:03:52.683749Z",
+  "provider_response_excerpt": {
+    "passengers": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0
+    },
+    "currency": "USD",
+    "resultsCount": 15,
+    "itinerary": {
+      "price": 186.0,
+      "priceFormatted": "186 USD",
+      "tripType": "return",
+      "outbound": {
+        "from": "STN",
+        "to": "DUB",
+        "departureTime": "2027-03-16T17:00:00",
+        "arrivalTime": "2027-03-16T18:20:00"
+      },
+      "inbound": {
+        "from": "DUB",
+        "to": "STN",
+        "departureTime": "2027-03-19T20:40:00",
+        "arrivalTime": "2027-03-19T22:00:00"
+      }
+    }
+  },
+  "source_link": "https://kiwi.com/u/8y8ypcjt7v",
+  "seller_host": "kiwi.com",
+  "segments": [
+    "FR293",
+    "FR294"
+  ]
+}

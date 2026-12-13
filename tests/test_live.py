@@ -96,13 +96,56 @@ def test_provider(name, args, key, monkeypatch):
     if key and not os.getenv(key):
         pytest.skip("Missing " + key)
     if key == "DUFFEL_ACCESS_TOKEN":
+        monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
         monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
     with httpx.Client(timeout=25) as http:
         rows = getattr(Providers(http), name)(args)
         assert rows and all(row.retrieved for row in rows)
 
 
+def test_groq_flight_loop(monkeypatch):
+    if not os.getenv("GROQ_API_KEY"):
+        pytest.skip("Missing GROQ_API_KEY")
+    for name in (
+        "OPENAI_API_KEY",
+        "SERPAPI_API_KEY",
+        "DUFFEL_ACCESS_TOKEN",
+        "GOOGLE_MAPS_API_KEY",
+        "TRAVEL_LLM_PROVIDER",
+        "GROQ_MODEL",
+        "TRAVEL_FLIGHT_PROVIDER",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    start = date.today() + timedelta(days=65)
+    end = start + timedelta(days=4)
+    report = plan(
+        Submission(
+            prompt=(
+                f"Search round-trip flights only for 2 adults from STN to DUB departing {start} "
+                f"returning {end}. Exact airports. Select one offer in USD. No other research."
+            )
+        )
+    )
+    assert report["provider"] == "groq" and report["model"] == "openai/gpt-oss-20b"
+    assert report["api_mode"] == "chat"
+    assert any(
+        e["tool"] == "search_flights" and e.get("actor") == "model"
+        for e in report["trace"]
+    )
+    assert any(
+        e["tool"] == "finish" and e["state"] == "validating" for e in report["trace"]
+    )
+    selected = report["selected"]
+    assert len(selected["costs"]) == 1
+    cost = selected["costs"][0]
+    offer = report["evidence"][cost["evidence"]]
+    assert offer["provider"] == "Kiwi.com" and offer["details"]["adults"] == 2
+    assert len(offer["details"]["slices"]) == 2
+    assert cost["converted_party_cost"] == offer["amount"]
+
+
 def test_serpapi_round_trip_without_duffel(monkeypatch):
+    monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "serpapi")
     if not os.getenv("SERPAPI_API_KEY"):
         pytest.skip("Missing SERPAPI_API_KEY")
     monkeypatch.delenv("DUFFEL_ACCESS_TOKEN", raising=False)
@@ -130,7 +173,10 @@ def test_serpapi_round_trip_without_duffel(monkeypatch):
     "scenario,model",
     [("A", "gpt-4.1-mini"), ("B", "gpt-4o-mini"), ("C", "gpt-4.1-mini")],
 )
-def test_journey(scenario, model):
+def test_journey(scenario, model, monkeypatch):
+    if not os.getenv("OPENAI_API_KEY"):
+        pytest.skip("Optional OpenAI journey requires OPENAI_API_KEY")
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
     report = plan(Submission(prompt=SCENARIOS[scenario], model=model))
     if folder := os.getenv("TRAVEL_LIVE_REPORT_DIR"):
         path = Path(folder)
@@ -177,6 +223,9 @@ def test_journey(scenario, model):
 
 
 def test_text_orchestration_and_missing_dates(monkeypatch):
+    if not os.getenv("OPENAI_API_KEY"):
+        pytest.skip("OpenAI JSON mode requires OPENAI_API_KEY")
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_MODE", "chat-json")
     report = plan(
         Submission(prompt="Plan my trip from Boston to Lisbon.", model="gpt-4o-mini")
@@ -185,6 +234,9 @@ def test_text_orchestration_and_missing_dates(monkeypatch):
 
 
 def test_text_model_calls_geocoder(monkeypatch):
+    if not os.getenv("OPENAI_API_KEY"):
+        pytest.skip("OpenAI JSON mode requires OPENAI_API_KEY")
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
     from travel.llm import Dialogue, client
 
     monkeypatch.setenv("OPENAI_API_MODE", "chat-json")

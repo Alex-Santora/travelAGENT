@@ -18,26 +18,82 @@ class Actions(Model):
     actions: list[Action] = Field(min_length=1, max_length=8)
 
 
+def provider():
+    return os.getenv("TRAVEL_LLM_PROVIDER", "groq").strip().lower()
+
+
+def default_model():
+    if provider() == "groq":
+        return os.getenv("GROQ_MODEL") or "openai/gpt-oss-20b"
+    if provider() == "ollama":
+        return os.getenv("OLLAMA_MODEL")
+    return os.getenv("OPENAI_MODEL") or "gpt-4.1-mini"
+
+
 def client():
-    if os.getenv("TRAVEL_LLM_PROVIDER", "openai") == "ollama":
+    if provider() == "groq":
+        key = os.getenv("GROQ_API_KEY", "").strip()
+        if not key:
+            raise ValueError("The server is missing its Groq configuration.")
+        return OpenAI(
+            api_key=key,
+            base_url="https://api.groq.com/openai/v1",
+            timeout=65,
+            max_retries=1,
+        )
+    if provider() == "ollama":
         return OpenAI(
             api_key="ollama",
             base_url="http://127.0.0.1:11434/v1",
             timeout=65,
             max_retries=1,
         )
+    if provider() != "openai":
+        raise ValueError("Unknown TRAVEL_LLM_PROVIDER.")
     if not os.getenv("OPENAI_API_KEY"):
         raise ValueError("Configure OPENAI_API_KEY on the backend.")
     return OpenAI(timeout=65, max_retries=1)
+
+
+def compact_schema(schema):
+    """Keep constraints, inline local Pydantic refs and trim descriptive metadata."""
+    root = schema["parameters"]
+
+    def clean(node):
+        if isinstance(node, list):
+            return [clean(item) for item in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            return clean(root["$defs"][node["$ref"].split("/")[-1]])
+        return {
+            k: clean(v)
+            for k, v in node.items()
+            if k not in {"$defs", "title", "default"}
+        }
+
+    parameters = clean(root)
+    if schema["name"] == "interpret_trip" and "budget" in parameters.get(
+        "properties", {}
+    ):
+        # Pydantic's Decimal schema also permits arbitrary strings like "USD 1500".
+        parameters["properties"]["budget"] = {
+            "anyOf": [{"type": "number", "exclusiveMinimum": 0}, {"type": "null"}],
+            "description": "Party budget as a number. Put the ISO currency code in currency.",
+        }
+    return schema | {"parameters": parameters}
 
 
 class Dialogue:
     def __init__(self, ai, model, system, context, schemas):
         self.ai, self.model, self.system, self.schemas = ai, model, system, schemas
         self.modes = ["responses", "chat", "responses-json", "chat-json"]
-        if os.getenv("TRAVEL_LLM_PROVIDER") == "ollama":
+        self.groq = provider() == "groq"
+        if self.groq:
+            self.modes = ["chat"]
+        elif provider() == "ollama":
             self.modes = ["chat", "chat-json"]
-        requested = os.getenv("OPENAI_API_MODE", "auto")
+        requested = "auto" if self.groq else os.getenv("OPENAI_API_MODE", "auto")
         if requested != "auto":
             if requested not in self.modes:
                 raise ValueError("Unknown OPENAI_API_MODE for this provider.")
@@ -88,8 +144,22 @@ class Dialogue:
                     r = self.ai.chat.completions.create(
                         model=self.model,
                         messages=self.messages,
+                        **(
+                            {
+                                "tool_choice": "required",
+                                "parallel_tool_calls": False,
+                                "reasoning_effort": "low",
+                                "max_completion_tokens": 1600,
+                            }
+                            if self.groq
+                            else {}
+                        ),
                         tools=[
-                            {"type": "function", "function": s} for s in self.schemas
+                            {
+                                "type": "function",
+                                "function": compact_schema(s) if self.groq else s,
+                            }
+                            for s in self.schemas
                         ],
                     )
                     msg = r.choices[0].message
@@ -139,6 +209,13 @@ class Dialogue:
                     for i, a in enumerate(actions)
                 ]
             except APIStatusError as exc:
+                if self.groq:
+                    if exc.code == "tool_use_failed":
+                        self.feedback(
+                            "Retry with one valid tool call matching its JSON schema."
+                        )
+                        return []
+                    raise
                 if exc.status_code not in (400, 404, 405, 422):
                     raise
                 self.modes.pop(0)
@@ -154,7 +231,7 @@ class Dialogue:
 
     def accept(self, call, result):
         cid, name, args = call
-        content = json.dumps(result, ensure_ascii=False)
+        content = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
         self.context.append(
             {
                 "role": "user",

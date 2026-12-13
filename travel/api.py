@@ -22,9 +22,12 @@ app = FastAPI(
 def health():
     return {
         "status": "ok",
+        "provider": llm.provider(),
+        "model": llm.default_model(),
         "configured": {
             name: bool(os.getenv(name))
             for name in (
+                "GROQ_API_KEY",
                 "OPENAI_API_KEY",
                 "DUFFEL_ACCESS_TOKEN",
                 "GOOGLE_MAPS_API_KEY",
@@ -36,6 +39,8 @@ def health():
 
 @app.get("/models")
 def models():
+    if llm.provider() == "groq":
+        return {"models": [llm.default_model()]}
     try:
         with llm.client() as client:
             return {"models": sorted(model.id for model in client.models.list())}

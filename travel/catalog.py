@@ -9,9 +9,16 @@ from urllib.parse import urlencode
 import httpx
 from openai import APIError
 
+from . import kiwi, llm
+from .fares import matches_search
 from .geography import distance_km
 from .models import FX, Evidence, Flight, PlacesQuery, Query, Route, Stay
-from .serp_flights import airport_suggestions, flight_offers
+from .serp_flights import (
+    airport_data,
+    airport_details,
+    airport_suggestions,
+    flight_offers,
+)
 
 
 class Unavailable(ValueError):
@@ -49,6 +56,16 @@ class Providers:
     def __init__(self, http, ai=None):
         self.http = http
         self.ai = ai
+
+    def unavailable_tools(self):
+        missing = set()
+        if not os.getenv("SERPAPI_API_KEY", "").strip():
+            missing.add("search_published_hotels")
+            if not os.getenv("DUFFEL_ACCESS_TOKEN", "").strip():
+                missing.add("search_hotels")
+            if self.ai is None or llm.provider() != "openai":
+                missing.add("search_web")
+        return missing
 
     def request(self, method, url, **kwargs):
         kwargs.setdefault("headers", {}).setdefault("User-Agent", "travelAGENT/2.0")
@@ -151,8 +168,27 @@ class Providers:
         return data
 
     def search_airports(self, a):
-        if os.getenv("SERPAPI_API_KEY", "").strip():
+        provider = os.getenv("TRAVEL_FLIGHT_PROVIDER", "kiwi")
+        if provider == "serpapi":
             return airport_suggestions(self.serpapi, a.query)
+        if provider == "kiwi":
+            query = a.query.split(",")[0].strip().casefold()
+            return [
+                record(
+                    "airport",
+                    airport["name"],
+                    "airportsdata",
+                    "https://github.com/mborsetti/airportsdata",
+                    airport_details(code) | {"city_name": airport["city"]},
+                )
+                for code, airport in airport_data().items()
+                if query
+                in (
+                    code.casefold(),
+                    airport["city"].casefold(),
+                    airport["name"].casefold(),
+                )
+            ][:8]
         rows = self.duffel("GET", "/places/suggestions", params={"query": a.query})
         return [
             record(
@@ -175,8 +211,28 @@ class Providers:
         ]
 
     def search_flights(self, a):
-        if os.getenv("SERPAPI_API_KEY", "").strip():
+        return [row for row in self._flight_offers(a) if matches_search(row, a)]
+
+    def _flight_offers(self, a):
+        provider = os.getenv("TRAVEL_FLIGHT_PROVIDER", "kiwi")
+        if provider == "serpapi":
             return flight_offers(self.serpapi, a)
+        if provider == "kiwi":
+            try:
+                return kiwi.flight_offers(self.http, a)
+            except (
+                httpx.HTTPError,
+                ValueError,
+                KeyError,
+                TypeError,
+                AttributeError,
+                IndexError,
+            ):
+                raise Unavailable(
+                    "Flight price unavailable. Kiwi.com search failed."
+                ) from None
+        if provider != "duffel":
+            raise Unavailable("Unknown flight provider.")
         body = {
             "slices": [s.model_dump(mode="json") for s in a.slices],
             "passengers": [{"type": "adult"} for _ in range(a.adults)],
@@ -521,9 +577,9 @@ class Providers:
                 )
                 for p in data.get("organic_results", [])[:5]
             ]
-        if self.ai is None:
+        if self.ai is None or llm.provider() != "openai":
             raise Unavailable(
-                "Configure SERPAPI_API_KEY or OPENAI_API_KEY for web research."
+                "Web research unavailable. Operator schedules, hours and fees may need verification."
             )
         try:
             result = self.ai.responses.create(
@@ -596,7 +652,7 @@ TOOLS = {
     "search_airports": (Query, "Find airports and metropolitan IATA codes for a city."),
     "search_flights": (
         Flight,
-        "Search date-specific adult fares. Include all slices in one search for a round trip or multi-city trip. SerpApi returns published prices.",
+        "Use exact airport IATA codes and adult count. Include outbound and return slices in ONE call for round trips. Each result is one party fare.",
     ),
     "search_hotels": (
         Stay,

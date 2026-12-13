@@ -1,0 +1,143 @@
+{
+  "model": "TEST DOUBLE (no Groq request)",
+  "transport": "chat",
+  "provider": "Kiwi.com live MCP",
+  "prompt": "Search round-trip flights only for 2 adults from STN to DUB departing 2027-02-09 returning 2027-02-13. Exact airport codes. USD. Select the cheapest offer. No hotels or other research.",
+  "flight_events": [
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "STN",
+            "destination": "DUB",
+            "departure_date": "2027-02-09"
+          },
+          {
+            "origin": "DUB",
+            "destination": "STN",
+            "departure_date": "2027-02-13"
+          }
+        ],
+        "adults": 2
+      },
+      "actor": "model test double"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "fares": {
+        "E1": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "94.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-09T20:50:00+00:00",
+              "end": "2027-02-09T22:10:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-02-13T20:00:00+00:00",
+              "end": "2027-02-13T21:20:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E2": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "94.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-09T20:50:00+00:00",
+              "end": "2027-02-09T22:10:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-02-13T22:10:00+00:00",
+              "end": "2027-02-13T23:30:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E3": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "94.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-09T12:05:00+00:00",
+              "end": "2027-02-09T13:25:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-02-13T20:00:00+00:00",
+              "end": "2027-02-13T21:20:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E4": {
+          "name": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+          "amount": "94.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-09T17:00:00+00:00",
+              "end": "2027-02-09T18:20:00+00:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-02-13T22:10:00+00:00",
+              "end": "2027-02-13T23:30:00+00:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    }
+  ],
+  "ledger": [
+    {
+      "evidence": "E1",
+      "item": "Ryanair \u00b7 STN\u2013DUB / DUB\u2013STN",
+      "amount": "94.0",
+      "currency": "USD",
+      "basis": "party total",
+      "status": "published",
+      "converted_party_cost": "94.0",
+      "exchange_source": null
+    }
+  ],
+  "metric": {
+    "label": "Partial total for the party",
+    "value": "USD 94.00"
+  },
+  "display": "Fare found at search time \u00b7 USD 94.0 (party total)",
+  "lookup_utc": "2026-12-13T21:44:48.924692Z",
+  "seller_host": "kiwi.com",
+  "segments": [
+    "FR271",
+    "FR292"
+  ]
+}

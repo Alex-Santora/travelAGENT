@@ -29,23 +29,32 @@ def providers(handler):
 
 
 def test_no_keys_and_test_environment(monkeypatch):
+    monkeypatch.delenv("TRAVEL_FLIGHT_PROVIDER", raising=False)
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
     monkeypatch.delenv("DUFFEL_ACCESS_TOKEN", raising=False)
-    service = providers(lambda req: pytest.fail("Unexpected network call"))
+    service = providers(
+        lambda req: (
+            httpx.Response(503)
+            if req.url.host == "mcp.kiwi.com"
+            else pytest.fail("Unexpected network call")
+        )
+    )
     args = Flight(
         slices=[
             {"origin": "BOS", "destination": "LIS", "departure_date": TRIP["start"]}
         ],
         adults=2,
     )
-    with pytest.raises(Unavailable, match="DUFFEL_ACCESS_TOKEN"):
+    with pytest.raises(Unavailable, match="Flight price unavailable"):
         service.search_flights(args)
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_test_example")
+    monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
     with pytest.raises(Unavailable, match="live Duffel"):
         service.search_flights(args)
 
 
 def test_timeouts_rate_limit_and_empty(monkeypatch):
+    monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     calls = []
@@ -201,7 +210,8 @@ def chat_reply(content):
     )
 
 
-def test_non_native_fallback_repairs_and_executes_real_dispatch():
+def test_non_native_fallback_repairs_and_executes_real_dispatch(monkeypatch):
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
     requests = []
 
     def handler(req):
@@ -271,7 +281,8 @@ def test_non_native_fallback_repairs_and_executes_real_dispatch():
     assert len(requests) == 6
 
 
-def test_native_ids_and_context():
+def test_native_ids_and_context(monkeypatch):
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
     requests = []
 
     def handler(req):
@@ -308,6 +319,8 @@ def test_native_ids_and_context():
 
 
 def test_clarification_followup_and_stream(monkeypatch):
+    monkeypatch.setenv("TRAVEL_LLM_PROVIDER", "openai")
+
     class FakeDialogue:
         mode = "responses"
 
@@ -351,7 +364,7 @@ def test_clarification_followup_and_stream(monkeypatch):
     assert json.loads(lines[0])["event"] == "progress"
     assert json.loads(lines[-1])["data"]["conversation"] == original["conversation"]
     assert client.post("/plan", json={"prompt": " "}).status_code == 422
-    assert not AppTest.from_file("../app.py").run().exception
+    assert not AppTest.from_file("../app.py").run(timeout=20).exception
 
 
 def test_price_expiry():
@@ -365,6 +378,7 @@ def test_price_expiry():
 
 
 def test_return_flight_uses_airport_zones_and_bills_once(monkeypatch):
+    monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     bos = {"iata_code": "BOS", "time_zone": "America/New_York"}
@@ -767,6 +781,8 @@ def test_missing_quotes_do_not_pause_a_sourced_itinerary(monkeypatch):
     )
     assert report["selected"]["items"][0]["name"] == "Lisbon Museum"
     assert report["selected"]["known_total"] is None
+    assert report["selected"]["total_status"] == "incomplete"
+    assert "Flight price unavailable" in report["selected"]["gaps"]
     assert (
         "No verified live flight quote in this itinerary." in report["selected"]["gaps"]
     )

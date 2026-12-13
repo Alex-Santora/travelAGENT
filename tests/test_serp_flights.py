@@ -19,6 +19,7 @@ def segment(origin, destination, departure, arrival, number):
 
 @pytest.fixture
 def serp_credentials(monkeypatch):
+    monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "serpapi")
     monkeypatch.setenv("SERPAPI_API_KEY", "fixture-secret")
     monkeypatch.delenv("DUFFEL_ACCESS_TOKEN", raising=False)
 
@@ -67,6 +68,7 @@ def test_serpapi_only_round_trip_and_hotel_budget(serp_credentials):
                 },
             )
         assert params["type"] == "1"
+        assert params["no_cache"] == "true"
         assert params["departure_id"] == "JFK" and params["arrival_id"] == "LHR"
         assert params["outbound_date"] == "2027-03-18"
         assert params["return_date"] == "2027-03-22"

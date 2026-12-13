@@ -1,0 +1,36 @@
+{
+  "model": "TEST DOUBLE (no Groq request)",
+  "transport": "chat",
+  "provider": "Kiwi.com live MCP",
+  "prompt": "Search one-way flights only for 2 adults from JFK to LAX departing 2031-06-21. Exact airport codes. USD. Select the cheapest offer. No hotels or other research.",
+  "flight_events": [
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "JFK",
+            "destination": "LAX",
+            "departure_date": "2031-06-21"
+          }
+        ],
+        "adults": 2
+      },
+      "actor": "model test double"
+    },
+    {
+      "tool": "search_flights",
+      "state": "unavailable",
+      "count": 0,
+      "fares": {},
+      "message": "Flight price unavailable"
+    }
+  ],
+  "ledger": [],
+  "metric": {
+    "label": "Incomplete party subtotal",
+    "value": "No verified prices"
+  },
+  "display": "\u2022 Flight price unavailable"
+}

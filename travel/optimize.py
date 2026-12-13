@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from decimal import Decimal
 
+from .fares import current_fare, model_fare_claim
 from .geography import distance_km
 from .schedule import checked_times
 
@@ -33,9 +34,12 @@ def sourced_web_visit(row, slot):
 
 
 def evaluate(candidate, trip, evidence):
-    issues, gaps = [], list(candidate.gaps)
+    issues, gaps = [], [gap for gap in candidate.gaps if not model_fare_claim(gap)]
     events, intervals, stays, prices = [], [], [], []
     seen_flights, billed_hotels = set(), set()
+    flight_slices = {}
+    for slot in candidate.items:
+        flight_slices.setdefault(slot.evidence, set()).add(slot.slice_index)
     rates = {
         (r.details["base"], r.details["target"]): r
         for r in evidence.values()
@@ -51,6 +55,11 @@ def evaluate(candidate, trip, evidence):
         row = evidence.get(slot.evidence)
         if not row or row.kind in ("fx", "location", "airport"):
             raise ValueError("Use schedulable evidence IDs from this conversation.")
+        if row.kind == "flight" and not current_fare(row, trip.adults):
+            gaps.append("Flight price unavailable")
+            if row.details.get("adults") != trip.adults:
+                issues.append(f"{row.name} has different occupancy")
+            continue
         if (
             row.kind == "place"
             and not row.details.get("timeZone")
@@ -133,6 +142,15 @@ def evaluate(candidate, trip, evidence):
             ):
                 required[term] = True
         if row.kind == "flight":
+            event["slice_index"] = slot.slice_index
+            if flight_slices[slot.evidence] != set(range(len(data["slices"]))):
+                gaps.append("Flight price unavailable")
+                issues.append("Missing leg of selected flight offer")
+                continue
+            if data.get("ticket") == "separate":
+                gaps.append(
+                    "Combined itinerary fare unavailable. Separate tickets only."
+                )
             if (slot.evidence, slot.slice_index) in seen_flights:
                 issues.append("Duplicate flight slice")
             billed = any(i == slot.evidence for i, _ in seen_flights)
@@ -165,11 +183,13 @@ def evaluate(candidate, trip, evidence):
                 "exchange_source": conversion.source if conversion else None,
             }
         )
-    for ref, _ in seen_flights:
-        if sum(e == ref for e, _ in seen_flights) != len(
-            evidence[ref].details["slices"]
-        ):
-            issues.append("Missing leg of selected flight offer")
+    tickets = {ref for ref, _ in seen_flights}
+    if len(tickets) > 1:
+        gaps.append("Combined itinerary fare unavailable. Separate tickets only.")
+    if any(
+        evidence[ref].details.get("requested_legs", 0) > len(tickets) for ref in tickets
+    ):
+        gaps.append("Flight price unavailable for one or more legs.")
     for pause in candidate.breaks:
         if (
             pause.end <= pause.start
@@ -294,7 +314,14 @@ def evaluate(candidate, trip, evidence):
         "costs": prices,
         "known_total": str(total.quantize(Decimal(".01"))) if prices else None,
         "currency": trip.currency,
-        "total_status": "partial",
+        "total_status": "incomplete"
+        if any(
+            g.startswith(
+                ("Flight price unavailable", "Combined itinerary fare unavailable")
+            )
+            for g in gaps
+        )
+        else "partial",
         "travel_minutes": round(minutes),
         "transfers": transfers,
         "geographically_supported_destinations": list(anchors),
@@ -335,6 +362,7 @@ def optimize(finish, evidence):
 
     choices.sort(key=score)
     trip = finish.trip.model_dump(mode="json")
+    trip["assumptions"] = [a for a in trip["assumptions"] if not model_fare_claim(a)]
     if (
         finish.trip.open_destination
         and choices[0]["geographically_supported_destinations"]

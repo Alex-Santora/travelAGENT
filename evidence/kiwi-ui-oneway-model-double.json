@@ -1,0 +1,114 @@
+{
+  "model": "TEST DOUBLE (no Groq request)",
+  "transport": "chat",
+  "provider": "Kiwi.com live MCP",
+  "prompt": "Search one-way flights only for 2 adults from JFK to LAX departing 2027-02-10. Exact airport codes. USD. Select the cheapest offer. No hotels or other research.",
+  "flight_events": [
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "JFK",
+            "destination": "LAX",
+            "departure_date": "2027-02-10"
+          }
+        ],
+        "adults": 2
+      },
+      "actor": "model test double"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "fares": {
+        "E1": {
+          "name": "Alaska Airlines \u00b7 JFK\u2013LAX",
+          "amount": "350.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "oneway",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-10T09:30:00-05:00",
+              "end": "2027-02-10T17:25:00-08:00",
+              "stops": 1
+            }
+          ]
+        },
+        "E2": {
+          "name": "JetBlue Airways \u00b7 JFK\u2013LAX",
+          "amount": "393.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "oneway",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-10T10:00:00-05:00",
+              "end": "2027-02-10T17:22:00-08:00",
+              "stops": 1
+            }
+          ]
+        },
+        "E3": {
+          "name": "JetBlue Airways \u00b7 JFK\u2013LAX",
+          "amount": "405.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "oneway",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-10T19:30:00-05:00",
+              "end": "2027-02-10T23:01:00-08:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E4": {
+          "name": "Alaska Airlines \u00b7 JFK\u2013LAX",
+          "amount": "442.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "oneway",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-02-10T16:30:00-05:00",
+              "end": "2027-02-10T22:41:00-08:00",
+              "stops": 1
+            }
+          ]
+        }
+      },
+      "message": ""
+    }
+  ],
+  "ledger": [
+    {
+      "evidence": "E1",
+      "item": "Alaska Airlines \u00b7 JFK\u2013LAX",
+      "amount": "350.0",
+      "currency": "USD",
+      "basis": "party total",
+      "status": "published",
+      "converted_party_cost": "350.0",
+      "exchange_source": null
+    }
+  ],
+  "metric": {
+    "label": "Partial total for the party",
+    "value": "USD 350.00"
+  },
+  "display": "Fare found at search time \u00b7 USD 350.0 (party total)",
+  "lookup_utc": "2026-12-13T21:46:30.347058Z",
+  "seller_host": "kiwi.com",
+  "segments": [
+    "AS631",
+    "AS729"
+  ]
+}

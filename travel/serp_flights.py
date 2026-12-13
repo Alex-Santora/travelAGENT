@@ -57,7 +57,12 @@ def airport_suggestions(search, query):
 
 def flight_parameters(request):
     first, *remaining = request.slices
-    params = {"adults": request.adults, "currency": "USD", "hl": "en"}
+    params = {
+        "adults": request.adults,
+        "currency": "USD",
+        "hl": "en",
+        "no_cache": "true",
+    }
     if remaining and (
         len(remaining) > 1
         or first.origin != remaining[0].destination
@@ -177,6 +182,8 @@ def flight_offers(search, request):
                 for segment in leg["segments"]
             )
             price = option.get("price")
+            if type(price) not in (int, float) or not 0 < price < float("inf"):
+                continue
             if (signature, price) in seen:
                 continue
             seen.add((signature, price))
