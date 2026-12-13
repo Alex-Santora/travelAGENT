@@ -1,8 +1,16 @@
 # Execution evidence
 
-## Live Groq and Kiwi.com runs
+## Two-key live checks · December 13, 2026
 
-The Streamlit AppTest driver entered trip requests in the same chat input as a browser user. It launched a real FastAPI server, used Groq's hosted GPT-OSS 20B and called Kiwi's public MCP. Only the Groq credential was enabled. These files preserve selected response fields and omit credentials, headers and conversation IDs.
+[Seattle and San Francisco](evaluation/F1.json), [the USD 25 ceiling](evaluation/C1.json) and [Lisbon and Madrid](review-lisbon-madrid.json) were entered in Streamlit AppTest through the real FastAPI streaming endpoint. Find `request`, `trace`, `evidence`, `selected`, `alternatives`, `metrics` and `elapsed_seconds`. Compare each flight's provider excerpt, hotel total, weekly hours and route seconds by evidence ID. The examples use fictional traveler allowances. They are distinct from price quotes.
+
+[All twelve original cases](evaluation/) and [follow-up attempts](evaluation-retry/) include failures. [Evaluation notes](../docs/M2-checklist.md) give the denominators and audit criteria. The [no-tool comparison](evaluation/standalone.json) is unverified model output and is excluded from planner evidence.
+
+Earlier development captures show [an after-midnight return](m2-domestic.json), [a checkout ordering bug](m2-lisbon-madrid.json) and [a false requirement warning](review-domestic.json). The newer captures above supersede these. The original 90-minute postflight allowance was changed to 60 minutes, with a separate 90-minute departure allowance. The successful domestic example selected a different ticket.
+
+## Historical flight checks before the two-key workflow
+
+The Streamlit AppTest driver entered trip requests in the same chat input as a browser user. It launched a real FastAPI server, used Groq's hosted GPT-OSS 20B and called Kiwi's public MCP. These files preserve selected response fields and omit credentials, headers and conversation IDs.
 
 - [Round trip](groq-kiwi-round-trip.json) — STN to DUB, March 16–19, 2027, two adults. Compare the `search_flights` inputs, the selected E1 offer, `provider_response_excerpt`, `ledger` and `metric`. Kiwi returned USD 186 for the party. The two flights appear under one charge.
 - [Trip with a lodging request](groq-kiwi-with-stay.json) — the April 13–16 London Stansted to Dublin trip returned USD 150 for two adults. The price covers flights only. Hotel rates and web research were unavailable. The requested museum visit was not scheduled.

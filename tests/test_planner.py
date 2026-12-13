@@ -56,6 +56,7 @@ def test_no_keys_and_test_environment(monkeypatch):
 def test_timeouts_rate_limit_and_empty(monkeypatch):
     monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("TRAVEL_STAY_PROVIDER", "duffel")
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     calls = []
 
@@ -92,6 +93,7 @@ def test_timeouts_rate_limit_and_empty(monkeypatch):
 
 def test_stay_access_and_rates(monkeypatch):
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("TRAVEL_STAY_PROVIDER", "duffel")
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     args = Stay(center=POINT, check_in=TRIP["start"], check_out=TRIP["end"], adults=2)
     p = providers(lambda req: httpx.Response(403, json={}))
@@ -380,6 +382,7 @@ def test_price_expiry():
 def test_return_flight_uses_airport_zones_and_bills_once(monkeypatch):
     monkeypatch.setenv("TRAVEL_FLIGHT_PROVIDER", "duffel")
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("TRAVEL_STAY_PROVIDER", "duffel")
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     bos = {"iata_code": "BOS", "time_zone": "America/New_York"}
     lis = {"iata_code": "LIS", "time_zone": "Europe/Lisbon"}
@@ -638,6 +641,7 @@ def test_model_dispatches_live_rate_adapter_and_reuses_on_revision(monkeypatch):
             return [(str(self.index), name, json.dumps(args))]
 
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("TRAVEL_STAY_PROVIDER", "duffel")
     monkeypatch.setenv("DUFFEL_ACCESS_TOKEN", "duffel_live_fixture")
     monkeypatch.setattr(agent.llm, "Dialogue", Script)
     result = agent.plan(

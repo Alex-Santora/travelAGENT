@@ -28,9 +28,6 @@ def health():
             name: bool(os.getenv(name))
             for name in (
                 "GROQ_API_KEY",
-                "OPENAI_API_KEY",
-                "DUFFEL_ACCESS_TOKEN",
-                "GOOGLE_MAPS_API_KEY",
                 "SERPAPI_API_KEY",
             )
         },

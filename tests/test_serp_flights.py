@@ -61,6 +61,7 @@ def test_serpapi_only_round_trip_and_hotel_budget(serp_credentials):
                     "properties": [
                         {
                             "name": "London hotel",
+                            "gps_coordinates": {"latitude": 51.5, "longitude": -0.12},
                             "link": "https://example.com/london",
                             "total_rate": {"extracted_lowest": 425},
                         }
@@ -118,6 +119,7 @@ def test_serpapi_only_round_trip_and_hotel_budget(serp_credentials):
         )
         hotels = service.search_hotels(
             Stay(
+                city="London",
                 center={"latitude": 51.5, "longitude": -0.12},
                 check_in="2027-03-19",
                 check_out="2027-03-22",

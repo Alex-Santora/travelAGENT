@@ -92,6 +92,14 @@ def results(report):
             if selected["known_total"] is not None
             else "No verified prices",
         )
+        if selected.get("reserves"):
+            st.write(
+                f"**Including traveler reserves · {selected['currency']} {selected['planning_subtotal']}**"
+            )
+            st.caption(
+                "Planning allowances only. Actual fares, admission, food and fees may differ. Full budget fit remains unverified."
+            )
+            st.dataframe(selected["reserves"], hide_index=True)
         tickets = list(
             dict.fromkeys(
                 item["evidence"]

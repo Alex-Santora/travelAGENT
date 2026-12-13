@@ -1,6 +1,7 @@
 import calendar
 import re
 from datetime import date
+from decimal import Decimal
 from typing import Annotated
 from uuid import UUID
 
@@ -86,3 +87,30 @@ def explicit_travel_dates(text):
     start = read_after("depart(?:ing|ure)?|leaving")
     end = read_after("return(?:ing)?")
     return (start, end) if start and end and start <= end else None
+
+
+def explicit_budget(text):
+    """A single explicitly labeled party ceiling takes precedence over inference."""
+    matches = re.findall(
+        r"\b(?:total\s+)?budget\s*(?:is\s+|of\s+|:\s*)?([A-Za-z]{3}|\$)\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?![\dA-Za-z]|[.,]\d)(?!\s*(?:per\b|each\b|/))",
+        text,
+        re.IGNORECASE,
+    )
+    if len(matches) == 1:
+        code, whole, fraction = matches[0]
+        if code.upper() in {
+            "USD",
+            "CAD",
+            "EUR",
+            "GBP",
+            "JPY",
+            "AUD",
+            "CHF",
+            "INR",
+            "MXN",
+            "$",
+        }:
+            value = Decimal(whole.replace(",", "") + fraction)
+            if value > 0:
+                return ("USD" if code == "$" else code.upper()), value
+    return None

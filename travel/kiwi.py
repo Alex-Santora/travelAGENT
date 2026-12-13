@@ -94,7 +94,25 @@ def search(http, legs, adults):
             },
         }
         offers.append(offer)
-    return sorted(offers, key=lambda r: r.amount)[:4]
+    ordered = sorted(offers, key=lambda r: r.amount)
+    # Preserve low fares plus a daytime choice with room for ground transfers.
+    if not ordered:
+        return []
+    daytime = min(ordered, key=lambda row: convenience(row, legs[-1].departure_date))
+    return ordered[:4] + ([daytime] if daytime not in ordered[:4] else [])
+
+
+def convenience(row, day):
+    legs = row.details["slices"]
+    start = datetime.fromisoformat(legs[0]["segments"][0]["departing_at"])
+    end = datetime.fromisoformat(legs[-1]["segments"][-1]["arriving_at"])
+    return (
+        end.date() != day,
+        end.hour >= 20,
+        start.hour < 5,
+        sum(len(s["segments"]) for s in legs),
+        row.amount,
+    )
 
 
 def normalize_offer(item, legs, adults, currency):
@@ -197,7 +215,8 @@ def flight_offers(http, request):
         ):
             continue
         if rows:
-            rows[0].details["ticket"] = "separate"
-            rows[0].details["requested_legs"] = len(legs)
-            separate.append(rows[0])
+            best = min(rows, key=lambda row: convenience(row, leg.departure_date))
+            best.details["ticket"] = "separate"
+            best.details["requested_legs"] = len(legs)
+            separate.append(best)
     return separate

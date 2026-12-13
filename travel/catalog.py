@@ -2,7 +2,7 @@
 
 import os
 import time
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from urllib.parse import urlencode
 
@@ -12,7 +12,7 @@ from openai import APIError
 from . import kiwi, llm
 from .fares import matches_search
 from .geography import distance_km
-from .models import FX, Evidence, Flight, PlacesQuery, Query, Route, Stay
+from .models import FX, Evidence, Flight, PlacesQuery, Query, Route, Stay, Weather
 from .serp_flights import (
     airport_data,
     airport_details,
@@ -52,6 +52,47 @@ def within_search_area(point, args):
     return distance_km(args.center.model_dump(), point) <= args.radius_km
 
 
+def parse_clock(value):
+    text = "".join(value.upper().split())
+    for fmt in ("%I:%M%p", "%I%p", "%H:%M"):
+        try:
+            return datetime.strptime(text, fmt).time()
+        except ValueError:
+            continue
+    return None
+
+
+def weekly_periods(hours):
+    periods = []
+    for day, name in enumerate(
+        ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+    ):
+        window = hours.get(name)
+        if not isinstance(window, str):
+            continue
+        if window.lower() == "open 24 hours":
+            window = "00:00-00:00"
+        for span in window.replace("–", "-").split(","):
+            start, _, end = span.partition("-")
+            first, last = parse_clock(start), parse_clock(end)
+            if first is not None and last is not None:
+                periods.append(
+                    {
+                        "open": {
+                            "day": day,
+                            "hour": first.hour,
+                            "minute": first.minute,
+                        },
+                        "close": {
+                            "day": (day + int(last <= first)) % 7,
+                            "hour": last.hour,
+                            "minute": last.minute,
+                        },
+                    }
+                )
+    return periods
+
+
 class Providers:
     def __init__(self, http, ai=None):
         self.http = http
@@ -61,7 +102,10 @@ class Providers:
         missing = set()
         if not os.getenv("SERPAPI_API_KEY", "").strip():
             missing.add("search_published_hotels")
-            if not os.getenv("DUFFEL_ACCESS_TOKEN", "").strip():
+            if (
+                os.getenv("TRAVEL_STAY_PROVIDER") != "duffel"
+                or not os.getenv("DUFFEL_ACCESS_TOKEN", "").strip()
+            ):
                 missing.add("search_hotels")
             if self.ai is None or llm.provider() != "openai":
                 missing.add("search_web")
@@ -307,7 +351,7 @@ class Providers:
         return list(options.values())
 
     def search_hotels(self, a):
-        if os.getenv("SERPAPI_API_KEY", "").strip():
+        if os.getenv("TRAVEL_STAY_PROVIDER") != "duffel":
             return self.search_published_hotels(a)
         body = {
             "rooms": a.rooms,
@@ -367,22 +411,58 @@ class Providers:
             raise Unavailable("Published hotel comparison supports a single room.")
         data = self.serpapi(
             "google_hotels",
-            q=f"Hotels near {a.center.latitude}, {a.center.longitude}",
+            q=f"Hotels in {a.city}" if a.city else "Hotels",
+            ll=f"@{a.center.latitude},{a.center.longitude},13z",
+            no_cache="true",
+            hl="en",
             check_in_date=str(a.check_in),
             check_out_date=str(a.check_out),
             adults=a.adults,
             currency="USD",
         )
         rows = []
-        for p in data.get("properties", [])[:5]:
-            price = (p.get("total_rate") or {}).get("extracted_lowest")
+        metadata = data.get("search_metadata", {})
+        created = metadata.get("created_at")
+        if (
+            created
+            and not 0
+            <= (
+                datetime.now(UTC)
+                - datetime.fromisoformat(created.replace(" UTC", "+00:00"))
+            ).total_seconds()
+            < 300
+        ):
+            raise Unavailable("Dated hotel search has expired.")
+        for p in data.get("properties", []):
+            coords = p.get("gps_coordinates")
+            if (
+                not coords
+                or distance_km(a.center.model_dump(), coords) > 12
+                or p.get("type", "hotel") != "hotel"
+            ):
+                continue
+            rate = p.get("total_rate") or {}
+            price = rate.get("extracted_after_taxes_fees", rate.get("extracted_lowest"))
+            if type(price) not in (int, float) or not 0 < price < float("inf"):
+                continue
+            hours = {}
+            for key_name, field in [
+                ("check_in_time", "check_in_after_time"),
+                ("check_out_time", "check_out_before_time"),
+            ]:
+                if clock := parse_clock(p.get(key_name, "")):
+                    hours[field] = clock.isoformat()
             rows.append(
                 record(
                     "hotel",
                     p["name"],
                     "Google Hotels via SerpApi",
-                    p.get("link"),
+                    p.get("link") or metadata.get("google_hotels_url"),
                     a.model_dump(mode="json")
+                    | {
+                        "check_in_information": hours,
+                        "taxes_included": "extracted_after_taxes_fees" in rate,
+                    }
                     | pick(
                         p,
                         "gps_coordinates",
@@ -398,10 +478,90 @@ class Providers:
                     availability="Availability and final price require confirmation with the seller",
                 )
             )
-        return rows
+        return sorted(rows, key=lambda r: r.amount)[:5]
+
+    def forecast(self, a):
+        url = "https://api.open-meteo.com/v1/forecast"
+        start = max(date.today(), a.start)
+        end = min(date.today() + timedelta(days=15), a.end)
+        if end < start:
+            raise Unavailable("Weather uncertain outside the 16-day forecast window.")
+        params = {
+            **a.center.model_dump(),
+            "start_date": str(start),
+            "end_date": str(end),
+            "daily": "temperature_2m_max,precipitation_probability_max",
+            "timezone": "auto",
+        }
+        data = self.request("GET", url, params=params)
+        if not data.get("daily", {}).get("time"):
+            return []
+        return [
+            record(
+                "weather",
+                "Daily forecast",
+                "Open-Meteo",
+                url + "?" + urlencode(params),
+                pick(data, "daily", "daily_units", "timezone"),
+            )
+        ]
+
+    def visit_hours(self, a):
+        """Discover venues with structured weekly hours. Never infer hours from prose."""
+        data = self.serpapi(
+            "google_maps",
+            q=a.query,
+            hl="en",
+            ll=f"@{a.center.latitude},{a.center.longitude},13z",
+            no_cache="true",
+        )
+        rows = []
+        for place in data.get("local_results", []) or [data.get("place_results") or {}]:
+            coords = place.get("gps_coordinates")
+            hours = place.get("operating_hours")
+            if (
+                not coords
+                or not within_search_area(coords, a)
+                or not isinstance(hours, dict)
+                or not place.get("title")
+            ):
+                continue
+            periods = weekly_periods(hours)
+            if (
+                not periods
+                or "permanently closed" in str(place.get("hours", "")).lower()
+            ):
+                continue
+            link = (
+                "https://www.google.com/maps/search/?"
+                + urlencode(
+                    {
+                        "api": 1,
+                        "query": place["title"],
+                        "query_place_id": place["place_id"],
+                    }
+                )
+                if place.get("place_id")
+                else place.get("website")
+            )
+            if link:
+                rows.append(
+                    record(
+                        "place",
+                        place["title"],
+                        "Google Maps via SerpApi",
+                        link,
+                        pick(place, "address", "website", "operating_hours", "type")
+                        | {
+                            "location": coords,
+                            "regularOpeningHours": {"periods": periods},
+                        },
+                    )
+                )
+        return rows[:10]
 
     def search_places(self, a):
-        if not os.getenv("GOOGLE_MAPS_API_KEY"):
+        if os.getenv("TRAVEL_MAP_PROVIDER") != "google":
             params = {
                 "lat": a.center.latitude,
                 "lon": a.center.longitude,
@@ -483,7 +643,7 @@ class Providers:
         ]
 
     def get_route(self, a):
-        if not os.getenv("GOOGLE_MAPS_API_KEY") and a.mode in ("DRIVE", "WALK"):
+        if os.getenv("TRAVEL_MAP_PROVIDER") != "google" and a.mode in ("DRIVE", "WALK"):
             coords = ";".join(
                 f"{p.longitude},{p.latitude}" for p in [a.origin, a.destination]
             )
@@ -505,6 +665,10 @@ class Providers:
                 )
                 for r in data.get("routes", [])[:1]
             ]
+        if os.getenv("TRAVEL_MAP_PROVIDER") != "google":
+            raise Unavailable(
+                "No dated transit feed. Research the operator and timetable."
+            )
         body = {
             "origin": {"location": {"latLng": a.origin.model_dump()}},
             "destination": {"location": {"latLng": a.destination.model_dump()}},
@@ -561,6 +725,7 @@ class Providers:
                 "https://serpapi.com/search.json",
                 params={
                     "engine": "google",
+                    "no_cache": "true",
                     "q": a.query,
                     "api_key": key("SERPAPI_API_KEY"),
                 },
@@ -645,6 +810,10 @@ class Providers:
 
 
 TOOLS = {
+    "forecast": (
+        Weather,
+        "Check daily forecast at a resolved location within the next 16 days.",
+    ),
     "resolve_location": (
         Query,
         "Find matching cities, countries and geographic coordinates. Disambiguate by region.",

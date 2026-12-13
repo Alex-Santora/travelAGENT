@@ -6,44 +6,75 @@ travelAGENT is a read-only AI trip planner. Describe a trip in Streamlit and rev
 
 ## Reviewer setup
 
-Use PowerShell and Python 3.13. [Create a free Groq key](https://console.groq.com/keys) and keep it in the ignored `.env` file.
+Use Python 3.13 in a fresh PowerShell terminal. The backend needs [a Groq key](https://console.groq.com/keys) and [a SerpApi key](https://serpapi.com/manage-api-key). Leave other provider credentials unset. From the existing checkout run
 
 ```powershell
-git clone https://github.com/Alex-Santora/travelAGENT.git
-Set-Location travelAGENT
+Set-Location C:\travelAGENT
 py -3.13 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ```
 
-Fill in only `GROQ_API_KEY=` and save. Then run the following in the same terminal.
+For a new checkout, first run `git clone https://github.com/Alex-Santora/travelAGENT.git C:\travelAGENT` from a machine where that directory does not yet exist. Use the local checkout for unpushed changes. Skip environment creation and installation if already set up.
+
+Save `GROQ_API_KEY` and `SERPAPI_API_KEY` in the ignored `.env` file. Then launch both services.
 
 ```powershell
-$env:TRAVEL_GROQ_ONLY="1"
 .\.venv\Scripts\python serve.py
 ```
 
-Open [travelAGENT](http://127.0.0.1:8501). Try “Search round-trip flights only from STN to DUB for two adults departing 2027-03-09 returning 2027-03-12. Use USD.” Choose future dates when repeating. Expand **travelAGENT research activity** and **Itemized costs**. At [backend health](http://127.0.0.1:8000/health), only `GROQ_API_KEY` should be true. Stop both services with Ctrl+C.
+Open [Streamlit](http://127.0.0.1:8501) and [FastAPI health](http://127.0.0.1:8000/health). Expect provider `groq`, model `openai/gpt-oss-20b` and two true configuration flags. Health checks presence only. Ctrl+C stops both services. The OpenAI Python SDK sends native tool definitions to Groq. No OpenAI account, local model or additional travel credential is needed.
 
-Groq hosts [openai/gpt-oss-20b](https://console.groq.com/docs/model/openai/gpt-oss-20b). The OpenAI Python SDK sends requests to Groq's compatible endpoint. No OpenAI account, flight key or local model is required. All visitors share [Groq's limits](https://console.groq.com/docs/rate-limits). Complex trips may pause for quota replenishment or return a partial plan.
+## Try the full journey
+
+Paste this into a new chat. Change the dates if they are no longer in the future. These planning allowances are example inputs, not market prices.
+
+> Plan a round trip for one adult from Seattle (SEA) to San Francisco (SFO) departing 2027-03-02 returning 2027-03-05. Budget USD 2000. Include both flights, a hotel, city center airport access at both ends, car transfers and daily museum sightseeing where time permits. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.
+
+Inspect **travelAGENT research activity**, **Sources and search alternatives**, **Itemized costs** and **Unresolved trip details**. Use **New trip** and change the ceiling to `Budget USD 25` to exercise a conflict. The structured budget parser recognizes the allowance phrases above. Rides are per vehicle trip and visits are per traveler. With no specified allowance, missing charges stay unknown.
 
 ## Live execution evidence
 
-On December 13, 2026, a [Groq and Kiwi round-trip run](evidence/groq-kiwi-round-trip.json) through Streamlit and FastAPI found **USD 186 for two adults** from London Stansted to Dublin on March 16–19, 2027. Groq called `search_flights` with both dates. Kiwi returned 15 options. Streamlit displayed USD 186.00 for the selected Ryanair flights FR293 and FR294, with one charge. The trace includes the provider response excerpt, retrieval time and public seller link. Prices and links can change.
+These December 13, 2026 captures used the real chat input via Streamlit AppTest and a loopback Uvicorn server running FastAPI. The [M2 checklist and evaluation](docs/M2-checklist.md) records failures, denominators and limitations. Prices are USD search snapshots and may change.
 
-The [trip with a lodging request](evidence/groq-kiwi-with-stay.json) shows a USD 150 flight subtotal and explicit gaps for hotel prices and web research. The [unavailable-fare run](evidence/groq-kiwi-unavailable.json) shows the incomplete subtotal and empty ledger. All three runs used only the Groq key. The [evidence index](evidence/README.md) separately labels the older simulations and tests with scripted model calls.
+| Request and trace | Published flight and lodging subtotal | With requested reserves | Result |
+| --- | ---: | ---: | --- |
+| [Seattle → San Francisco, March 2–5](evidence/evaluation/F1.json) | 214 + 251 = **465** | 1,395 | One return offer billed once, Casa Loma Hotel for three nights, eight routed drives, de Young Museum and Legion of Honor |
+| [USD 25 conflict](evidence/evaluation/C1.json) | **464** | 1,544 | All four checked combinations exceeded the ceiling before reserves |
+| [London → Lisbon → Madrid → London, March 9–15](evidence/review-lisbon-madrid.json) | 53 + 39 + 48 + 239 + 216 = **595** | 2,430 | Three separate tickets, including LIS–MAD on March 12, six timed museums, six nights and 18 routed drives |
 
-## M2 comparison
+**Price coverage.** The ledger uses Kiwi party prices and dated SerpApi Google Hotels stay totals. It never estimates airfare. Separate tickets retain separate charges. Unknown costs never become zero. The second subtotal adds only explicit planning reserves. Car fares, admissions, meals, baggage, special closures, room type and final seller fees or availability require confirmation. The March dates are outside the forecast window. No subtotal certifies full affordability.
 
-The [original M2 proposal](docs/M2.pdf) described a single agent planning a three-to-five-day domestic round trip for one traveler. The current Streamlit and FastAPI app keeps the interpretation, research, validation, revision and evidence workflow. It also handles multiple adults and international requests.
+**Coverage and limits.** The bounded air workflow supports one or two fixed destination cities, a return to the origin and a night in each city. Specify flights, lodging, car transfers and the activity type. For two cities, include the intercity flight and its date. The general tool loop handles other requests, including flight-only searches and chat revisions. Unavailable inventory, transit timetables, unsupported activities or model quotas can produce partial results. [Earlier executions and simulations](evidence/README.md) are labeled separately. No production code reads the evidence directory.
 
-| M2 proposal | Current implementation and reason |
-| --- | --- |
-| GPT-4.1 mini via OpenAI | Groq hosts GPT-OSS 20B with native tool calls so a reviewer can run the default app on a free Groq key. |
-| SerpApi for flights and hotels | Kiwi's public MCP supplies dated party fares without a flight key. OctoTrip rejected this client. SerpApi and Duffel remain optional for lodging and flight searches. |
-| Tavily, Google Routes and weather | Web research uses optional SerpApi or the OpenAI provider. Keyless geocoding, places and some ground routes are available. Transit and hours can remain unresolved. A weather forecast tool is still missing. |
-| OR-Tools CP-SAT, allowances and up to three repairs | Python checks and ranks a bounded set of proposals, requests revisions and sums evidenced costs using Decimal. It leaves unpriced items unresolved. The M2 solver, fixed repair count and estimated allowances are outside the current implementation. |
+## Tests and reproduction
+
+Run from the repo root. The offline suite uses synthetic fixtures and explicitly frozen snapshots. The audit command prints findings for all original scenarios including failures.
+
+```powershell
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m tests.audit_m2
+```
+
+Live checks consume both providers’ quotas. Groq limits are shared. If the daily token limit returns HTTP 429, wait for replenishment. Fresh searches can return different options or no inventory. Run these commands individually in a second PowerShell terminal.
+
+```powershell
+Set-Location C:\travelAGENT
+$env:TRAVEL_LIVE_TESTS="1"
+try { .\.venv\Scripts\python -m pytest tests/test_live.py -q -rs } finally { Remove-Item Env:TRAVEL_LIVE_TESTS }
+$run = "evidence\live\$(Get-Date -Format yyyyMMdd-HHmmss)"
+New-Item -ItemType Directory -Path $run -Force
+.\.venv\Scripts\python -X utf8 -m tests.verify_journey domestic "$run\domestic.json"
+.\.venv\Scripts\python -X utf8 -m tests.verify_journey conflict "$run\conflict.json"
+.\.venv\Scripts\python -X utf8 -m tests.verify_journey lisbon-madrid "$run\cities.json"
+```
+
+Each verification launches a temporary local backend, checks the rendered metric and saves an exclusive new file before assertions so failed attempts remain inspectable. The optional full evaluation below runs the eight prospective and four conflicting requests and a no-tool comparison. Use a new directory for a fresh batch. Reusing a directory resumes matching requests. The full batch can consume dozens of SerpApi searches and tens of thousands of Groq tokens.
+
+```powershell
+.\.venv\Scripts\python -X utf8 -m tests.evaluate_m2 "$run\evaluation"
+```
 
 ## M3 rubric
 
@@ -55,12 +86,6 @@ The [original M2 proposal](docs/M2.pdf) described a single agent planning a thre
 | M3.4 · Engineering rigor (20) | Pydantic validates tool inputs. The agent bounds lookups and handles provider failures. Python checks schedule timing and computes costs from provider records. Tests cover call protocols, errors, scheduling, and missing prices. |
 | M3.5 · Architecture alignment (10) | Streamlit, FastAPI, and the tool-calling loop carry over from the earlier design. Provider adapters replace the two-route simulation and estimated allowances, expanding coverage and making price gaps visible. The model layer now also supports validated JSON actions. |
 | M3.6 · Documentation (10) | This README gives setup and inspection steps. [DESIGN.md](DESIGN.md) describes the implementation and tradeoffs. |
-
-## MVP gaps and next steps
-
-- **Coverage and cost.** Rail fares, local transit schedules, fees, and some flight or hotel prices can be missing. A partial subtotal under budget leaves affordability unresolved. Next, improve rail and transit sourcing and measure fare coverage across the demo trips.
-- **Feasibility and search.** Opening hours, future timetables, and connection buffers can leave a schedule needing review. The planner ranks a limited set of candidates. Next, validate transfer windows and day-by-day timing against provider data on multi-city trips.
-- **Reliability.** Provider quotas, timeouts, and model variability can interrupt research. Chat history lives in one backend process and expires after one idle hour. Next, capture repeatable live traces and track latency, successful lookups, and unresolved items across runs.
 
 ## Development
 
@@ -74,53 +99,14 @@ For separate development logs, use these two terminals instead.
 .\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open the [planner](http://127.0.0.1:8501). Try “Plan a trip from Boston to Tokyo for two adults, April 12–19, 2027, with a total budget of $5,000. Include flights, hotels, and sightseeing.” Open **travelAGENT research activity** and expand individual itinerary items to inspect the trace and sources. The [API explorer](http://127.0.0.1:8000/docs) also exposes `POST /plan`.
-
-Run offline tests first. Then opt into network checks with Groq as the only configured provider key. Missing optional credentials produce skips.
-
-```powershell
-.\.venv\Scripts\python -m pytest -q
-$env:TRAVEL_GROQ_ONLY="1"
-$env:TRAVEL_LIVE_TESTS="1"
-.\.venv\Scripts\python -m pytest tests/test_live.py -q -rs
-Remove-Item Env:TRAVEL_LIVE_TESTS
-```
-
-## Flight searches and coverage
-
-[Kiwi.com MCP](https://www.kiwi.com/en/pages/mcp/) supplies fresh adult fares in USD, exact flight times and seller links. The amount shown is the fare found at search time for the entire party. Confirm availability, baggage and fees with the seller. An outbound and return under one offer produce one ledger line. When only separate tickets are available, each has its own line. The combined fare stays unavailable. Missing prices produce **Flight price unavailable** and an incomplete subtotal. Start a new search to refresh prices.
-
-Without additional keys the planner also has local airport data, geocoding, place search, some ground routing and exchange rates. Dated lodging, general web research and transit coverage can be missing. The itinerary reports unresolved costs and timing. Enable optional providers only if you intend to use their quotas.
-
-To use optional integrations, unset the process override with `Remove-Item Env:TRAVEL_GROQ_ONLY`, add the desired backend credentials and restart the server.
-
-| Backend setting | Purpose |
-| --- | --- |
-| `SERPAPI_API_KEY` | Web search and published hotel rates |
-| `DUFFEL_ACCESS_TOKEN` | Live hotel inventory with Stays access when SerpApi is absent |
-| `GOOGLE_MAPS_API_KEY` | Places and Routes |
-| `TRAVEL_FLIGHT_PROVIDER=serpapi` or `duffel` | Explicitly use that provider's flight and airport tools with its key. Kiwi is the default even when other keys exist. |
-| `TRAVEL_LLM_PROVIDER=openai` | Optional OpenAI model and web research using `OPENAI_API_KEY` |
-| `TRAVEL_LLM_PROVIDER=ollama` | Optional local server with `OLLAMA_MODEL` |
-
-## Verify the hosted path locally
-
-Run these commands from the repository root after setting the Groq key. Use future dates. The second example intentionally goes beyond normal airline schedules. The checks use Streamlit AppTest and a temporary FastAPI server, isolate the Groq key, submit the chat and compare the tool request, fresh provider evidence, ledger and rendered fare. Output includes public Kiwi short links when available. It excludes credentials, session IDs and raw HTTP headers.
-
-```powershell
-.\.venv\Scripts\python -m tests.verify_ui STN DUB 2027-02-09 --back 2027-02-13 --adults 2 --output evidence/groq-return.json
-.\.venv\Scripts\python -m tests.verify_ui JFK LAX 2031-06-21 --expect-unavailable --output evidence/groq-unavailable.json
-.\.venv\Scripts\python -m tests.verify_ui STN DUB 2027-04-13 --back 2027-04-16 --with-stay --output evidence/groq-stay.json
-```
-
-Use new output filenames for repeat runs. Adding `--mock-model` replaces only the model's HTTP responses and still calls Kiwi. The saved [one-way](evidence/kiwi-ui-oneway-model-double.json), [round-trip](evidence/kiwi-ui-model-double.json) and [unavailable](evidence/kiwi-ui-unavailable-model-double.json) traces used that test option. They establish the UI and live provider behavior only. No saved response is loaded by the planner.
+The [API explorer](http://127.0.0.1:8000/docs) exposes `POST /plan` and `POST /plan/stream`. See [DESIGN.md](DESIGN.md) for scheduling, assumptions and limits.
 
 ## Deploy on Render
 
 1. Push the updated files, including `serve.py`, to your GitHub deployment branch. Keep `.env` private.
 2. In the [Render dashboard](https://dashboard.render.com/), choose **New → Web Service**, connect `Alex-Santora/travelAGENT`, select that branch and use the repository root.
 3. Choose Python 3, one instance and the free plan if available. Set the build command to `python -m pip install -r requirements.txt` and start command to `python serve.py`.
-4. Add `GROQ_API_KEY` as a secret environment variable. Use the defaults for both providers. Leave OpenAI and all optional keys unset. Use `/_stcore/health` for the health check. Render supplies [the public port](https://render.com/docs/web-services#port-binding). The launcher binds Streamlit to it and keeps FastAPI on loopback.
-5. Deploy and open the generated HTTPS URL in a private browser window. Submit the first test trip above in plain language. Confirm the itinerary and research activity show the same party fare, two flights, one charge and a Kiwi link. Test the distant date separately. A healthy web server alone does not establish Groq access.
+4. Add `GROQ_API_KEY` and `SERPAPI_API_KEY` as secret environment variables. Leave other provider keys unset. Use `/_stcore/health` for the health check. Render supplies [the public port](https://render.com/docs/web-services#port-binding). The launcher binds Streamlit to it and keeps FastAPI on loopback.
+5. Deploy and open the generated HTTPS URL in a private browser window. Submit the first test trip above in plain language. Confirm the itinerary and research activity show the same party fare, two flights, one charge and a Kiwi link. A healthy web server alone does not establish Groq access.
 
 This deployment shares a single process's session store. Restarts discard chat history. Free hosting may sleep between visits. Set usage limits at the provider before sharing widely.

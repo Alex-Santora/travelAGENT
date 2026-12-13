@@ -75,8 +75,14 @@ def discard_expired(result, evidence, trace):
         for ref, row in evidence.items()
         if row.kind == "flight" and not current_fare(row, result["trip"]["adults"])
     }
-    if not expired:
+    hotels = {
+        ref
+        for ref, row in evidence.items()
+        if row.kind == "hotel" and not current_stay(row)
+    }
+    if not expired and not hotels:
         return
+    expired |= hotels
     for ref in expired:
         del evidence[ref]
     for event in trace:
@@ -87,18 +93,30 @@ def discard_expired(result, evidence, trace):
     for schedule in [result["selected"], *result["alternatives"]]:
         if not any(i["evidence"] in expired for i in schedule["items"]):
             continue
+        lost = {i["kind"] for i in schedule["items"] if i["evidence"] in expired}
         for field in ("items", "costs"):
             schedule[field] = [
                 i for i in schedule[field] if i["evidence"] not in expired
             ]
+        schedule.pop("planning_subtotal", None)
+        schedule.pop("reserves", None)
         costs = schedule["costs"]
         total = sum(Decimal(c["converted_party_cost"]) for c in costs)
         schedule["known_total"] = f"{total:.2f}" if costs else None
         schedule["total_status"] = "incomplete"
-        schedule["gaps"].append("Flight price unavailable")
-        schedule["issues"].append(
-            "Flight expired during planning. Refresh the schedule and budget."
-        )
+        schedule["issues"] = [
+            issue
+            for issue in schedule["issues"]
+            if not issue.startswith(
+                ("Conflict in this candidate", "Priced items plus requested")
+            )
+        ]
+        for kind in sorted(lost):
+            schedule["gaps"].append(kind.title() + " price unavailable")
+            schedule["issues"].append(
+                kind.title()
+                + " expired during planning. Refresh the schedule and budget."
+            )
         if (
             not costs
             or not result["trip"]["budget"]
@@ -109,3 +127,18 @@ def discard_expired(result, evidence, trace):
                 for s in schedule["issues"]
                 if s != "Known costs exceed the trip budget"
             ]
+
+
+def current_stay(row):
+    now = datetime.now(UTC)
+    try:
+        times = [row.retrieved]
+        if created := row.details.get("created_at"):
+            times.append(datetime.fromisoformat(created.replace(" UTC", "+00:00")))
+        if (expiry := row.details.get("expires_at")) and datetime.fromisoformat(
+            expiry
+        ) <= now:
+            return False
+        return all(0 <= (now - at).total_seconds() < 300 for at in times)
+    except (TypeError, ValueError, AttributeError):
+        return False

@@ -56,7 +56,14 @@ class Flight(Model):
     adults: Count
 
 
+class Weather(Model):
+    center: Point
+    start: date
+    end: date
+
+
 class Stay(Model):
+    city: Text | None = Field(None, description="Resolved city name and country")
     center: Point
     check_in: date
     check_out: date
@@ -131,7 +138,15 @@ class Interpretation(Trip):
 
 class Evidence(Model):
     kind: Literal[
-        "location", "airport", "flight", "hotel", "route", "place", "web", "fx"
+        "location",
+        "airport",
+        "flight",
+        "hotel",
+        "route",
+        "place",
+        "web",
+        "fx",
+        "weather",
     ]
     name: str
     provider: str

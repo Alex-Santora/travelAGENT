@@ -10,14 +10,15 @@ from threading import Lock
 from uuid import uuid4
 
 import httpx
-from dotenv import dotenv_values, load_dotenv
+from dotenv import dotenv_values
 from openai import APIError
 from pydantic import ValidationError
 
 from . import llm
 from .catalog import TOOLS, Providers, Unavailable
-from .fares import current_fare, discard_expired
+from .fares import current_fare, current_stay, discard_expired
 from .geography import distance_km
+from .journey import Journey, Research
 from .models import (
     Candidate,
     Finish,
@@ -30,25 +31,14 @@ from .models import (
     Trip,
 )
 from .optimize import endpoints, optimize, sourced_web_visit
-from .request import explicit_travel_dates, has_window
+from .request import explicit_budget, explicit_travel_dates, has_window
 from .schedule import airport_time, fill_visit_days
 
-# A reviewer can isolate Groq even in a checkout with other configured providers.
-if os.getenv("TRAVEL_GROQ_ONLY") == "1":
-    if not os.getenv("GROQ_API_KEY"):
-        os.environ["GROQ_API_KEY"] = dotenv_values(".env").get("GROQ_API_KEY") or ""
-    for setting in (
-        "OPENAI_API_KEY",
-        "SERPAPI_API_KEY",
-        "DUFFEL_ACCESS_TOKEN",
-        "GOOGLE_MAPS_API_KEY",
-        "TRAVEL_LLM_PROVIDER",
-        "TRAVEL_FLIGHT_PROVIDER",
-        "GROQ_MODEL",
-    ):
-        os.environ.pop(setting, None)
-else:
-    load_dotenv()
+# Only application credentials are read from the local file. Explicit development
+# provider overrides belong to the server process.
+for setting, value in dotenv_values(".env").items():
+    if setting in {"GROQ_API_KEY", "SERPAPI_API_KEY"} and value:
+        os.environ.setdefault(setting, value)
 
 # Optional providers can carry a key in the query string.
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -58,6 +48,7 @@ For a flexible month choose explicit sample dates and list assumptions. If desti
 available research tools before choosing candidates. Extract origin, dates, party, requirements and budget.
 Preserve exact departure and return dates. If a rounded day count differs, use the fixed dates and
 explain the number of nights and calendar dates.
+Use city names without airport codes for origin and destinations. Requirements are only mandatory named venues, not generic categories, budget or transport. For multi-city air trips with flights between all cities include every flight in order in a SINGLE search_flights call. Use assemble_journey when offered. Its activity should be a short search category like museums.
 Use only currently offered tools. Skip unavailable_tools entirely and record missing coverage in gaps.
 Never substitute another city. For activities, resolve_location then search_places using the city coordinates.
 For requested lodging, use dated hotel search only if offered. For intercity transport, food and transfers
@@ -77,6 +68,10 @@ research is unavailable. Do not invent facts, fares, source URLs or booking avai
 Tool budgets per turn: at most 36 calls including up to 5 web searches. Finish promptly."""
 
 REGISTRY = TOOLS | {
+    "assemble_journey": (
+        Journey,
+        "Compare door-to-door schedules from flight results, dated hotels, car routes and timed activities. Supply one requested local activity category.",
+    ),
     "interpret_trip": (
         Interpretation,
         "Record interpreted constraints before research. Use a concrete sample date range for flexible dates and an empty destinations list for open-ended trips.",
@@ -113,13 +108,13 @@ class Session:
         now = datetime.now(UTC)
 
         def valid(row):
+            if row.kind == "hotel":
+                return current_stay(row)
             if row.kind == "flight":
                 return False  # Never carry a flight price into a revision.
             age = (now - row.retrieved).total_seconds()
             expiry = row.details.get("expires_at")
-            return age < (300 if row.kind in ("flight", "hotel") else 3600) and (
-                not expiry or datetime.fromisoformat(expiry) > now
-            )
+            return age < 3600 and (not expiry or datetime.fromisoformat(expiry) > now)
 
         self.evidence = {k: v for k, v in self.evidence.items() if valid(v)}
         self.cache = {
@@ -172,6 +167,17 @@ def compact(row):
                 }
                 for i, leg in enumerate(row.details["slices"])
             ],
+        }
+    if llm.provider() == "groq" and row.kind == "hotel":
+        return {k: data[k] for k in ("name", "amount", "currency", "price_status")} | {
+            k: data["details"][k]
+            for k in (
+                "check_in",
+                "check_out",
+                "gps_coordinates",
+                "check_in_information",
+            )
+            if k in data["details"]
         }
     if row.kind == "hotel":
         rooms = data["details"].get("rooms", [])
@@ -328,7 +334,11 @@ def connect_visits(finish, session, providers, progress, budget):
             mode = (
                 "WALK"
                 if km <= 2
-                else ("TRANSIT" if os.getenv("GOOGLE_MAPS_API_KEY") else "DRIVE")
+                else (
+                    "TRANSIT"
+                    if os.getenv("TRAVEL_MAP_PROVIDER") == "google"
+                    else "DRIVE"
+                )
             )
             route = Route(origin=src, destination=dst, mode=mode, departure=left.end)
             signature = "get_route " + route.model_dump_json()
@@ -393,6 +403,7 @@ def connect_visits(finish, session, providers, progress, budget):
 
 def finalize_schedule(finish, session, providers, trace, progress):
     def remaining(limit):
+        limit = min(limit, int(os.getenv("TRAVEL_MAX_CALLS", "36")))
         return max(0, min(6, limit - sum(e["state"] == "started" for e in trace)))
 
     for candidate in finish.candidates:
@@ -464,9 +475,7 @@ def plan(submission, emit=lambda event: None, ai=None, providers=None):
                 if own_ai:
                     ai.close()
     except APIError as exc:
-        raise PlanningError(
-            f"Model request failed ({getattr(exc, 'status_code', None) or type(exc).__name__}). Check access and quota."
-        ) from None
+        raise PlanningError(llm.failure_reason(exc)) from None
     except ValueError as exc:
         if isinstance(exc, PlanningError):
             raise
@@ -526,6 +535,16 @@ def run(submission, token, session, emit, ai, providers):
     result = None
     provisional = None
     interpreted = None
+    journey = False
+    flight_ids = []
+    repairs = 0
+    limit = int(os.getenv("TRAVEL_MAX_CALLS", "36"))
+    if not 1 <= limit <= 36:
+        raise ValueError("TRAVEL_MAX_CALLS must be between 1 and 36")
+
+    def exhausted():
+        return sum(e["state"] == "started" for e in trace) >= limit
+
     rounds = int(os.getenv("TRAVEL_MAX_ROUNDS", "16"))
     if not 1 <= rounds <= 40:
         raise ValueError("TRAVEL_MAX_ROUNDS must be between 1 and 40")
@@ -591,6 +610,10 @@ def run(submission, token, session, emit, ai, providers):
                 if s["name"]
                 in {"search_airports", "search_flights", "resolve_location"}
             ]
+            if journey:
+                dialogue.feedback(
+                    "Request one flight search including origin, each destination in visit order, then home. Use all the traveler's exact dates."
+                )
         if interpreted and (
             calls_done >= 26 or index >= rounds - 2 or empty_rounds >= 2
         ):
@@ -601,7 +624,7 @@ def run(submission, token, session, emit, ai, providers):
                     {
                         k: v.name
                         for k, v in session.evidence.items()
-                        if v.kind not in {"location", "airport", "fx"}
+                        if v.kind not in {"location", "airport", "fx", "weather"}
                     }
                 )
             )
@@ -620,12 +643,25 @@ def run(submission, token, session, emit, ai, providers):
                     ids = [
                         ref
                         for ref, record in session.evidence.items()
-                        if record.kind not in {"airport", "location", "fx"}
+                        if record.kind not in {"airport", "location", "fx", "weather"}
                     ]
                     if ids:
                         params["$defs"]["Slot"]["properties"]["evidence"]["enum"] = ids
+        if journey and flight_ids:
+            dialogue.schemas = [s for s in schemas if s["name"] == "assemble_journey"]
+        else:
+            dialogue.schemas = [
+                s for s in dialogue.schemas if s["name"] != "assemble_journey"
+            ]
         try:
             calls = dialogue.step()
+            if calls:
+                progress(
+                    "model",
+                    "called",
+                    functions=[call[1] for call in calls],
+                    usage=getattr(dialogue, "usage", None),
+                )
         except APIError as exc:
             if (
                 not interpreted
@@ -636,8 +672,33 @@ def run(submission, token, session, emit, ai, providers):
             progress(
                 "model",
                 "unavailable",
-                message="Model limit reached. Showing partial research.",
+                message=llm.failure_reason(exc),
             )
+            # The model already chose the airports, dates, and flight search.
+            # Complete deterministic research when its final selection hits quota.
+            if journey and flight_ids:
+                category = re.search(
+                    r"\b(museums?|parks?|galleries|gardens?)\b",
+                    submission.prompt,
+                    re.IGNORECASE,
+                )
+                if category:
+                    options = Journey(activity=category[0])
+                    progress(
+                        "assemble_journey",
+                        "validating",
+                        actor="controller",
+                        inputs=options.model_dump(),
+                    )
+                    try:
+                        result = Research(session, providers, progress, trace).assemble(
+                            interpreted, options, flight_ids, submission.prompt
+                        )
+                        inventory_attempted.add("search_hotels")
+                    except Unavailable as missing:
+                        progress(
+                            "assemble_journey", "unavailable", message=str(missing)
+                        )
             break
         if not calls:
             empty_rounds += 1
@@ -722,6 +783,8 @@ def run(submission, token, session, emit, ai, providers):
                                 exclude={"research_queries", "travel_window_quote"}
                             )
                         )
+                        if ceiling := explicit_budget(submission.prompt):
+                            interpreted.currency, interpreted.budget = ceiling
                         if re.search(
                             r"\b(daily itinerary|day.by.day|sightseeing|attractions)\b",
                             submission.prompt,
@@ -735,7 +798,33 @@ def run(submission, token, session, emit, ai, providers):
                         ):
                             interpreted.open_destination = True
                             interpreted.destinations = []
+                        journey = bool(
+                            wants_flights
+                            and not flights_only
+                            and not interpreted.open_destination
+                            and 1 <= len(interpreted.destinations) <= 2
+                            and 2 <= (interpreted.end - interpreted.start).days <= 10
+                            and re.search(
+                                r"\b(hotels?|lodging|accommodation|door.to.door|full trip)\b",
+                                submission.prompt,
+                                re.IGNORECASE,
+                            )
+                            and not re.search(
+                                r"\b(train|rail|bus|public transit|public transport(?:ation)?|walking only|one.way|no cars?|no hotels?)\b",
+                                submission.prompt,
+                                re.IGNORECASE,
+                            )
+                            and isinstance(providers, Providers)
+                            and os.getenv("SERPAPI_API_KEY")
+                            and os.getenv("TRAVEL_STAY_PROVIDER") != "duffel"
+                        )
+                        if journey:
+                            interpreted.daily_visits = True
                         intercity_queries = transport_queries(interpreted)
+                        if journey and not intercity_queries:
+                            intercity_queries = [
+                                f"{interpreted.destinations[0]} official tourism admission hours and airport transport fares"
+                            ]
                         if not flights_only:
                             if "search_web" in disabled:
                                 progress(
@@ -755,7 +844,9 @@ def run(submission, token, session, emit, ai, providers):
                         for query in (
                             []
                             if flights_only or "search_web" in disabled
-                            else [*intercity_queries, *args.research_queries][:5]
+                            else [*intercity_queries, *args.research_queries][
+                                : (2 if journey else 5)
+                            ]
                         ):
                             web_args = Query(query=query)
                             signature = "search_web " + web_args.model_dump_json()
@@ -764,6 +855,7 @@ def run(submission, token, session, emit, ai, providers):
                                 or signature in pending
                                 or web_count >= 5
                                 or calls_done >= 30
+                                or exhausted()
                             ):
                                 continue
                             progress("search_web", "started", inputs={"query": query})
@@ -774,7 +866,31 @@ def run(submission, token, session, emit, ai, providers):
                                 [pos],
                             )
                         outputs[pos] = {"trip": interpreted.model_dump(mode="json")}
-                        progress(name, "recorded")
+                        progress(
+                            name,
+                            "recorded",
+                            actor="model",
+                            inputs=interpreted.model_dump(mode="json"),
+                        )
+                    elif name == "assemble_journey":
+                        progress(
+                            name,
+                            "validating",
+                            actor="model",
+                            inputs=args.model_dump(mode="json"),
+                        )
+                        try:
+                            result = Research(
+                                session, providers, progress, trace
+                            ).assemble(interpreted, args, flight_ids, submission.prompt)
+                            inventory_attempted.add("search_hotels")
+                        except Unavailable as exc:
+                            journey = False
+                            progress(name, "unavailable", message=str(exc))
+                            outputs[pos] = {
+                                "error": str(exc),
+                                "action": "Finish with the available evidence and mark missing coverage.",
+                            }
                     elif name == "clarify":
                         if args.missing == "travel window" and has_window(
                             submission.prompt
@@ -851,14 +967,25 @@ def run(submission, token, session, emit, ai, providers):
                         )
                         selected = candidate_report["selected"]
                         if (
-                            provisional is None
+                            repairs < 3
                             and index < rounds - 1
                             and (
                                 selected["issues"]
                                 or (not selected["items"] and not inventory_attempted)
                             )
                         ):
-                            provisional = candidate_report
+                            repairs += 1
+                            progress(
+                                "validate",
+                                "repair requested",
+                                attempt=repairs,
+                                issues=selected["issues"],
+                                gaps=selected["gaps"],
+                            )
+                            if not provisional or len(
+                                provisional["selected"]["issues"]
+                            ) > len(selected["issues"]):
+                                provisional = candidate_report
                             outputs[pos] = {
                                 "repair": "Revise the schedule using the validated findings.",
                                 "issues": selected["issues"],
@@ -880,6 +1007,21 @@ def run(submission, token, session, emit, ai, providers):
                             ):
                                 raise ValueError(
                                     "Match the interpreted adult count and trip dates."
+                                )
+                            if (
+                                journey
+                                and len(args.slices)
+                                != len(interpreted.destinations) + 1
+                            ):
+                                raise ValueError(
+                                    "Include one flight for each city change and one home. Use all dates in order."
+                                )
+                            if journey and (
+                                args.slices[0].departure_date != interpreted.start
+                                or args.slices[-1].departure_date != interpreted.end
+                            ):
+                                raise ValueError(
+                                    "Use the trip start and end dates for departure and return."
                                 )
                             if round_trip and len(args.slices) < 2:
                                 raise ValueError(
@@ -922,7 +1064,11 @@ def run(submission, token, session, emit, ai, providers):
                             )
                         if signature in failures:
                             raise Unavailable(failures[signature])
-                        if calls_done > 30 or (name == "search_web" and web_count >= 5):
+                        if (
+                            exhausted()
+                            or calls_done > 30
+                            or (name == "search_web" and web_count >= 5)
+                        ):
                             raise Unavailable("Research call limit reached.")
                         web_count += int(name == "search_web")
                         if name in LIVE_INVENTORY:
@@ -968,16 +1114,20 @@ def run(submission, token, session, emit, ai, providers):
                     output = {k: compact(session.evidence[k]) for k in ids} or {
                         "empty": "No matching results."
                     }
+                    if journey and name == "search_web":
+                        output = {ref: session.evidence[ref].name for ref in ids}
                     if name == "search_flights":
+                        flight_ids = ids
                         progress(
                             name,
                             "returned" if ids else "unavailable",
                             count=len(ids),
+                            evidence=ids,
                             fares=output if ids else {},
                             message="" if ids else "Flight price unavailable",
                         )
                     else:
-                        progress(name, "returned", count=len(ids))
+                        progress(name, "returned", count=len(ids), evidence=ids)
                 except (
                     ValueError,
                     TypeError,
@@ -1040,6 +1190,13 @@ def run(submission, token, session, emit, ai, providers):
         }
     if "selected" in result:
         discard_expired(result, session.evidence, trace)
+        from .budget import audit_budget
+
+        for choice in [result["selected"], *result["alternatives"]]:
+            if "planning_subtotal" not in choice:
+                audit_budget(
+                    choice, result["trip"], submission.prompt, session.evidence
+                )
         for schedule in [result["selected"], *result["alternatives"]]:
             missing_quotes = []
             flights = {

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 
 from openai import APIStatusError, OpenAI
 from pydantic import Field
@@ -89,6 +90,9 @@ class Dialogue:
         self.ai, self.model, self.system, self.schemas = ai, model, system, schemas
         self.modes = ["responses", "chat", "responses-json", "chat-json"]
         self.groq = provider() == "groq"
+        self.completion_limit = int(os.getenv("TRAVEL_MAX_COMPLETION_TOKENS", "1600"))
+        if not 1 <= self.completion_limit <= 8192:
+            raise ValueError("TRAVEL_MAX_COMPLETION_TOKENS must be between 1 and 8192")
         if self.groq:
             self.modes = ["chat"]
         elif provider() == "ollama":
@@ -149,7 +153,7 @@ class Dialogue:
                                 "tool_choice": "required",
                                 "parallel_tool_calls": False,
                                 "reasoning_effort": "low",
-                                "max_completion_tokens": 1600,
+                                "max_completion_tokens": self.completion_limit,
                             }
                             if self.groq
                             else {}
@@ -161,6 +165,18 @@ class Dialogue:
                             }
                             for s in self.schemas
                         ],
+                    )
+                    usage = getattr(r, "usage", None)
+                    self.usage = (
+                        usage.model_dump(
+                            include={
+                                "prompt_tokens",
+                                "completion_tokens",
+                                "total_tokens",
+                            }
+                        )
+                        if usage
+                        else None
                     )
                     msg = r.choices[0].message
                     self.messages.append(
@@ -248,3 +264,14 @@ class Dialogue:
             self.messages.append(
                 {"role": "tool", "tool_call_id": cid, "content": content}
             )
+
+
+def failure_reason(exc):
+    """Expose the provider limit category, never account names or upstream text."""
+    status = getattr(exc, "status_code", None)
+    if status == 429:
+        category = re.search(
+            r"(tokens|requests) per (minute|day)", str(exc), re.IGNORECASE
+        )
+        return f"Model rate limit (429, {category[0].lower() if category else 'quota'}). Retry after replenishment."
+    return f"Model request failed ({status or type(exc).__name__}). Check access and quota."

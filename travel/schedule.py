@@ -1,6 +1,13 @@
 import itertools
+import os
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
+
+
+def airport_buffer(arrival=False):
+    setting = "TRAVEL_ARRIVAL_MINUTES" if arrival else "TRAVEL_AIRPORT_MINUTES"
+    default = "60" if arrival else "90"
+    return timedelta(minutes=max(60, min(360, int(os.getenv(setting, default)))))
 
 
 def airport_time(segment, field, airport):

@@ -1,11 +1,12 @@
 import itertools
+import re
 from collections import Counter
 from datetime import datetime, timedelta
 from decimal import Decimal
 
 from .fares import current_fare, model_fare_claim
 from .geography import distance_km
-from .schedule import checked_times
+from .schedule import airport_buffer, checked_times
 
 
 def endpoints(row, slot):
@@ -33,7 +34,95 @@ def sourced_web_visit(row, slot):
     )
 
 
-def evaluate(candidate, trip, evidence):
+def matches_requirement(term, events, evidence, trip):
+    """Check common transport and sightseeing constraints against actual events."""
+    routes = [evidence[i["evidence"]] for i in events if i["kind"] == "route"]
+    visits = [i for i in events if i["kind"] == "place"]
+    match = re.fullmatch(r"flights? (?:from )?([a-z]{3}) to ([a-z]{3})", term)
+    if match:
+        for event in events:
+            if event["kind"] != "flight":
+                continue
+            leg = evidence[event["evidence"]].details["slices"][event["slice_index"]][
+                "segments"
+            ]
+            if (
+                leg[0]["origin"]["iata_code"].lower(),
+                leg[-1]["destination"]["iata_code"].lower(),
+            ) == match.groups():
+                return True
+        return False
+    if term.startswith("hotel in "):
+        name = term.removeprefix("hotel in ")
+        return any(
+            i["kind"] == "hotel"
+            and evidence[i["evidence"]]
+            .details.get("city", "")
+            .casefold()
+            .split(",")[0]
+            .removesuffix(" d.c.")
+            == name.removesuffix(" d.c.")
+            for i in events
+        )
+    if term in {
+        "flight",
+        "flights",
+        "both flights",
+        "round trip flights",
+        "round-trip flights",
+        "outbound and return flights",
+    }:
+        return sum(i["kind"] == "flight" for i in events) == len(trip.destinations) + 1
+    if term in {"hotel", "hotels", "accommodation", "lodging"}:
+        return sum(i["kind"] == "hotel" for i in events) == len(trip.destinations)
+    if term in {
+        "car transfers",
+        "car transfer",
+        "car",
+        "airport transfer",
+        "transfers",
+        "airport access at both ends",
+        "city center airport access at both ends",
+        "local transport",
+        "local transportation",
+        "airport transfers",
+        "city center airport access",
+        "airport access",
+    }:
+        return len([r for r in routes if "airport" in r.name.casefold()]) >= 2 * (
+            1 + len(trip.destinations)
+        ) and all(r.details.get("mode") == "DRIVE" for r in routes)
+    if term in {
+        "museums",
+        "museum",
+        "museum visits",
+        "daily museum sightseeing where time permits",
+        "museum sightseeing",
+        "daily museum sightseeing",
+        "daily museum visits",
+        "daily sightseeing",
+        "sightseeing",
+    }:
+        dates = {
+            i["start"][:10]
+            for i in visits
+            if "museum" not in term
+            or "museum"
+            in (
+                i["name"] + " " + str(evidence[i["evidence"]].details.get("type", ""))
+            ).casefold()
+        }
+        if "daily" in term:
+            flights = {i["start"][:10] for i in events if i["kind"] == "flight"}
+            return bool(dates) and all(
+                str(trip.start + timedelta(days=d)) in dates | flights
+                for d in range((trip.end - trip.start).days + 1)
+            )
+        return bool(dates)
+    return None
+
+
+def evaluate(candidate, trip, evidence, complete=False):
     issues, gaps = [], [gap for gap in candidate.gaps if not model_fare_claim(gap)]
     events, intervals, stays, prices = [], [], [], []
     seen_flights, billed_hotels = set(), set()
@@ -53,7 +142,7 @@ def evaluate(candidate, trip, evidence):
     transfers = 0
     for slot in candidate.items:
         row = evidence.get(slot.evidence)
-        if not row or row.kind in ("fx", "location", "airport"):
+        if not row or row.kind in ("fx", "location", "airport", "weather"):
             raise ValueError("Use schedulable evidence IDs from this conversation.")
         if row.kind == "flight" and not current_fare(row, trip.adults):
             gaps.append("Flight price unavailable")
@@ -108,7 +197,9 @@ def evaluate(candidate, trip, evidence):
             transfers += len(data["slices"][slot.slice_index]["segments"]) - 1
         if row.kind == "route":
             transfers += max(0, len(data.get("transit", [])) - 1)
-        if row.kind == "place" and not data.get("regularOpeningHours"):
+        if row.kind == "place" and not data.get("regularOpeningHours", {}).get(
+            "periods"
+        ):
             gaps.append("Operating hours unverified: " + row.name)
         if row.kind in ("hotel", "flight") and data.get("adults") != trip.adults:
             issues.append(f"{row.name} has different occupancy")
@@ -170,6 +261,7 @@ def evaluate(candidate, trip, evidence):
                 )
                 continue
             amount *= Decimal(str(conversion.details["rate"]))
+        amount = amount.quantize(Decimal(".01"))
         total += amount
         prices.append(
             {
@@ -210,7 +302,7 @@ def evaluate(candidate, trip, evidence):
                 "timing": "proposed",
             }
         )
-    positions.sort(key=lambda p: p[0])
+    positions.sort(key=lambda p: (p[0], p[1]))
     for left, right in itertools.pairwise(positions):
         a, b = left[4], right[3]
         if (
@@ -238,6 +330,10 @@ def evaluate(candidate, trip, evidence):
     if any(nxt[0] < last[1] for last, nxt in itertools.pairwise(stays)):
         issues.append("Overlapping hotel reservations")
     for term, matched in required.items():
+        if complete:
+            check = matches_requirement(term, events, evidence, trip)
+            if check is not None:
+                matched = check
         if not matched:
             gaps.append("Requires confirmation: " + term)
     covered_days = {
@@ -303,6 +399,86 @@ def evaluate(candidate, trip, evidence):
                 break
         if not linked:
             gaps.append(f"No routed or quoted journey from {src} to {dst}")
+    if complete:
+        ordered = sorted(
+            events, key=lambda e: datetime.fromisoformat(e["start"]).timestamp()
+        )
+
+        def connected(flight, route, arrival):
+            if route["kind"] != "route":
+                return False
+            flight_row = evidence[flight["evidence"]]
+            leg = flight_row.details["slices"][flight["slice_index"]]["segments"]
+            airport = leg[-1]["destination"] if arrival else leg[0]["origin"]
+            endpoint = evidence[route["evidence"]].details.get(
+                "origin" if arrival else "destination"
+            )
+            return bool(endpoint and distance_km(airport, endpoint) < 0.5)
+
+        for i, event in enumerate(ordered):
+            if event["kind"] == "flight" and (
+                not i
+                or i + 1 == len(ordered)
+                or not connected(event, ordered[i - 1], False)
+                or not connected(event, ordered[i + 1], True)
+            ):
+                issues.append("Missing airport transfer near " + event["name"])
+        for i, (_, _, kind, name) in enumerate(intervals):
+            if kind != "flight":
+                continue
+            if (
+                i == 0
+                or i + 1 == len(intervals)
+                or intervals[i - 1][2] != "route"
+                or intervals[i + 1][2] != "route"
+            ):
+                issues.append("Missing airport transfer near " + name)
+            elif (
+                intervals[i][0] - intervals[i - 1][1] < airport_buffer().total_seconds()
+                or intervals[i + 1][0] - intervals[i][1]
+                < airport_buffer(arrival=True).total_seconds()
+            ):
+                issues.append("Airport buffer too short near " + name)
+        if kinds["flight"] != len(trip.destinations) + 1:
+            issues.append("Air journey incomplete")
+        if len(covered_nights) != (trip.end - trip.start).days or any(
+            trip.start + timedelta(days=i) not in covered_nights
+            for i in range((trip.end - trip.start).days)
+        ):
+            issues.append("Lodging does not cover every night")
+        for city in trip.destinations:
+            if city not in anchors or not any(
+                e["kind"] == "place"
+                and distance_km(
+                    anchors[city], evidence[e["evidence"]].details["location"]
+                )
+                < 40
+                for e in events
+            ):
+                issues.append("No timed activity in " + city)
+        for day in range(1, (trip.end - trip.start).days):
+            stamp = str(trip.start + timedelta(days=day))
+            if not any(
+                e["kind"] in {"flight", "place"} and e["start"][:10] == stamp
+                for e in events
+            ):
+                gaps.append("No activity scheduled on " + stamp)
+        if any(
+            g.startswith(
+                (
+                    "Missing connecting",
+                    "Operating hours",
+                    "Requires confirmation",
+                    "No routed",
+                )
+            )
+            for g in gaps
+        ):
+            issues.append("Unresolved journey, opening hours or required activity")
+    if complete and any(
+        not evidence[e["evidence"]].source for e in events if e["evidence"]
+    ):
+        issues.append("Missing source for a scheduled item")
     if not events:
         gaps.append("No sourced schedule items")
     if trip.budget and total > trip.budget:
@@ -330,12 +506,19 @@ def evaluate(candidate, trip, evidence):
     }
 
 
-def optimize(finish, evidence):
-    choices = [evaluate(c, finish.trip, evidence) for c in finish.candidates]
+def optimize(finish, evidence, complete=False, prompt=""):
+    choices = [evaluate(c, finish.trip, evidence, complete) for c in finish.candidates]
 
-    totals = [
-        Decimal(c["known_total"]) for c in choices if c["known_total"] is not None
-    ]
+    if prompt:
+        from .budget import audit_budget
+
+        for choice in choices:
+            audit_budget(choice, finish.trip.model_dump(mode="json"), prompt, evidence)
+
+    def subtotal(c):
+        return Decimal(c.get("planning_subtotal") or c["known_total"])
+
+    totals = [subtotal(c) for c in choices if c["known_total"] is not None]
     times = [c["travel_minutes"] for c in choices]
 
     def normalized(value, values):
@@ -344,11 +527,7 @@ def optimize(finish, evidence):
         return Decimal(value - min(values)) / Decimal(max(values) - min(values))
 
     def score(c):
-        cost = (
-            Decimal(c["known_total"])
-            if c["known_total"] is not None
-            else Decimal("Infinity")
-        )
+        cost = subtotal(c) if c["known_total"] is not None else Decimal("Infinity")
         if finish.priority == "balanced":
             combined = (
                 normalized(cost, totals) if cost.is_finite() else Decimal(1)
@@ -358,7 +537,8 @@ def optimize(finish, evidence):
             effort = (c["travel_minutes"], c["transfers"], cost)
         else:
             effort = (cost, c["travel_minutes"], c["transfers"])
-        return (len(c["issues"]), len(c["gaps"]), *effort)
+        gaps = sum(not (complete and g.startswith("Unpriced:")) for g in c["gaps"])
+        return (len(c["issues"]), gaps, *effort)
 
     choices.sort(key=score)
     trip = finish.trip.model_dump(mode="json")
