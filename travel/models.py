@@ -104,7 +104,11 @@ class Trip(Model):
         False,
         description="Traveler wants a day-by-day sightseeing or activities itinerary.",
     )
-    requirements: list[Text] = Field(default_factory=list, max_length=40)
+    requirements: list[Text] = Field(
+        default_factory=list,
+        max_length=40,
+        description="Specific mandatory venues, services or other hard constraints. Avoid restating dates, budget, party size or ordinary journey coverage.",
+    )
     assumptions: list[Text] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")

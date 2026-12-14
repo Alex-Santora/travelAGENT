@@ -67,7 +67,7 @@ def stream_plan(submission: Submission):
             )
             queue.put({"event": "result", "data": result})
         except PlanningError as exc:
-            queue.put({"event": "error", "message": str(exc)})
+            queue.put({"event": "error", "message": str(exc), "status": exc.status})
         except Exception:  # noqa: BLE001 - end the stream without exposing provider internals
             queue.put({"event": "error", "message": "Unexpected backend error."})
         finally:

@@ -4,6 +4,7 @@ import os
 import time
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlencode
 
 import httpx
@@ -122,19 +123,36 @@ class Providers:
                 raise Unavailable(
                     f"Provider connection failed ({type(exc).__name__})."
                 ) from None
-            if response.status_code in (429, 503) and attempt == 0 and method == "GET":
+            if (
+                response.status_code in {408, 429, 500, 502, 503, 504}
+                and attempt == 0
+                and method == "GET"
+            ):
                 retry = response.headers.get("Retry-After", "1")
-                if retry.isdigit() and int(retry) <= 3:
-                    time.sleep(int(retry))
+                try:
+                    wait = (
+                        float(retry)
+                        if retry.isdigit()
+                        else (
+                            parsedate_to_datetime(retry) - datetime.now(UTC)
+                        ).total_seconds()
+                    )
+                except (TypeError, ValueError, OverflowError):
+                    wait = 1
+                if wait <= 3:
+                    time.sleep(max(0, wait))
                     continue
-                raise Unavailable(
-                    f"Provider returned HTTP {response.status_code}. Retry later."
-                )
             if not response.is_success:
                 raise Unavailable(
                     f"Provider returned HTTP {response.status_code}. Check access, coverage and quota."
                 )
-            return response.json()
+            try:
+                data = response.json()
+            except ValueError:
+                raise Unavailable("Provider returned an unreadable response.") from None
+            if not isinstance(data, dict):
+                raise Unavailable("Provider returned an unexpected response format.")
+            return data
 
     def resolve_location(self, a):
         params = {"name": a.query, "count": 5, "language": "en"}
@@ -202,13 +220,16 @@ class Providers:
             params={"engine": engine, "api_key": key("SERPAPI_API_KEY"), **params},
         )
         if data.get("error"):
-            if (
-                data["error"]
-                .casefold()
-                .endswith("hasn't returned any results for this query.")
-            ):
+            error = str(data["error"]).casefold()
+            if "hasn't returned any results for this query" in error:
                 return data
-            raise Unavailable("SerpApi search failed. Check provider access and quota.")
+            if any(
+                word in error for word in ("quota", "rate limit", "run out", "credits")
+            ):
+                raise Unavailable("SerpApi search quota or rate limit reached.")
+            if "api key" in error:
+                raise Unavailable("SerpApi rejected the configured credentials.")
+            raise Unavailable("SerpApi could not complete the search.")
         return data
 
     def search_airports(self, a):
@@ -262,8 +283,9 @@ class Providers:
         if provider == "serpapi":
             return flight_offers(self.serpapi, a)
         if provider == "kiwi":
+            message = "Flight price unavailable. Kiwi.com found no matching fares."
             try:
-                return kiwi.flight_offers(self.http, a)
+                rows = kiwi.flight_offers(self.http, a)
             except (
                 httpx.HTTPError,
                 ValueError,
@@ -272,9 +294,16 @@ class Providers:
                 AttributeError,
                 IndexError,
             ):
-                raise Unavailable(
-                    "Flight price unavailable. Kiwi.com search failed."
-                ) from None
+                rows = []
+                message = "Flight price unavailable. Kiwi.com search failed."
+            if rows or not os.getenv("SERPAPI_API_KEY"):
+                if not rows and message.endswith("search failed."):
+                    raise Unavailable(message)
+                return rows
+            try:
+                return flight_offers(self.serpapi, a)
+            except Unavailable as exc:
+                raise Unavailable(f"{message} Backup search: {exc}") from None
         if provider != "duffel":
             raise Unavailable("Unknown flight provider.")
         body = {
@@ -513,8 +542,8 @@ class Providers:
             q=a.query,
             hl="en",
             ll=f"@{a.center.latitude},{a.center.longitude},13z",
-            no_cache="true",
         )
+        created = data.get("search_metadata", {}).get("created_at")
         rows = []
         for place in data.get("local_results", []) or [data.get("place_results") or {}]:
             coords = place.get("gps_coordinates")
@@ -555,6 +584,7 @@ class Providers:
                         | {
                             "location": coords,
                             "regularOpeningHours": {"periods": periods},
+                            "search_created_at": created,
                         },
                     )
                 )

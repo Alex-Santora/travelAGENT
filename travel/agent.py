@@ -6,6 +6,7 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from threading import Lock
 from uuid import uuid4
 
@@ -31,13 +32,19 @@ from .models import (
     Trip,
 )
 from .optimize import endpoints, optimize, sourced_web_visit
-from .request import explicit_budget, explicit_travel_dates, has_window
+from .request import (
+    explicit_budget,
+    explicit_flight_legs,
+    explicit_travel_dates,
+    has_window,
+)
 from .schedule import airport_time, fill_visit_days
+from .serp_flights import airport_data
 
 # Only application credentials are read from the local file. Explicit development
 # provider overrides belong to the server process.
 for setting, value in dotenv_values(".env").items():
-    if setting in {"GROQ_API_KEY", "SERPAPI_API_KEY"} and value:
+    if setting in {"GROQ_API_KEY", "OPENAI_API_KEY", "SERPAPI_API_KEY"} and value:
         os.environ.setdefault(setting, value)
 
 # Optional providers can carry a key in the query string.
@@ -401,7 +408,7 @@ def connect_visits(finish, session, providers, progress, budget):
     return attempts
 
 
-def finalize_schedule(finish, session, providers, trace, progress):
+def finalize_schedule(finish, session, providers, trace, progress, prompt=""):
     def remaining(limit):
         limit = min(limit, int(os.getenv("TRAVEL_MAX_CALLS", "36")))
         return max(0, min(6, limit - sum(e["state"] == "started" for e in trace)))
@@ -451,7 +458,7 @@ def finalize_schedule(finish, session, providers, trace, progress):
         )
         fill_visit_days(finish, session.evidence, distance_km)
     connect_visits(finish, session, providers, progress, remaining(36))
-    return optimize(finish, session.evidence)
+    return optimize(finish, session.evidence, prompt=prompt)
 
 
 def plan(submission, emit=lambda event: None, ai=None, providers=None):
@@ -475,7 +482,8 @@ def plan(submission, emit=lambda event: None, ai=None, providers=None):
                 if own_ai:
                     ai.close()
     except APIError as exc:
-        raise PlanningError(llm.failure_reason(exc)) from None
+        status = 429 if getattr(exc, "status_code", None) == 429 else 502
+        raise PlanningError(llm.failure_reason(exc), status) from None
     except ValueError as exc:
         if isinstance(exc, PlanningError):
             raise
@@ -562,12 +570,25 @@ def run(submission, token, session, emit, ai, providers):
     round_trip = bool(
         re.search(r"\bround[ -]?trip\b", submission.prompt, re.IGNORECASE)
     )
+    supplied_airports = (
+        [
+            code
+            for code in re.findall(r"\(([A-Z]{3})\)", submission.prompt)
+            if code in airport_data()
+        ]
+        if wants_flights and round_trip
+        else []
+    )
     flights_only = bool(
         re.search(
             r"\b(flights? only|only flights?)\b", submission.prompt, re.IGNORECASE
         )
     )
     fixed_dates = explicit_travel_dates(submission.prompt)
+    fixed_legs = explicit_flight_legs(submission.prompt) if wants_flights else set()
+    budget_text = "\n".join(
+        [*(h["request"] for h in session.history), submission.prompt]
+    )
     for index in range(rounds):
         if index == rounds - 1 or calls_done >= 32:
             dialogue.feedback(
@@ -613,6 +634,14 @@ def run(submission, token, session, emit, ai, providers):
             if journey:
                 dialogue.feedback(
                     "Request one flight search including origin, each destination in visit order, then home. Use all the traveler's exact dates."
+                )
+            if len(supplied_airports) == 2 and len(interpreted.destinations) == 1:
+                dialogue.schemas = [
+                    s for s in dialogue.schemas if s["name"] == "search_flights"
+                ]
+                origin, destination = supplied_airports
+                dialogue.feedback(
+                    f"Use the supplied airport codes {origin} to {destination}, then {destination} to {origin}."
                 )
         if interpreted and (
             calls_done >= 26 or index >= rounds - 2 or empty_rounds >= 2
@@ -663,11 +692,7 @@ def run(submission, token, session, emit, ai, providers):
                     usage=getattr(dialogue, "usage", None),
                 )
         except APIError as exc:
-            if (
-                not interpreted
-                or not inventory_attempted
-                or getattr(exc, "status_code", None) not in (413, 429)
-            ):
+            if not interpreted or not inventory_attempted or not llm.recoverable(exc):
                 raise
             progress(
                 "model",
@@ -692,7 +717,7 @@ def run(submission, token, session, emit, ai, providers):
                     )
                     try:
                         result = Research(session, providers, progress, trace).assemble(
-                            interpreted, options, flight_ids, submission.prompt
+                            interpreted, options, flight_ids, budget_text
                         )
                         inventory_attempted.add("search_hotels")
                     except Unavailable as missing:
@@ -785,6 +810,9 @@ def run(submission, token, session, emit, ai, providers):
                         )
                         if ceiling := explicit_budget(submission.prompt):
                             interpreted.currency, interpreted.budget = ceiling
+                        elif prior and interpreted.budget is None and prior["budget"]:
+                            interpreted.currency = prior["currency"]
+                            interpreted.budget = Decimal(prior["budget"])
                         if re.search(
                             r"\b(daily itinerary|day.by.day|sightseeing|attractions)\b",
                             submission.prompt,
@@ -845,7 +873,7 @@ def run(submission, token, session, emit, ai, providers):
                             []
                             if flights_only or "search_web" in disabled
                             else [*intercity_queries, *args.research_queries][
-                                : (2 if journey else 5)
+                                : (len(intercity_queries) if journey else 5)
                             ]
                         ):
                             web_args = Query(query=query)
@@ -882,7 +910,7 @@ def run(submission, token, session, emit, ai, providers):
                         try:
                             result = Research(
                                 session, providers, progress, trace
-                            ).assemble(interpreted, args, flight_ids, submission.prompt)
+                            ).assemble(interpreted, args, flight_ids, budget_text)
                             inventory_attempted.add("search_hotels")
                         except Unavailable as exc:
                             journey = False
@@ -963,7 +991,7 @@ def run(submission, token, session, emit, ai, providers):
                                 if row and row.kind == "flight":
                                     include_ticket(candidate.items, ref, row)
                         candidate_report = finalize_schedule(
-                            args, session, providers, trace, progress
+                            args, session, providers, trace, progress, budget_text
                         )
                         selected = candidate_report["selected"]
                         if (
@@ -999,6 +1027,13 @@ def run(submission, token, session, emit, ai, providers):
                             result = candidate_report
                     else:
                         if name == "search_flights" and interpreted:
+                            if fixed_legs and not fixed_legs.issubset(
+                                (leg.origin, leg.destination, leg.departure_date)
+                                for leg in args.slices
+                            ):
+                                raise ValueError(
+                                    "Use every airport pair and departure date explicitly listed by the traveler."
+                                )
                             if args.adults != interpreted.adults or any(
                                 not interpreted.start
                                 <= leg.departure_date
@@ -1028,6 +1063,17 @@ def run(submission, token, session, emit, ai, providers):
                                     "Include outbound and return in one search."
                                 )
                             if (
+                                len(supplied_airports) == 2
+                                and len(interpreted.destinations) == 1
+                            ):
+                                origin, destination = supplied_airports
+                                if [
+                                    (leg.origin, leg.destination) for leg in args.slices
+                                ] != [(origin, destination), (destination, origin)]:
+                                    raise ValueError(
+                                        "Use both explicitly requested airports for the outbound and return."
+                                    )
+                            if (
                                 round_trip
                                 and fixed_dates
                                 and (
@@ -1053,6 +1099,8 @@ def run(submission, token, session, emit, ai, providers):
                             ids = session.cache[signature]
                             if name in LIVE_INVENTORY:
                                 inventory_attempted.add(name)
+                            if name == "search_flights":
+                                flight_ids = ids
                             outputs[pos] = {
                                 k: compact(session.evidence[k]) for k in ids
                             }
@@ -1183,7 +1231,9 @@ def run(submission, token, session, emit, ai, providers):
             ],
         )
         progress("finish", "validating partial schedule")
-        result = finalize_schedule(fallback, session, providers, trace, progress)
+        result = finalize_schedule(
+            fallback, session, providers, trace, progress, budget_text
+        )
     if result is None:
         result = {
             "incomplete": "Research stopped at the configured limit. Available evidence is retained."
@@ -1194,9 +1244,7 @@ def run(submission, token, session, emit, ai, providers):
 
         for choice in [result["selected"], *result["alternatives"]]:
             if "planning_subtotal" not in choice:
-                audit_budget(
-                    choice, result["trip"], submission.prompt, session.evidence
-                )
+                audit_budget(choice, result["trip"], budget_text, session.evidence)
         for schedule in [result["selected"], *result["alternatives"]]:
             missing_quotes = []
             flights = {
@@ -1220,7 +1268,8 @@ def run(submission, token, session, emit, ai, providers):
                 missing_quotes.append(
                     "Web research unavailable. Check operator schedules, hours and fees."
                 )
-            if any(
+            has_hotel = any(item["kind"] == "hotel" for item in schedule["items"])
+            if not has_hotel and any(
                 e["tool"] in {"search_hotels", "search_published_hotels"}
                 and e["state"] == "unavailable"
                 for e in trace
@@ -1228,7 +1277,7 @@ def run(submission, token, session, emit, ai, providers):
                 missing_quotes.append(
                     "Dated hotel rates unavailable. Lodging is excluded unless a verified rate is listed."
                 )
-            if any(
+            if not journey and any(
                 e["tool"] == "get_route" and e["state"] == "unavailable" for e in trace
             ):
                 missing_quotes.append(
@@ -1264,6 +1313,7 @@ def run(submission, token, session, emit, ai, providers):
         provider=llm.provider(),
         conversation=str(token),
         model=model,
+        response_model=getattr(dialogue, "response_model", None),
         api_mode=dialogue.mode,
         trace=trace,
         evidence={k: v.model_dump(mode="json") for k, v in session.evidence.items()},

@@ -6,10 +6,16 @@ import sys
 import time
 from urllib.request import urlopen
 
-API = "http://127.0.0.1:8000"
+from dotenv import dotenv_values
 
 
 def main():
+    backend_env = os.environ.copy()
+    for name, value in dotenv_values(".env").items():
+        if value and name in {"TRAVEL_LLM_PROVIDER", "OPENAI_MODEL", "OPENAI_API_MODE"}:
+            backend_env.setdefault(name, value)
+    backend_port = backend_env.get("TRAVEL_API_PORT", "8000")
+    api = f"http://127.0.0.1:{backend_port}"
     backend = subprocess.Popen(
         [
             sys.executable,
@@ -19,15 +25,16 @@ def main():
             "--host",
             "127.0.0.1",
             "--port",
-            "8000",
-        ]
+            backend_port,
+        ],
+        env=backend_env,
     )
     try:
         for _ in range(120):
             if backend.poll() is not None:
                 raise SystemExit("Backend failed to start")
             try:
-                with urlopen(API + "/health", timeout=1) as response:
+                with urlopen(api + "/health", timeout=1) as response:
                     if response.status == 200:
                         break
             except OSError:
@@ -39,7 +46,7 @@ def main():
             for k, v in os.environ.items()
             if not k.endswith(("_API_KEY", "_ACCESS_TOKEN"))
         }
-        env["TRAVEL_API_URL"] = API
+        env["TRAVEL_API_URL"] = api
         ui = subprocess.Popen(
             [
                 sys.executable,
@@ -50,7 +57,8 @@ def main():
                 "--server.headless=true",
                 "--server.address="
                 + ("0.0.0.0" if "PORT" in os.environ else "127.0.0.1"),
-                "--server.port=" + os.getenv("PORT", "8501"),
+                "--server.port="
+                + os.getenv("PORT", os.getenv("TRAVEL_UI_PORT", "8501")),
             ],
             env=env,
         )

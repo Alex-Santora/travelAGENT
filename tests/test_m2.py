@@ -2,6 +2,7 @@
 
 import json
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -103,6 +104,22 @@ def test_corrected_constraints_on_recorded_schedule(monkeypatch, code):
         ]
 
 
+def test_model_phrased_requirements_match_only_the_actual_journey(frozen):
+    raw, rows, trip = frozen
+    trip.requirements = [
+        "Round trip from Seattle (SEA) to San Francisco (SFO)",
+        "Include both flights",
+        "Include a hotel",
+        "Flights between Seattle and San Francisco",
+        "Flights from Seattle to San Francisco and return",
+        "Flights between Seattle and Los Angeles",
+    ]
+    result = evaluate(proposal(raw["selected"]), trip, rows, complete=True)
+    assert [
+        gap for gap in result["gaps"] if gap.startswith("Requires confirmation")
+    ] == ["Requires confirmation: flights between seattle and los angeles"]
+
+
 # One change per trial. Replacement must come from a different retrieved offer.
 ERRORS = [
     ("missing outbound", "Missing leg"),
@@ -122,6 +139,42 @@ ERRORS = [
     ("short buffer", "Airport buffer too short"),
     ("wrong time zone", "differs from venue"),
 ]
+
+
+def test_dated_multi_city_requirement_checks_each_flight():
+    from travel.optimize import matches_requirement
+
+    report = load("review-lisbon-madrid.json")
+    trip = Trip.model_validate(report["trip"])
+    evidence = {k: Evidence.model_validate(v) for k, v in report["evidence"].items()}
+    items = report["selected"]["items"]
+    request = "three separate flights: stn to lis departing 2027-03-09, lis to mad on 2027-03-12, mad to stn returning 2027-03-15"
+    assert matches_requirement(request, items, evidence, trip)
+    assert not matches_requirement(
+        request.replace("2027-03-12", "2027-03-13"), items, evidence, trip
+    )
+    assert matches_requirement(
+        "car transfers from and to each airport", items, evidence, trip
+    )
+    assert matches_requirement("research intercity options", items, evidence, trip)
+
+
+def test_optional_travel_day_visit_can_fit_the_reserves(monkeypatch):
+    from travel.journey import without_optional_travel_visits
+
+    recorded, rows, trip = freeze_snapshot(monkeypatch, "F7")
+    trip.budget = Decimal(2300)
+    original = proposal(recorded["selected"])
+    trimmed = without_optional_travel_visits(original, rows, recorded["request"])
+    choice = optimize(
+        Finish(trip=trip, candidates=[trimmed]),
+        rows,
+        complete=True,
+        prompt=recorded["request"],
+    )["selected"]
+    assert len(trimmed.items) == len(original.items) - 3
+    assert not choice["issues"]
+    assert Decimal(choice["planning_subtotal"]) <= trip.budget
 
 
 @pytest.mark.parametrize(("fault", "expected"), ERRORS, ids=[e[0] for e in ERRORS])
@@ -328,10 +381,48 @@ def test_controller_rebuild_from_snapshot(frozen, monkeypatch):
 
 
 def test_rate_limit_reason_omits_account():
+    from openai import RateLimitError
+
     from travel.llm import failure_reason
 
-    exc = ValueError("tokens per day reached for private-account")
-    exc.status_code = 429
-    assert "tokens per day" in failure_reason(exc) and "private" not in failure_reason(
-        exc
+    response = httpx.Response(
+        429,
+        headers={"Retry-After": "42"},
+        request=httpx.Request("POST", "https://example.com"),
     )
+    exc = RateLimitError(
+        "tokens per day reached for private-account", response=response, body=None
+    )
+    message = failure_reason(exc)
+    assert "tokens per day" in message and "private" not in message
+    assert "42 seconds" in message
+
+
+def test_quota_error_can_restore_request(monkeypatch):
+    from contextlib import contextmanager
+
+    from streamlit.testing.v1 import AppTest
+
+    prompt = "Plan Boston to Lisbon and Madrid for two people."
+    requests = []
+
+    @contextmanager
+    def quota_stream(method, url, *, json, timeout):
+        requests.append(json["prompt"])
+        yield httpx.Response(
+            200,
+            request=httpx.Request(method, url),
+            text='{"event":"error","status":429,"message":"Model quota reached."}\n',
+        )
+
+    monkeypatch.setattr(httpx, "stream", quota_stream)
+    ui = AppTest.from_file(str(ROOT.parent / "app.py"), default_timeout=20).run()
+    ui.chat_input[0].set_value(prompt).run()
+    assert ui.error and not ui.exception
+    restore = next(
+        button for button in ui.button if button.label == "Restore trip request"
+    )
+    restore.click().run()
+    assert not ui.exception
+    assert ui.chat_input[0].value == prompt
+    assert requests == [prompt]

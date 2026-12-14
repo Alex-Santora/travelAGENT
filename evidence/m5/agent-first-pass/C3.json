@@ -1,0 +1,3717 @@
+{
+  "trip": {
+    "origin": "San Francisco",
+    "destinations": [
+      "Seattle"
+    ],
+    "open_destination": false,
+    "duration_days": 3,
+    "flexible_dates": false,
+    "start": "2027-04-13",
+    "end": "2027-04-15",
+    "adults": 1,
+    "currency": "USD",
+    "budget": "50",
+    "daily_visits": true,
+    "requirements": [],
+    "assumptions": [
+      "One adult traveler.",
+      "Round trip uses San Francisco to Seattle and back on the exact dates provided.",
+      "Airport city-center access and car transfers are desired at both ends.",
+      "Museum sightseeing should be included where time permits.",
+      "City center endpoints. Allow 90 minutes before departure and 60 minutes after landing.",
+      "Car routes use OSRM driving time plus 25% and 15 minutes for pickup and traffic. Fares are unverified.",
+      "Confirm the room type, early checkout, and luggage storage before check-in or after checkout.",
+      "Visits last 90 minutes. Regular weekly hours exclude special closures. Confirm tickets, holiday hours, baggage and hotel fees.",
+      "Seattle weather is uncertain. Recheck closer to departure."
+    ]
+  },
+  "selected": {
+    "items": [
+      {
+        "evidence": "E36",
+        "name": "City center → departure airport",
+        "kind": "route",
+        "start": "2027-04-13T03:50:00-07:00",
+        "end": "2027-04-13T04:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E10",
+        "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+        "kind": "flight",
+        "start": "2027-04-13T06:00:00-07:00",
+        "end": "2027-04-13T08:11:00-07:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E42",
+        "name": "Seattle airport → hotel",
+        "kind": "route",
+        "start": "2027-04-13T09:11:00-07:00",
+        "end": "2027-04-13T10:07:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E21",
+        "name": "Ballard Inn",
+        "kind": "hotel",
+        "start": "2027-04-13T15:00:00-07:00",
+        "end": "2027-04-15T11:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E44",
+        "name": "Hotel → Museum of Pop Culture",
+        "kind": "route",
+        "start": "2027-04-14T09:29:00-07:00",
+        "end": "2027-04-14T10:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E26",
+        "name": "Museum of Pop Culture",
+        "kind": "place",
+        "start": "2027-04-14T10:00:00-07:00",
+        "end": "2027-04-14T11:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E45",
+        "name": "Museum of Pop Culture → hotel",
+        "kind": "route",
+        "start": "2027-04-14T11:30:00-07:00",
+        "end": "2027-04-14T12:01:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E43",
+        "name": "Seattle hotel → airport",
+        "kind": "route",
+        "start": "2027-04-15T15:04:00-07:00",
+        "end": "2027-04-15T16:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E10",
+        "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+        "kind": "flight",
+        "start": "2027-04-15T17:30:00-07:00",
+        "end": "2027-04-15T19:45:00-07:00",
+        "timing": "provider",
+        "slice_index": 1
+      },
+      {
+        "evidence": "E37",
+        "name": "Arrival airport → home city center",
+        "kind": "route",
+        "start": "2027-04-15T20:45:00-07:00",
+        "end": "2027-04-15T21:25:00-07:00",
+        "timing": "proposed"
+      }
+    ],
+    "costs": [
+      {
+        "evidence": "E10",
+        "item": "Alaska Airlines · SFO–SEA / SEA–SFO",
+        "amount": "281.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "281.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E21",
+        "item": "Ballard Inn",
+        "amount": "183",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "183.00",
+        "exchange_source": null
+      }
+    ],
+    "known_total": "464.00",
+    "currency": "USD",
+    "total_status": "partial",
+    "travel_minutes": 520,
+    "transfers": 0,
+    "geographically_supported_destinations": [
+      "Seattle"
+    ],
+    "issues": [
+      "Known costs exceed the trip budget",
+      "Priced items plus requested reserves exceed budget",
+      "Conflict in this candidate: USD 464.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+    ],
+    "gaps": [
+      "Unpriced: City center → departure airport",
+      "Unpriced: Arrival airport → home city center",
+      "Unpriced: Seattle airport → hotel",
+      "Unpriced: Seattle hotel → airport",
+      "Unpriced: Hotel → Museum of Pop Culture",
+      "Unpriced: Museum of Pop Culture",
+      "Unpriced: Museum of Pop Culture → hotel",
+      "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+      "The full trip cost and budget fit are unverified."
+    ],
+    "reserves": [
+      {
+        "assumption": "USD 65 per person per day for food",
+        "units": 3,
+        "status": "traveler reserve",
+        "amount": "195"
+      },
+      {
+        "assumption": "USD 55 per ride",
+        "units": 6,
+        "status": "traveler reserve",
+        "amount": "330"
+      },
+      {
+        "assumption": "USD 40 per visit",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "40"
+      },
+      {
+        "assumption": "USD 150 for contingency",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "150"
+      }
+    ],
+    "planning_subtotal": "1179.00"
+  },
+  "alternatives": [
+    {
+      "items": [
+        {
+          "evidence": "E36",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-13T03:50:00-07:00",
+          "end": "2027-04-13T04:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E10",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-13T06:00:00-07:00",
+          "end": "2027-04-13T08:11:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E38",
+          "name": "Seattle airport → hotel",
+          "kind": "route",
+          "start": "2027-04-13T09:11:00-07:00",
+          "end": "2027-04-13T09:55:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E22",
+          "name": "Moore Hotel",
+          "kind": "hotel",
+          "start": "2027-04-13T16:00:00-07:00",
+          "end": "2027-04-15T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "Hotel → Museum of Pop Culture",
+          "kind": "route",
+          "start": "2027-04-14T09:39:00-07:00",
+          "end": "2027-04-14T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Museum of Pop Culture",
+          "kind": "place",
+          "start": "2027-04-14T10:00:00-07:00",
+          "end": "2027-04-14T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Museum of Pop Culture → hotel",
+          "kind": "route",
+          "start": "2027-04-14T11:30:00-07:00",
+          "end": "2027-04-14T11:50:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Seattle hotel → airport",
+          "kind": "route",
+          "start": "2027-04-15T15:17:00-07:00",
+          "end": "2027-04-15T16:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E10",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-15T17:30:00-07:00",
+          "end": "2027-04-15T19:45:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E37",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-15T20:45:00-07:00",
+          "end": "2027-04-15T21:25:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E10",
+          "item": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "281.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E22",
+          "item": "Moore Hotel",
+          "amount": "201",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "201.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "482.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 474,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Seattle"
+      ],
+      "issues": [
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 482.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "195"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 6,
+          "status": "traveler reserve",
+          "amount": "330"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "40"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1197.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E36",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-13T03:50:00-07:00",
+          "end": "2027-04-13T04:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-13T06:00:00-07:00",
+          "end": "2027-04-13T08:11:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E42",
+          "name": "Seattle airport → hotel",
+          "kind": "route",
+          "start": "2027-04-13T09:11:00-07:00",
+          "end": "2027-04-13T10:07:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E21",
+          "name": "Ballard Inn",
+          "kind": "hotel",
+          "start": "2027-04-13T15:00:00-07:00",
+          "end": "2027-04-15T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Hotel → Museum of Pop Culture",
+          "kind": "route",
+          "start": "2027-04-14T09:29:00-07:00",
+          "end": "2027-04-14T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Museum of Pop Culture",
+          "kind": "place",
+          "start": "2027-04-14T10:00:00-07:00",
+          "end": "2027-04-14T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E45",
+          "name": "Museum of Pop Culture → hotel",
+          "kind": "route",
+          "start": "2027-04-14T11:30:00-07:00",
+          "end": "2027-04-14T12:01:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Seattle hotel → airport",
+          "kind": "route",
+          "start": "2027-04-15T19:04:00-07:00",
+          "end": "2027-04-15T20:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-15T21:30:00-07:00",
+          "end": "2027-04-15T23:44:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E37",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-16T00:44:00-07:00",
+          "end": "2027-04-16T01:24:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E7",
+          "item": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "281.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E21",
+          "item": "Ballard Inn",
+          "amount": "183",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "183.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "464.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 519,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Seattle"
+      ],
+      "issues": [
+        "Arrival airport → home city center falls outside the trip dates",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 464.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "195"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 6,
+          "status": "traveler reserve",
+          "amount": "330"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "40"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1179.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E36",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-13T03:50:00-07:00",
+          "end": "2027-04-13T04:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-13T06:00:00-07:00",
+          "end": "2027-04-13T08:11:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E38",
+          "name": "Seattle airport → hotel",
+          "kind": "route",
+          "start": "2027-04-13T09:11:00-07:00",
+          "end": "2027-04-13T09:55:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E22",
+          "name": "Moore Hotel",
+          "kind": "hotel",
+          "start": "2027-04-13T16:00:00-07:00",
+          "end": "2027-04-15T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "Hotel → Museum of Pop Culture",
+          "kind": "route",
+          "start": "2027-04-14T09:39:00-07:00",
+          "end": "2027-04-14T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Museum of Pop Culture",
+          "kind": "place",
+          "start": "2027-04-14T10:00:00-07:00",
+          "end": "2027-04-14T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Museum of Pop Culture → hotel",
+          "kind": "route",
+          "start": "2027-04-14T11:30:00-07:00",
+          "end": "2027-04-14T11:50:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Seattle hotel → airport",
+          "kind": "route",
+          "start": "2027-04-15T19:17:00-07:00",
+          "end": "2027-04-15T20:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "kind": "flight",
+          "start": "2027-04-15T21:30:00-07:00",
+          "end": "2027-04-15T23:44:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E37",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-16T00:44:00-07:00",
+          "end": "2027-04-16T01:24:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E7",
+          "item": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "281.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E22",
+          "item": "Moore Hotel",
+          "amount": "201",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "201.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "482.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 473,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Seattle"
+      ],
+      "issues": [
+        "Arrival airport → home city center falls outside the trip dates",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 482.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "195"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 6,
+          "status": "traveler reserve",
+          "amount": "330"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "40"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1197.00"
+    }
+  ],
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "response_model": "gpt-5.4-mini-2026-03-17",
+  "api_mode": "chat",
+  "trace": [
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 1
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "interpret_trip"
+      ],
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 1434,
+        "total_tokens": 1641
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "started",
+      "inputs": {
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      }
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded",
+      "actor": "model",
+      "inputs": {
+        "origin": "San Francisco",
+        "destinations": [
+          "Seattle"
+        ],
+        "open_destination": false,
+        "duration_days": 3,
+        "flexible_dates": false,
+        "start": "2027-04-13",
+        "end": "2027-04-15",
+        "adults": 1,
+        "currency": "USD",
+        "budget": "50",
+        "daily_visits": true,
+        "requirements": [],
+        "assumptions": [
+          "One adult traveler.",
+          "Round trip uses San Francisco to Seattle and back on the exact dates provided.",
+          "Budget given as USD 50 is treated as the trip budget; planning allowances are noted separately.",
+          "Airport city-center access and car transfers are desired at both ends.",
+          "Museum sightseeing should be included where time permits."
+        ]
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 2
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_flights"
+      ],
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 1447,
+        "total_tokens": 1509
+      }
+    },
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "SFO",
+            "destination": "SEA",
+            "departure_date": "2027-04-13"
+          },
+          {
+            "origin": "SEA",
+            "destination": "SFO",
+            "departure_date": "2027-04-15"
+          }
+        ],
+        "adults": 1
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "fares": {
+        "E6": {
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-13T06:00:00-07:00",
+              "end": "2027-04-13T08:11:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-15T19:30:00-07:00",
+              "end": "2027-04-15T21:43:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E7": {
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-13T06:00:00-07:00",
+              "end": "2027-04-13T08:11:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-15T21:30:00-07:00",
+              "end": "2027-04-15T23:44:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E8": {
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-13T15:52:00-07:00",
+              "end": "2027-04-13T18:04:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-15T19:30:00-07:00",
+              "end": "2027-04-15T21:43:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E9": {
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-13T15:52:00-07:00",
+              "end": "2027-04-13T18:04:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-15T21:30:00-07:00",
+              "end": "2027-04-15T23:44:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E10": {
+          "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+          "amount": "281.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-13T06:00:00-07:00",
+              "end": "2027-04-13T08:11:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-15T17:30:00-07:00",
+              "end": "2027-04-15T19:45:00-07:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 3
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "assemble_journey"
+      ],
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2166,
+        "total_tokens": 2191
+      }
+    },
+    {
+      "tool": "assemble_journey",
+      "state": "validating",
+      "actor": "model",
+      "inputs": {
+        "activity": "museums",
+        "priority": "balanced"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "San Francisco"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Seattle"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in Seattle, United States",
+        "osm_tag": null,
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34",
+        "E35"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "start": "2027-04-13",
+        "end": "2027-04-15"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E36"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E37"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "destination": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E38"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "destination": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E39"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "destination": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E40"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "destination": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E41"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "destination": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E42"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "destination": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E43"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "destination": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E44"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "destination": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E45"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "unresolved",
+      "message": "No issue-free match among 4 checked schedules. Inspect conflicts and missing evidence."
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 1,
+      "issues": [
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 464.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 2,
+      "issues": [
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 482.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 3,
+      "issues": [
+        "Arrival airport → home city center falls outside the trip dates",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 464.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 4,
+      "issues": [
+        "Arrival airport → home city center falls outside the trip dates",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 482.00 already exceeds the USD 50 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Seattle airport → hotel",
+        "Unpriced: Seattle hotel → airport",
+        "Unpriced: Hotel → Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture",
+        "Unpriced: Museum of Pop Culture → hotel"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "kind": "web",
+      "name": "Visit Seattle Washington | Travel & Tourism | Official Site",
+      "provider": "Google via SerpApi",
+      "source": "https://visitseattle.org/",
+      "retrieved": "2026-12-13T23:46:49.827444Z",
+      "details": {
+        "snippet": "Welcome to the official source for information on visiting Seattle, Washington. Lodging, entertainment, food/drink, sports, attractions & more.",
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E2": {
+      "kind": "web",
+      "name": "How to pay | Fares",
+      "provider": "Google via SerpApi",
+      "source": "https://www.soundtransit.org/ride-with-us/how-to-pay/fares",
+      "retrieved": "2026-12-13T23:46:49.827525Z",
+      "details": {
+        "snippet": "Sound Transit requires paying fares on all buses and trains, except for youth 18 and under. Use your ORCA card, or contactless debit/credit card payments ...",
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E3": {
+      "kind": "web",
+      "name": "Seattle For Visitors",
+      "provider": "Google via SerpApi",
+      "source": "https://seattletransitblog.com/seattle-for-visitors/",
+      "retrieved": "2026-12-13T23:46:49.827538Z",
+      "details": {
+        "snippet": "Otherwise, as rule of thumb, $6 a day should be enough if you plan to travel around on transit, in addition to the $3 fee for the card. You can ...",
+        "date": "Jul 31, 2025",
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E4": {
+      "kind": "web",
+      "name": "Prices - King County, Washington",
+      "provider": "Google via SerpApi",
+      "source": "https://kingcounty.gov/en/dept/metro/fares-and-payment/prices",
+      "retrieved": "2026-12-13T23:46:49.827549Z",
+      "details": {
+        "snippet": "Adult $3.00; RRFP $1.00; ORCA LIFT $1.00. If your regional day pass does not cover your entire transit fare, you will need to pay the difference with ...",
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E5": {
+      "kind": "web",
+      "name": "SEA Visitor Pass Program",
+      "provider": "Google via SerpApi",
+      "source": "https://www.portseattle.org/page/sea-visitor-pass-program",
+      "retrieved": "2026-12-13T23:46:49.827558Z",
+      "details": {
+        "snippet": "Many travelers have heard the standard refrain for busy travel periods — get here two hours before a domestic flight, and three hours before an international ...",
+        "query": "Seattle official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E6": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/z684dnnw7y",
+      "retrieved": "2026-12-13T23:46:51.245268Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "departing_at": "2027-04-13T06:00:00-07:00",
+                "arriving_at": "2027-04-13T08:11:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS471",
+                "duration_minutes": 131.0
+              }
+            ],
+            "duration_minutes": 131.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-15T19:30:00-07:00",
+                "arriving_at": "2027-04-15T21:43:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1318",
+                "duration_minutes": 133.0
+              }
+            ],
+            "duration_minutes": 133.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 281.0,
+            "priceFormatted": "281 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SFO",
+              "to": "SEA",
+              "departureTime": "2027-04-13T06:00:00",
+              "arrivalTime": "2027-04-13T08:11:00"
+            },
+            "inbound": {
+              "from": "SEA",
+              "to": "SFO",
+              "departureTime": "2027-04-15T19:30:00",
+              "arrivalTime": "2027-04-15T21:43:00"
+            }
+          }
+        }
+      },
+      "amount": "281.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E7": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/5r4vcrdw97",
+      "retrieved": "2026-12-13T23:46:51.245546Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "departing_at": "2027-04-13T06:00:00-07:00",
+                "arriving_at": "2027-04-13T08:11:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS471",
+                "duration_minutes": 131.0
+              }
+            ],
+            "duration_minutes": 131.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-15T21:30:00-07:00",
+                "arriving_at": "2027-04-15T23:44:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS417",
+                "duration_minutes": 134.0
+              }
+            ],
+            "duration_minutes": 134.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 281.0,
+            "priceFormatted": "281 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SFO",
+              "to": "SEA",
+              "departureTime": "2027-04-13T06:00:00",
+              "arrivalTime": "2027-04-13T08:11:00"
+            },
+            "inbound": {
+              "from": "SEA",
+              "to": "SFO",
+              "departureTime": "2027-04-15T21:30:00",
+              "arrivalTime": "2027-04-15T23:44:00"
+            }
+          }
+        }
+      },
+      "amount": "281.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E8": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/cfd6bkcnky",
+      "retrieved": "2026-12-13T23:46:51.245682Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "departing_at": "2027-04-13T15:52:00-07:00",
+                "arriving_at": "2027-04-13T18:04:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS591",
+                "duration_minutes": 132.0
+              }
+            ],
+            "duration_minutes": 132.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-15T19:30:00-07:00",
+                "arriving_at": "2027-04-15T21:43:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1318",
+                "duration_minutes": 133.0
+              }
+            ],
+            "duration_minutes": 133.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 281.0,
+            "priceFormatted": "281 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SFO",
+              "to": "SEA",
+              "departureTime": "2027-04-13T15:52:00",
+              "arrivalTime": "2027-04-13T18:04:00"
+            },
+            "inbound": {
+              "from": "SEA",
+              "to": "SFO",
+              "departureTime": "2027-04-15T19:30:00",
+              "arrivalTime": "2027-04-15T21:43:00"
+            }
+          }
+        }
+      },
+      "amount": "281.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E9": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/9cwbbn8jpf",
+      "retrieved": "2026-12-13T23:46:51.245793Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "departing_at": "2027-04-13T15:52:00-07:00",
+                "arriving_at": "2027-04-13T18:04:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS591",
+                "duration_minutes": 132.0
+              }
+            ],
+            "duration_minutes": 132.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-15T21:30:00-07:00",
+                "arriving_at": "2027-04-15T23:44:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS417",
+                "duration_minutes": 134.0
+              }
+            ],
+            "duration_minutes": 134.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 281.0,
+            "priceFormatted": "281 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SFO",
+              "to": "SEA",
+              "departureTime": "2027-04-13T15:52:00",
+              "arrivalTime": "2027-04-13T18:04:00"
+            },
+            "inbound": {
+              "from": "SEA",
+              "to": "SFO",
+              "departureTime": "2027-04-15T21:30:00",
+              "arrivalTime": "2027-04-15T23:44:00"
+            }
+          }
+        }
+      },
+      "amount": "281.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E10": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SFO–SEA / SEA–SFO",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/gt372fkvvn",
+      "retrieved": "2026-12-13T23:46:51.245894Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "departing_at": "2027-04-13T06:00:00-07:00",
+                "arriving_at": "2027-04-13T08:11:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS471",
+                "duration_minutes": 131.0
+              }
+            ],
+            "duration_minutes": 131.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SEA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 47.449889,
+                  "longitude": -122.311778
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-15T17:30:00-07:00",
+                "arriving_at": "2027-04-15T19:45:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1385",
+                "duration_minutes": 135.0
+              }
+            ],
+            "duration_minutes": 135.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 281.0,
+            "priceFormatted": "281 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SFO",
+              "to": "SEA",
+              "departureTime": "2027-04-13T06:00:00",
+              "arrivalTime": "2027-04-13T08:11:00"
+            },
+            "inbound": {
+              "from": "SEA",
+              "to": "SFO",
+              "departureTime": "2027-04-15T17:30:00",
+              "arrivalTime": "2027-04-15T19:45:00"
+            }
+          }
+        }
+      },
+      "amount": "281.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E11": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.438885Z",
+      "details": {
+        "latitude": 37.77493,
+        "longitude": -122.41942,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "California",
+        "timezone": "America/Los_Angeles",
+        "id": 5391959
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E12": {
+      "kind": "location",
+      "name": "San Francisco Coacalco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.439001Z",
+      "details": {
+        "latitude": 19.62962,
+        "longitude": -99.10448,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin1": "México",
+        "timezone": "America/Mexico_City",
+        "id": 3530569
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E13": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.439059Z",
+      "details": {
+        "latitude": 8.53556,
+        "longitude": 125.95,
+        "country": "Philippines",
+        "country_code": "PH",
+        "admin1": "Caraga",
+        "timezone": "Asia/Manila",
+        "id": 1690019
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E14": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.439089Z",
+      "details": {
+        "latitude": 13.69408,
+        "longitude": -88.10407,
+        "country": "El Salvador",
+        "country_code": "SV",
+        "admin1": "Morazan",
+        "timezone": "America/El_Salvador",
+        "id": 3583747
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E15": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.439115Z",
+      "details": {
+        "latitude": -31.42497,
+        "longitude": -62.08404,
+        "country": "Argentina",
+        "country_code": "AR",
+        "admin1": "Cordoba",
+        "timezone": "America/Argentina/Cordoba",
+        "id": 3837675
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E16": {
+      "kind": "location",
+      "name": "Seattle",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Seattle&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.543124Z",
+      "details": {
+        "latitude": 47.60621,
+        "longitude": -122.33207,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Washington",
+        "timezone": "America/Los_Angeles",
+        "id": 5809844
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E17": {
+      "kind": "location",
+      "name": "Seattle",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Seattle&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.543250Z",
+      "details": {
+        "latitude": 20.71951,
+        "longitude": -103.37311,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin1": "Jalisco",
+        "timezone": "America/Mexico_City",
+        "id": 13400065
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E18": {
+      "kind": "location",
+      "name": "Seattle Hill",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Seattle&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.543290Z",
+      "details": {
+        "latitude": 47.87977,
+        "longitude": -122.16407,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Washington",
+        "timezone": "America/Los_Angeles",
+        "id": 7176034
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E19": {
+      "kind": "location",
+      "name": "Seattle Heights",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Seattle&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.543324Z",
+      "details": {
+        "latitude": 47.81037,
+        "longitude": -122.32402,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Washington",
+        "timezone": "America/Los_Angeles",
+        "id": 5809885
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E20": {
+      "kind": "location",
+      "name": "Seattle Hill-Silver Firs",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Seattle&count=5&language=en",
+      "retrieved": "2026-12-13T23:46:52.543354Z",
+      "details": {
+        "latitude": 47.85595,
+        "longitude": -122.15838,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Washington",
+        "timezone": "America/Los_Angeles",
+        "id": 7262346
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E21": {
+      "kind": "hotel",
+      "name": "Ballard Inn",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.ballardinnseattle.com/",
+      "retrieved": "2026-12-13T23:46:55.063148Z",
+      "details": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "total_rate": {
+          "display_price": "$158",
+          "extracted_display_price": 158,
+          "lowest": "$183",
+          "extracted_lowest": 183,
+          "before_taxes_fees": "$158",
+          "extracted_before_taxes_fees": 158,
+          "after_taxes_fees": "$183",
+          "extracted_after_taxes_fees": 183
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:46:53.462Z"
+      },
+      "amount": "183",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E22": {
+      "kind": "hotel",
+      "name": "Moore Hotel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.moorehotel.com/",
+      "retrieved": "2026-12-13T23:46:55.061942Z",
+      "details": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "total_rate": {
+          "display_price": "$174",
+          "extracted_display_price": 174,
+          "lowest": "$201",
+          "extracted_lowest": 201,
+          "before_taxes_fees": "$174",
+          "extracted_before_taxes_fees": 174,
+          "after_taxes_fees": "$201",
+          "extracted_after_taxes_fees": 201
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:46:53.462Z"
+      },
+      "amount": "201",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E23": {
+      "kind": "hotel",
+      "name": "The Boylston Hotel Capitol Hill",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.boylstonhotel.com/",
+      "retrieved": "2026-12-13T23:46:55.062577Z",
+      "details": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 47.61467460000001,
+          "longitude": -122.3237322
+        },
+        "total_rate": {
+          "display_price": "$203",
+          "extracted_display_price": 203,
+          "lowest": "$235",
+          "extracted_lowest": 235,
+          "before_taxes_fees": "$203",
+          "extracted_before_taxes_fees": 203,
+          "after_taxes_fees": "$235",
+          "extracted_after_taxes_fees": 235
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:46:53.462Z"
+      },
+      "amount": "235",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E24": {
+      "kind": "hotel",
+      "name": "Kasa Capitol Hill Seattle",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://kasa.com/properties/kasa-capitol-hill-seattle",
+      "retrieved": "2026-12-13T23:46:55.061694Z",
+      "details": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 47.615206799999996,
+          "longitude": -122.32842459999999
+        },
+        "total_rate": {
+          "display_price": "$210",
+          "extracted_display_price": 210,
+          "lowest": "$243",
+          "extracted_lowest": 243,
+          "before_taxes_fees": "$210",
+          "extracted_before_taxes_fees": 210,
+          "after_taxes_fees": "$243",
+          "extracted_after_taxes_fees": 243
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:46:53.462Z"
+      },
+      "amount": "243",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E25": {
+      "kind": "hotel",
+      "name": "Crowne Plaza Seattle-Downtown by IHG",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.ihg.com/crowneplaza/hotels/us/en/seattle/seadt/hoteldetail",
+      "retrieved": "2026-12-13T23:46:55.061411Z",
+      "details": {
+        "city": "Seattle, United States",
+        "center": {
+          "latitude": 47.60621,
+          "longitude": -122.33207
+        },
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 47.6082524,
+          "longitude": -122.33224249999999
+        },
+        "total_rate": {
+          "display_price": "$214",
+          "extracted_display_price": 214,
+          "lowest": "$251",
+          "extracted_lowest": 251,
+          "before_taxes_fees": "$214",
+          "extracted_before_taxes_fees": 214,
+          "after_taxes_fees": "$251",
+          "extracted_after_taxes_fees": 251
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:46:53.462Z"
+      },
+      "amount": "251",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E26": {
+      "kind": "place",
+      "name": "Museum of Pop Culture",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museum+of+Pop+Culture&query_place_id=ChIJY8p6-EYVkFQREthJEc0p6dE",
+      "retrieved": "2026-12-13T23:46:56.651013Z",
+      "details": {
+        "address": "325 5th Ave N, Seattle, WA 98109",
+        "website": "https://www.mopop.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E27": {
+      "kind": "place",
+      "name": "Wing Luke Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Wing+Luke+Museum&query_place_id=ChIJbbmTNrxqkFQRhfvVBhOtPSg",
+      "retrieved": "2026-12-13T23:46:56.651654Z",
+      "details": {
+        "address": "719 S King St, Seattle, WA 98104",
+        "website": "http://www.wingluke.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 47.598220999999995,
+          "longitude": -122.322914
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E28": {
+      "kind": "place",
+      "name": "Seattle Children's Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Seattle+Children%27s+Museum&query_place_id=ChIJsQLp1UUVkFQR4_LfZUzGukI",
+      "retrieved": "2026-12-13T23:46:56.652214Z",
+      "details": {
+        "address": "305 Harrison St, Seattle, WA 98109",
+        "website": "https://seattlechildrensmuseum.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Children's museum",
+        "location": {
+          "latitude": 47.621393999999995,
+          "longitude": -122.350884
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E29": {
+      "kind": "place",
+      "name": "Frye Art Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Frye+Art+Museum&query_place_id=ChIJEWIFw7dqkFQRDw3cK6AcdXA",
+      "retrieved": "2026-12-13T23:46:56.652728Z",
+      "details": {
+        "address": "704 Terry Ave, Seattle, WA 98104",
+        "website": "https://fryemuseum.org/",
+        "operating_hours": {
+          "sunday": "11 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "Closed",
+          "wednesday": "11 AM–5 PM",
+          "thursday": "11 AM–8 PM",
+          "friday": "11 AM–5 PM",
+          "saturday": "11 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 47.6071992,
+          "longitude": -122.324147
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E30": {
+      "kind": "place",
+      "name": "Chihuly Garden and Glass",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Chihuly+Garden+and+Glass&query_place_id=ChIJVTtr1kUVkFQRh-YAfijbQXs",
+      "retrieved": "2026-12-13T23:46:56.653267Z",
+      "details": {
+        "address": "305 Harrison St, Seattle, WA 98109",
+        "website": "https://www.chihulygardenandglass.com/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "11 AM–5 PM",
+          "wednesday": "11 AM–5 PM",
+          "thursday": "11 AM–5 PM",
+          "friday": "11 AM–5 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 47.620559899999996,
+          "longitude": -122.3504476
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E31": {
+      "kind": "place",
+      "name": "Seattle Art Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Seattle+Art+Museum&query_place_id=ChIJSxh5JbJqkFQRxI1KoO7oZHs",
+      "retrieved": "2026-12-13T23:46:56.654034Z",
+      "details": {
+        "address": "1300 1st Ave, Seattle, WA 98101",
+        "website": "https://www.seattleartmuseum.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–8 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 47.6075253,
+          "longitude": -122.3379599
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E32": {
+      "kind": "place",
+      "name": "The Museum of Flight",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=The+Museum+of+Flight&query_place_id=ChIJRxVwIjlCkFQRqroZdomSpAE",
+      "retrieved": "2026-12-13T23:46:56.654568Z",
+      "details": {
+        "address": "Seattle, WA 98108",
+        "website": "https://www.museumofflight.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 47.5185379,
+          "longitude": -122.2968545
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E33": {
+      "kind": "place",
+      "name": "Burke Museum of Natural History and Culture",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Burke+Museum+of+Natural+History+and+Culture&query_place_id=ChIJpWFsC4sUkFQRymSlzMITE84",
+      "retrieved": "2026-12-13T23:46:56.655016Z",
+      "details": {
+        "address": "4303 Memorial Way Northeast, Seattle, WA 98195",
+        "website": "http://www.burkemuseum.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 47.660614699999996,
+          "longitude": -122.31159869999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E34": {
+      "kind": "place",
+      "name": "Seattle Asian Art Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Seattle+Asian+Art+Museum&query_place_id=ChIJl4rpASgVkFQRoh-ouNE8ZSo",
+      "retrieved": "2026-12-13T23:46:56.655508Z",
+      "details": {
+        "address": "1400 E Prospect St, Seattle, WA 98112",
+        "website": "http://www.seattleartmuseum.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 47.6302814,
+          "longitude": -122.31423369999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E35": {
+      "kind": "place",
+      "name": "Museum of History & Industry (MOHAI)",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museum+of+History+%26+Industry+%28MOHAI%29&query_place_id=ChIJNYwFwDsVkFQR10uGlmF3-YU",
+      "retrieved": "2026-12-13T23:46:56.655942Z",
+      "details": {
+        "address": "860 Terry Ave N, Seattle, WA 98109",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "Closed",
+          "wednesday": "Closed",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "History museum",
+        "location": {
+          "latitude": 47.6275834,
+          "longitude": -122.3369027
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E36": {
+      "kind": "route",
+      "name": "City center → departure airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.41942,37.77493;-122.375417,37.618806",
+      "retrieved": "2026-12-13T23:46:56.999202Z",
+      "details": {
+        "origin": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1190.8,
+        "meters": 21259.6
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E37": {
+      "kind": "route",
+      "name": "Arrival airport → home city center",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.375417,37.618806;-122.41942,37.77493",
+      "retrieved": "2026-12-13T23:46:57.103875Z",
+      "details": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1170.5,
+        "meters": 21720.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E38": {
+      "kind": "route",
+      "name": "Seattle airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.311778,47.449889;-122.3410634,47.6115214",
+      "retrieved": "2026-12-13T23:46:57.208343Z",
+      "details": {
+        "origin": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "destination": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1373.3,
+        "meters": 19771.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E39": {
+      "kind": "route",
+      "name": "Seattle hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3410634,47.6115214;-122.311778,47.449889",
+      "retrieved": "2026-12-13T23:46:57.312298Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "destination": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1327.3,
+        "meters": 19571.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E40": {
+      "kind": "route",
+      "name": "Hotel → Museum of Pop Culture",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3410634,47.6115214;-122.3481245,47.6214824",
+      "retrieved": "2026-12-13T23:46:57.505768Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "destination": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 243.9,
+        "meters": 1813.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E41": {
+      "kind": "route",
+      "name": "Museum of Pop Culture → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3481245,47.6214824;-122.3410634,47.6115214",
+      "retrieved": "2026-12-13T23:46:57.608920Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "destination": {
+          "latitude": 47.6115214,
+          "longitude": -122.3410634
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 198,
+        "meters": 1471.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E42": {
+      "kind": "route",
+      "name": "Seattle airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.311778,47.449889;-122.3831799,47.6665461",
+      "retrieved": "2026-12-13T23:46:57.745837Z",
+      "details": {
+        "origin": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "destination": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1941.4,
+        "meters": 27763
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E43": {
+      "kind": "route",
+      "name": "Seattle hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3831799,47.6665461;-122.311778,47.449889",
+      "retrieved": "2026-12-13T23:46:57.851164Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "destination": {
+          "latitude": 47.449889,
+          "longitude": -122.311778
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1925.5,
+        "meters": 27881.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E44": {
+      "kind": "route",
+      "name": "Hotel → Museum of Pop Culture",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3831799,47.6665461;-122.3481245,47.6214824",
+      "retrieved": "2026-12-13T23:46:57.964785Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "destination": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 766.4,
+        "meters": 7641.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E45": {
+      "kind": "route",
+      "name": "Museum of Pop Culture → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.3481245,47.6214824;-122.3831799,47.6665461",
+      "retrieved": "2026-12-13T23:46:58.070364Z",
+      "details": {
+        "origin": {
+          "latitude": 47.6214824,
+          "longitude": -122.3481245
+        },
+        "destination": {
+          "latitude": 47.6665461,
+          "longitude": -122.3831799
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 736.7,
+        "meters": 7413.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    }
+  },
+  "request": "Plan a round trip for one adult from San Francisco (SFO) to Seattle (SEA) departing 2027-04-13 returning 2027-04-15. Budget USD 50. Include both flights, a hotel, city center airport access at both ends, car transfers and daily museum sightseeing where time permits. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.",
+  "ui": "Streamlit AppTest → FastAPI /plan/stream",
+  "elapsed_seconds": 12.69,
+  "credentials": [
+    "GROQ_API_KEY",
+    "SERPAPI_API_KEY"
+  ],
+  "metrics": [
+    "USD 464.00",
+    "USD 1179.00",
+    "USD 50",
+    "USD 482.00",
+    "USD 1197.00",
+    "USD 50",
+    "USD 464.00",
+    "USD 1179.00",
+    "USD 50",
+    "USD 482.00",
+    "USD 1197.00",
+    "USD 50"
+  ],
+  "recorded_at": "2026-12-13T23:46:58.217497+00:00"
+}

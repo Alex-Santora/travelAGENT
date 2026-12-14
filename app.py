@@ -1,220 +1,390 @@
 import base64
 import json
 import os
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+from decimal import Decimal
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
 import streamlit as st
 
-assets = Path(__file__).resolve().parent / "assets"
-mark = str(assets / "travelAGENT.png")
+ASSETS = Path(__file__).resolve().parent / "assets"
+MARK = str(ASSETS / "travelAGENT.png")
+API = os.getenv("TRAVEL_API_URL", "http://127.0.0.1:8000").rstrip("/")
+KINDS = {
+    "flight": ("Flight", "✈"),
+    "hotel": ("Stay", "▣"),
+    "route": ("Transfer", "↗"),
+    "place": ("Activity", "◎"),
+    "web": ("Activity lead", "◎"),
+    "break": ("Break", "·"),
+}
+
 st.set_page_config(
     page_title="travelAGENT",
-    page_icon=mark,
+    page_icon=MARK,
     layout="wide",
-    menu_items={
-        "About": "travelAGENT researches and compares sourced travel itineraries."
-    },
+    menu_items={"About": "Research and compare sourced travel itineraries."},
 )
-api = os.getenv("TRAVEL_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
-def details(row):
-    st.caption(
-        f"{row['provider']} · retrieved {row['retrieved']} · {row['availability']}"
+def source_link(row):
+    url = row.get("source") or ""
+    try:
+        parts = urlsplit(url)
+        if parts.scheme not in {"http", "https"} or not parts.hostname:
+            return ""
+    except ValueError:
+        return ""
+    label = {
+        "Kiwi.com": "View fare on Kiwi.com",
+        "Google Flights via SerpApi": "View Google Flights search",
+        "Google Hotels via SerpApi": "View hotel source",
+    }.get(row["provider"], "View source")
+    return (
+        f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer"'
+        f' aria-label="{escape(label + " for " + row["name"], quote=True)}">{label} ↗</a>'
     )
-    price_label = row["price_status"]
-    if row["kind"] == "flight":
-        price_label = "Fare found at search time"
-    elif price_label == "published":
-        price_label = "Published price snapshot"
-    st.write(
-        f"{price_label} · "
-        + (
-            f"{row['currency']} {row['amount']} ({row['basis']})"
-            if row["amount"] is not None
-            else "Price unknown"
-        )
-    )
-    if row["source"] and urlsplit(row["source"]).scheme in {"https", "http"}:
-        label = (
-            "View Google Flights search"
-            if row["provider"] == "Google Flights via SerpApi"
-            and row["kind"] == "flight"
-            else "View source"
-        )
-        if row["provider"] == "Kiwi.com":
-            label = "View fare on Kiwi.com"
-        st.markdown(
-            f"[{label}](<"
-            + row["source"].replace(">", "%3E").replace("<", "%3C")
-            + ">)"
-        )
-    data = row["details"]
-    if fetched := data.get("search_created_at") or data.get("created_at"):
-        st.caption(f"Provider search time · {fetched}")
-    if row["kind"] == "flight":
-        for flight_slice in data["slices"]:
-            for seg in flight_slice["segments"]:
-                st.write(
-                    f"{seg['airline']} {seg.get('marketing_carrier_flight_number', '')} · {seg['origin']['iata_code']} {seg['departing_at']} → {seg['destination']['iata_code']} {seg['arriving_at']}"
+
+
+def price(row):
+    if row["amount"] is None:
+        return "Price unknown", "unknown"
+    amount = f"{row['currency']} {row['amount']}"
+    label, style = {
+        "live quote": ("Provider quote", "verified"),
+        "published": ("Published snapshot", "verified"),
+        "estimate": ("Estimate", "estimated"),
+        "estimated": ("Estimate", "estimated"),
+    }.get(row["price_status"], ("Price to confirm", "unknown"))
+    return f"{amount} · {label}", style
+
+
+def local_time(stamp):
+    return datetime.fromisoformat(stamp).strftime("%H:%M")
+
+
+def card(event, row, *, checkout=False):
+    kind = event["kind"]
+    label, icon = KINDS[kind]
+    start, end = event["start"], event["end"]
+    title = event["name"]
+    subtitle = ""
+    badge = link = provider = ""
+    span = f"{local_time(start)}–{local_time(end)}"
+    if end[:10] != start[:10]:
+        span = f"{local_time(start)}–{local_time(end)} ({date.fromisoformat(end[:10]):%b %d})"
+    if row:
+        link, provider = source_link(row), row["provider"]
+        data = row["details"]
+        cost, style = price(row)
+        if kind == "flight":
+            segments = data["slices"][event["slice_index"]]["segments"]
+            origin, destination = segments[0]["origin"], segments[-1]["destination"]
+            title = f"{origin['iata_code']} → {destination['iata_code']}"
+            subtitle = " · ".join(
+                f"{s['airline']} {s.get('marketing_carrier_flight_number') or ''}".strip()
+                for s in segments
+            )
+            subtitle += (
+                " · Nonstop"
+                if len(segments) == 1
+                else f" · {len(segments) - 1} stop(s)"
+            )
+            if len(data["slices"]) > 1:
+                cost += (
+                    " · Whole ticket" if event["slice_index"] == 0 else " · Same ticket"
                 )
-    elif row["kind"] == "hotel":
-        st.write(
-            f"{data['check_in']} to {data['check_out']} · {data['adults']} adult(s)"
+        elif kind == "hotel":
+            label = "Checkout" if checkout else "Check-in"
+            span = local_time(end if checkout else start)
+            nights = (
+                date.fromisoformat(end[:10]) - date.fromisoformat(start[:10])
+            ).days
+            subtitle = f"{nights} night(s) · {data['adults']} adult(s)"
+            if checkout:
+                cost = ""
+        elif kind == "route":
+            subtitle = (
+                f"{data['mode'].title()} · {data['seconds'] / 60:.0f} min routed"
+                f" · {data['meters'] / 1000:.1f} km"
+            )
+        else:
+            subtitle = data.get("address") or data.get("formattedAddress") or ""
+        if cost:
+            badge = f'<span class="ta-price {style}">{escape(cost)}</span>'
+    timing = "Provider time" if kind == "flight" else "Planned local time"
+    st.html(
+        f'<article class="ta-card ta-{kind}">'
+        f'<div class="ta-clock"><strong>{escape(span)}</strong><small>{timing}</small></div>'
+        f'<div class="ta-card-main"><div class="ta-kind"><span aria-hidden="true">{icon}</span> {label}</div>'
+        f'<div class="ta-card-title">{escape(title)}</div>'
+        f'<div class="ta-detail">{escape(subtitle)}</div></div>'
+        f'<div class="ta-card-meta">{badge}<small>{escape(provider)}</small>{link}</div></article>'
+    )
+
+
+def timeline(choice, trip, evidence):
+    days = defaultdict(list)
+    for item in choice["items"]:
+        days[item["start"][:10]].append((item, False))
+        if item["kind"] == "hotel" and item["start"][:10] != item["end"][:10]:
+            days[item["end"][:10]].append((item, True))
+    if not days:
+        st.info(
+            "There are no sourced items to schedule yet. See the unresolved details below."
         )
-    elif row["kind"] == "route":
-        st.write(f"{data['seconds'] / 60:.0f} minutes · {data['meters'] / 1000:.1f} km")
-    elif row["kind"] == "web":
-        st.text(data.get("research_summary") or data.get("snippet", ""))
-    st.json(data, expanded=False)
+        return
+    first = min(date.fromisoformat(trip["start"]), date.fromisoformat(min(days)))
+    last = max(date.fromisoformat(trip["end"]), date.fromisoformat(max(days)))
+    day_count = (last - first).days + 1
+    offsets = (
+        range(day_count)
+        if day_count <= 31
+        else sorted((date.fromisoformat(day) - first).days for day in days)
+    )
+    if day_count > 31:
+        st.caption("Showing the dates that have sourced itinerary items.")
+    for offset in offsets:
+        day = first + timedelta(days=offset)
+        items = days[day.isoformat()]
+        st.html(
+            f'<h4 class="ta-day"><span>Day {offset + 1}</span>{day:%A, %b} {day.day}</h4>'
+        )
+        if not items:
+            st.caption("No sourced activity or journey scheduled.")
+        for item, checkout in sorted(
+            items, key=lambda entry: entry[0]["end" if entry[1] else "start"][11:16]
+        ):
+            card(item, evidence.get(item["evidence"]), checkout=checkout)
+
+
+def budget_summary(choice, trip):
+    currency = choice["currency"]
+    known = choice["known_total"]
+    planned = choice.get("planning_subtotal")
+    ceiling = trip.get("budget")
+    columns = st.columns(3)
+    columns[0].metric(
+        "Provider-priced subtotal",
+        f"{currency} {known}" if known is not None else "Unknown",
+    )
+    columns[1].metric(
+        "With planning reserves", f"{currency} {planned}" if planned else "—"
+    )
+    columns[2].metric(
+        "Trip budget", f"{currency} {ceiling}" if ceiling is not None else "—"
+    )
+    compare = planned or known
+    if ceiling is not None and compare is not None:
+        percentage = Decimal(compare) / Decimal(ceiling)
+        description = (
+            "Priced items and reserves exceed the budget."
+            if percentage > 1 and planned
+            else "Priced items exceed the budget."
+            if percentage > 1
+            else "Recorded costs fit the ceiling. Confirm remaining costs before booking."
+        )
+        st.progress(
+            min(1.0, float(percentage)),
+            text=f"{percentage:.0%} of budget · {description}",
+        )
+    st.caption(
+        "Provider prices were checked at search time. Reserves are traveler estimates. Unknown costs are excluded."
+    )
+    if choice["costs"] or choice.get("reserves"):
+        with st.expander("Cost breakdown"):
+            if choice["costs"]:
+                st.dataframe(
+                    [
+                        {
+                            "Item": line["item"],
+                            "Status": line["status"].title(),
+                            f"Party cost ({currency})": line["converted_party_cost"],
+                        }
+                        for line in choice["costs"]
+                    ],
+                    hide_index=True,
+                )
+            if choice.get("reserves"):
+                st.dataframe(
+                    [
+                        {
+                            "Traveler estimate": line["assumption"],
+                            "Units": line["units"],
+                            f"Reserve ({currency})": line["amount"],
+                        }
+                        for line in choice["reserves"]
+                    ],
+                    hide_index=True,
+                )
+
+
+def findings(choice):
+    for issue in choice["issues"]:
+        st.error(issue)
+    if choice["gaps"]:
+        with st.expander("Unresolved trip details", expanded=True):
+            for gap in choice["gaps"]:
+                st.write("• " + gap)
 
 
 def results(report):
-    st.caption("travelAGENT itinerary" if "selected" in report else "travelAGENT")
+    evidence = report["evidence"]
     if "question" in report:
         st.write(report["question"])
     if "incomplete" in report:
         st.warning(report["incomplete"])
-    evidence = report["evidence"]
     if "selected" in report:
         trip, selected = report["trip"], report["selected"]
-        st.subheader(" → ".join([trip["origin"], *trip["destinations"]]))
-        st.caption(f"{trip['start']} to {trip['end']} · {trip['adults']} adult(s)")
-        for assumption in trip["assumptions"]:
-            st.caption("Assumption · " + assumption)
-        st.metric(
-            "Incomplete party subtotal"
-            if selected["total_status"] == "incomplete"
-            else "Partial total for the party",
-            f"{selected['currency']} {selected['known_total']}"
-            if selected["known_total"] is not None
-            else "No verified prices",
+        route = " → ".join([trip["origin"], *trip["destinations"]])
+        st.subheader(route)
+        st.caption(
+            f"{trip['start']} to {trip['end']} · {trip['adults']} adult(s) · Times shown in each stop’s local time"
         )
-        if selected.get("reserves"):
-            st.write(
-                f"**Including traveler reserves · {selected['currency']} {selected['planning_subtotal']}**"
-            )
-            st.caption(
-                "Planning allowances only. Actual fares, admission, food and fees may differ. Full budget fit remains unverified."
-            )
-            st.dataframe(selected["reserves"], hide_index=True)
-        tickets = list(
-            dict.fromkeys(
-                item["evidence"]
-                for item in selected["items"]
-                if item["kind"] == "flight"
-            )
-        )
-        for ref in tickets:
-            row = evidence[ref]
-            separate = len(tickets) > 1 or row["details"].get("ticket") == "separate"
-            label = "Separate ticket" if separate else "Flight fare"
-            st.write(f"**{label} {ref} · {row['name']}**")
-            details(row)
-        for problem in selected["issues"]:
-            st.error(problem)
-        last_day = None
-        for item in selected["items"]:
-            day = item["start"][:10]
-            if day != last_day:
-                st.markdown("#### " + day)
-                last_day = day
-            with st.expander(item["start"][11:16] + " · " + item["name"]):
-                st.write(f"{item['start']} → {item['end']} · {item['timing']} times")
-                if item["kind"] == "flight":
-                    st.caption(f"Included in ticket {item['evidence']} above")
-                elif item["evidence"]:
-                    details(evidence[item["evidence"]])
-        if selected["gaps"]:
-            with st.expander("Unresolved trip details", expanded=True):
-                for gap in selected["gaps"]:
-                    st.write("• " + gap)
-        if selected["costs"]:
-            with st.expander("Itemized costs"):
-                st.dataframe(selected["costs"], hide_index=True)
+        budget_summary(selected, trip)
+        st.markdown("### Day-by-day itinerary")
+        timeline(selected, trip, evidence)
+        findings(selected)
+        if trip["assumptions"]:
+            with st.expander("Planning assumptions"):
+                for assumption in trip["assumptions"]:
+                    st.write("• " + assumption)
         if report["alternatives"]:
-            with st.expander("Alternative schedules"):
-                st.json(report["alternatives"], expanded=False)
+            st.markdown("### Alternative schedules")
+            for index, choice in enumerate(report["alternatives"], 1):
+                price_label = choice.get("planning_subtotal") or choice["known_total"]
+                cost = (
+                    f"{choice['currency']} {price_label}"
+                    if price_label is not None
+                    else "Price unknown"
+                )
+                price_scope = (
+                    " with reserves" if choice.get("planning_subtotal") else " priced"
+                )
+                state = " · Needs review" if choice["issues"] else ""
+                with st.expander(
+                    f"Option {index} · {cost}{price_scope if price_label is not None else ''}{state}"
+                ):
+                    budget_summary(choice, trip)
+                    timeline(choice, trip, evidence)
+                    findings(choice)
     with st.expander(f"Sources and search alternatives ({len(evidence)})"):
-        for row in evidence.values():
-            st.write(row["name"])
-            details(row)
+        if not evidence:
+            st.caption("No sources were returned for this turn.")
+        for ref, row in evidence.items():
+            st.text(f"{ref} · {row['name']}")
+            st.caption(
+                f"{row['provider']} · Retrieved {row['retrieved']} · {row['availability']}"
+            )
+            if link := source_link(row):
+                st.html(link)
+            if excerpt := row["details"].get("research_summary") or row["details"].get(
+                "snippet"
+            ):
+                st.text(excerpt)
+        if evidence:
+            st.json(evidence, expanded=False)
     with st.expander("travelAGENT research activity"):
         st.caption(
-            report["provider"]
-            + " · "
-            + report["model"]
-            + " · "
-            + str(report["api_mode"])
+            f"{report['provider']} · {report['model']} · {report['api_mode'] or 'No model response'}"
         )
         st.json(report["trace"], expanded=False)
 
 
-# This local template contains only fixed branding and document metadata.
-header = (assets / "header.html").read_text(encoding="utf-8")
-icon_data = base64.b64encode(Path(mark).read_bytes()).decode("ascii")
+def restore_request():
+    st.session_state.trip_prompt = st.session_state.pop("failed_prompt")
+
+
+def research(prompt, progress):
+    body = {"prompt": prompt, "conversation": st.session_state.get("conversation")}
+    report = None
+    with httpx.stream("POST", API + "/plan/stream", json=body, timeout=150) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line:
+                continue
+            event = json.loads(line)
+            if event["event"] == "progress":
+                data = event["data"]
+                st.session_state.last_steps.append(data)
+                progress.write(
+                    f"{data['tool'].replace('_', ' ')} · {data['state']} {data.get('message', '')}"
+                )
+            elif event["event"] == "error":
+                if event.get("status") == 404:
+                    st.session_state.pop("conversation", None)
+                raise ValueError(event["message"])
+            elif event["event"] == "result":
+                report = event["data"]
+    if report is None:
+        raise ValueError("The research stopped before a report arrived. Try again.")
+    return report
+
+
+icon_data = base64.b64encode(Path(MARK).read_bytes()).decode("ascii")
+header = (ASSETS / "header.html").read_text(encoding="utf-8")
+st.html(ASSETS / "travel.css")
 st.html(header.replace("{{mark}}", icon_data), unsafe_allow_javascript=True)
+
 with st.sidebar:
     st.markdown("### travelAGENT")
     if st.button("New trip"):
-        st.session_state.pop("conversation", None)
-        st.session_state["turns"] = []
+        for key in ("conversation", "failed_prompt", "trip_prompt", "last_steps"):
+            st.session_state.pop(key, None)
+        st.session_state.turns = []
         st.rerun()
+    st.caption(
+        "Planning only. Confirm prices, schedules and availability with each provider."
+    )
+
 for prompt, report in st.session_state.setdefault("turns", []):
     st.chat_message("user").write(prompt)
-    with st.chat_message("travelAGENT", avatar=mark):
+    with st.chat_message("assistant", avatar=MARK):
         results(report)
-if prompt := st.chat_input("Where would you like to go?"):
+if not st.session_state.turns:
+    st.caption(
+        "Try a round trip from Seattle to San Francisco, March 2–5, 2027, for one adult with a USD 2,000 budget, lodging and museums."
+    )
+
+if prompt := st.chat_input("Describe a trip or ask for a change", key="trip_prompt"):
+    st.session_state.pop("failed_prompt", None)
+    st.session_state.last_steps = []
     st.chat_message("user").write(prompt)
-    with st.chat_message("travelAGENT", avatar=mark):
-        try:
-            body = {
-                "prompt": prompt,
-                "conversation": st.session_state.get("conversation"),
-            }
-            with st.status(
-                "travelAGENT is researching your trip", expanded=True
-            ) as progress:
-                with httpx.stream(
-                    "POST", api + "/plan/stream", json=body, timeout=150
-                ) as response:
-                    if response.status_code == 404:
-                        raise ValueError(
-                            "The connected backend is missing the trip streaming endpoint. "
-                            "Restart the travelAGENT API from this project, then retry your request."
-                        )
-                    response.raise_for_status()
-                    report = None
-                    for line in response.iter_lines():
-                        event = json.loads(line)
-                        if event["event"] == "progress":
-                            e = event["data"]
-                            progress.write(
-                                e["tool"].replace("_", " ")
-                                + " · "
-                                + e["state"]
-                                + " "
-                                + str(e.get("message", ""))
-                            )
-                        elif event["event"] == "error":
-                            raise ValueError(event["message"])
-                        elif event["event"] == "result":
-                            report = event["data"]
-                    if report is None:
-                        raise ValueError(
-                            "Research stream ended before a report arrived."
-                        )
+    with st.chat_message("assistant", avatar=MARK):
+        with st.status("Researching your trip…", expanded=False) as progress:
+            try:
+                report = research(prompt, progress)
+            except (httpx.HTTPError, ValueError) as exc:
+                st.session_state.failed_prompt = prompt
+                if isinstance(exc, httpx.TimeoutException):
+                    message = (
+                        "Research took too long. Restore your request and try again."
+                    )
+                elif isinstance(exc, httpx.HTTPError):
+                    message = "The planning service is unavailable. Try again shortly."
+                else:
+                    message = str(exc)
+                progress.update(label="Research paused", state="error", expanded=False)
+                st.error(f"travelAGENT couldn't finish this request. {message}")
+            else:
+                label = "Research complete"
+                if "question" in report:
+                    label = "One more trip detail"
+                elif "incomplete" in report or report.get("selected", {}).get("issues"):
+                    label = "Review trip details"
                 progress.update(
-                    label="travelAGENT needs a trip detail"
-                    if "question" in report
-                    else "travelAGENT research complete",
+                    label=label,
                     state="complete",
                     expanded=False,
                 )
-            st.session_state.conversation = report["conversation"]
-            st.session_state.turns.append((prompt, report))
+                st.session_state.conversation = report["conversation"]
+                st.session_state.turns.append((prompt, report))
+        if "failed_prompt" not in st.session_state:
             results(report)
-        except (httpx.HTTPError, ValueError) as exc:
-            st.error(f"travelAGENT couldn't finish this request. {exc}")
+
+if "failed_prompt" in st.session_state:
+    st.button("Restore trip request", on_click=restore_request)

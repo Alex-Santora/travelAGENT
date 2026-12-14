@@ -1,6 +1,7 @@
 """Bounded door-to-door search for air trips with one or two city stays."""
 
 import os
+import re
 from datetime import datetime, time, timedelta
 from itertools import pairwise, product
 from math import ceil
@@ -41,6 +42,47 @@ def city_name(name):
     raw = name.split(",")[0].split("(")[0].strip()
     airport = airport_data().get(raw.upper()) if len(raw) == 3 else None
     return airport["city"] if airport else raw
+
+
+def stay_hours_known(row):
+    return {"check_in_after_time", "check_out_before_time"}.issubset(
+        row.details.get("check_in_information", {})
+    )
+
+
+def without_optional_travel_visits(candidate, rows, prompt):
+    """Drop hotel-to-venue round trips only on dates already covered by a flight."""
+    travel_days = {
+        slot.start.date()
+        for slot in candidate.items
+        if rows[slot.evidence].kind == "flight"
+    }
+    ordered = sorted(candidate.items, key=lambda slot: slot.start.timestamp())
+    request = prompt.casefold()
+    omit = set()
+    for index, (out, visit, back) in enumerate(zip(ordered, ordered[1:], ordered[2:])):
+        if (
+            visit.start.date() in travel_days
+            and [rows[s.evidence].kind for s in (out, visit, back)]
+            == ["route", "place", "route"]
+            and out.end == visit.start
+            and back.start == visit.end
+            and rows[visit.evidence].name.casefold() not in request
+            and rows[out.evidence].details["origin"]
+            == rows[back.evidence].details["destination"]
+        ):
+            omit.update((index, index + 1, index + 2))
+    if not omit:
+        return candidate
+    return candidate.model_copy(
+        update={
+            "items": [slot for index, slot in enumerate(ordered) if index not in omit],
+            "gaps": [
+                *candidate.gaps,
+                "Optional sightseeing on flight days was omitted to fit the planning budget.",
+            ],
+        }
+    )
 
 
 def tickets(evidence, trip):
@@ -151,20 +193,16 @@ class Research:
             "visit_hours",
             PlacesQuery(query=f"{activity} in {name}", center=center, radius_km=12),
         )
-        if not venues and activity.casefold() in {
-            "museum",
-            "museums",
-            "museum sightseeing",
-        }:
+        if not venues:
             self.progress(
                 "validate",
                 "repair requested",
-                message="No structured hours. Retry a city-specific museum search.",
+                message="No structured hours. Retry a city-center venue search.",
             )
             venues = self.lookup(
                 "visit_hours",
                 PlacesQuery(
-                    query=f"museums near {city.name} city center",
+                    query=f"{activity} near {city.name} city center",
                     center=center,
                     radius_km=12,
                 ),
@@ -203,13 +241,23 @@ class Research:
                 )
         hotels.sort(
             key=lambda ref: (
-                "hotel" not in self.rows[ref].name.casefold(),
+                not stay_hours_known(self.rows[ref]),
                 "hostel" in self.rows[ref].name.casefold(),
+                "hotel" not in self.rows[ref].name.casefold(),
                 self.rows[ref].amount,
             )
         )
-        # Keep at least one low-rate contender even when its trade name lacks "hotel".
-        cheapest = min(hotels, key=lambda ref: self.rows[ref].amount)
+        if any("hostel" not in self.rows[ref].name.casefold() for ref in hotels):
+            hotels = [
+                ref for ref in hotels if "hostel" not in self.rows[ref].name.casefold()
+            ]
+        cheapest = min(
+            hotels,
+            key=lambda ref: (
+                not stay_hours_known(self.rows[ref]),
+                self.rows[ref].amount,
+            ),
+        )
         if cheapest not in hotels[:2]:
             hotels.remove(cheapest)
             hotels.insert(1, cheapest)
@@ -224,10 +272,10 @@ class Research:
             latest = min(last, datetime.combine(day, time(21), zone))
             if latest - earliest < timedelta(hours=2):
                 continue
-            for ref in venues:
+            # An available repeat visit is preferable to an empty day when the
+            # remaining venues are shut or their routes are unavailable.
+            for ref in sorted(venues, key=lambda ref: self.rows[ref].name in used):
                 venue = self.rows[ref]
-                if ref in used or venue.name in used:
-                    continue
                 hours = venue.details["regularOpeningHours"]
                 starts = [
                     datetime.combine(day, time(h, m), zone)
@@ -268,7 +316,7 @@ class Research:
                         Slot(evidence=back, start=end, end=end + t2),
                     ]
                 )
-                used.update([ref, venue.name])
+                used.add(venue.name)
                 break
 
     def build(self, home, cities, legs, stops, hotels):
@@ -303,9 +351,7 @@ class Research:
             cutoff = arrive - duration
             plan.items.append(Slot(evidence=ref, start=cutoff, end=arrive))
             hours = data.get("check_in_information", {})
-            if not all(
-                k in hours for k in ("check_in_after_time", "check_out_before_time")
-            ):
+            if not stay_hours_known(self.rows[hotel]):
                 plan.gaps.append(
                     "Confirm hotel check-in and checkout times at "
                     + self.rows[hotel].name
@@ -389,6 +435,21 @@ class Research:
             )
         )
         first = groups[0]
+        # Preserve a convenient option and explicitly test the lowest valid fare
+        # for the same stay dates, before spending calls on redundant variants.
+        dates = [(s.start.date(), s.end.date()) for s in first]
+        comparable = [
+            legs
+            for legs in groups
+            if [(s.start.date(), s.end.date()) for s in legs] == dates
+        ]
+        cheapest = min(
+            comparable,
+            key=lambda legs: sum(
+                self.rows[ref].amount for ref in {leg.evidence for leg in legs}
+            ),
+        )
+        contenders = [first, cheapest] if cheapest != first else comparable[:2]
         pairs = [endpoints(self.rows[s.evidence], s) for s in first]
         home = self.resolve(trip.origin, pairs[0][0])
         cities = [
@@ -414,11 +475,7 @@ class Research:
         ]
         candidates = []
         for hotels in product(*(s[0][: 2 if len(stops) == 1 else 1] for s in stops)):
-            for legs in groups[:2]:
-                if [(s.start.date(), s.end.date()) for s in legs] != [
-                    (s.start.date(), s.end.date()) for s in first
-                ]:
-                    continue
+            for legs in contenders:
                 try:
                     candidate = self.build(home, cities, legs, stops, hotels)
                 except Unavailable as exc:
@@ -435,6 +492,31 @@ class Research:
             complete=True,
             prompt=prompt,
         )
+        issues = result["selected"]["issues"]
+        if (
+            "Priced items plus requested reserves exceed budget" in issues
+            and "Known costs exceed the trip budget" not in issues
+            and re.search(
+                r"\b(?:where|if|when) time (?:permits|allows)\b", prompt, re.IGNORECASE
+            )
+        ):
+            reduced = [
+                without_optional_travel_visits(option, self.rows, prompt)
+                for option in candidates
+            ]
+            revised = optimize(
+                Finish(trip=trip, candidates=reduced, priority=options.priority),
+                self.rows,
+                complete=True,
+                prompt=prompt,
+            )
+            if not revised["selected"]["issues"]:
+                self.progress(
+                    "validate",
+                    "repaired",
+                    message="Removed optional flight-day sightseeing to respect the planning ceiling.",
+                )
+                result = revised
         if result["selected"]["issues"]:
             self.progress(
                 "validate",

@@ -1,5 +1,12 @@
 # Execution evidence
 
+## M5 live evaluation · December 13, 2026
+
+- [Latest full planner run](m5/agent/) and [same-model no-tool responses](m5/baseline/). Each directory contains the original F1–F8 and C1–C4 requests and the captured results. The planner reports came from Streamlit chat and the live FastAPI backend.
+- [First M5 planner batch](m5/agent-first-pass/) and [second M5 planner batch](m5/agent-second-pass/). Attempts were retained in full.
+- [Washington budget follow-up](m5/follow-up/agent/F7.json) and [Lisbon–Madrid live check](m5/lisbon-madrid.json). These runs are separate from the 12-case scores.
+- [Measurement rules, comparison table, and verification results](../docs/M5-evaluation.md).
+
 ## Two-key live checks · December 13, 2026
 
 [Seattle and San Francisco](evaluation/F1.json), [the USD 25 ceiling](evaluation/C1.json) and [Lisbon and Madrid](review-lisbon-madrid.json) were entered in Streamlit AppTest through the real FastAPI streaming endpoint. Find `request`, `trace`, `evidence`, `selected`, `alternatives`, `metrics` and `elapsed_seconds`. Compare each flight's provider excerpt, hotel total, weekly hours and route seconds by evidence ID. The examples use fictional traveler allowances. They are distinct from price quotes.

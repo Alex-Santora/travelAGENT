@@ -82,7 +82,7 @@ def verify(report):
 
 
 def save(report, output):
-    for row in report["evidence"].values():
+    for row in report.get("evidence", {}).values():
         link = row["source"]
         if link and (row["kind"] == "web" or row["kind"] == "hotel"):
             row["source"] = urlsplit(link)._replace(query="", fragment="").geturl()
@@ -104,23 +104,42 @@ def save(report, output):
         file.write(data + "\n")
 
 
-def run(prompt, output):
+def run(prompt, output, historical=True):
     for key in list(os.environ):
-        if key.endswith(("_API_KEY", "_ACCESS_TOKEN")) and key not in {
-            "GROQ_API_KEY",
-            "SERPAPI_API_KEY",
-        }:
+        if (
+            historical
+            and key.endswith(("_API_KEY", "_ACCESS_TOKEN"))
+            and key
+            not in {
+                "GROQ_API_KEY",
+                "SERPAPI_API_KEY",
+            }
+        ):
             del os.environ[key]
     from travel.api import app, health
 
-    assert all(health()["configured"].values())
+    if historical:
+        assert all(health()["configured"].values())
     with streamlit_app(app) as ui:
         started = time.monotonic()
         ui.chat_input[0].set_value(prompt).run()
         elapsed = round(time.monotonic() - started, 2)
         assert not ui.exception
         if not ui.session_state["turns"]:
-            raise RuntimeError([e.value for e in ui.error])
+            message = " ".join(e.value for e in ui.error)
+            if not historical:
+                save(
+                    {
+                        "request": prompt,
+                        "error": message or "No report returned",
+                        "elapsed_seconds": elapsed,
+                        "trace": ui.session_state["last_steps"],
+                        "provider": health()["provider"],
+                        "model": health()["model"],
+                    },
+                    output,
+                )
+            raise RuntimeError(message)
         report = ui.session_state["turns"][-1][1].copy()
         report.pop("conversation")
         report.update(
@@ -130,6 +149,10 @@ def run(prompt, output):
             credentials=list(health()["configured"]),
             metrics=[m.value for m in ui.metric],
         )
+        if not historical:
+            from datetime import UTC
+
+            report["recorded_at"] = datetime.now(UTC).isoformat()
         save(report, output)
         print(
             elapsed,
@@ -144,7 +167,8 @@ def run(prompt, output):
             choice = report["selected"]
             print(choice["issues"], choice["gaps"], choice["known_total"])
             assert ui.metric[0].value == f"{choice['currency']} {choice['known_total']}"
-        verify(report)
+        if historical:
+            verify(report)
         return report
 
 

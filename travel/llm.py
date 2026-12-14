@@ -3,8 +3,9 @@
 import json
 import os
 import re
+from datetime import UTC, datetime, timedelta
 
-from openai import APIStatusError, OpenAI
+from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 from pydantic import Field
 
 from .models import Model
@@ -39,7 +40,7 @@ def client():
         return OpenAI(
             api_key=key,
             base_url="https://api.groq.com/openai/v1",
-            timeout=65,
+            timeout=30,
             max_retries=1,
         )
     if provider() == "ollama":
@@ -53,7 +54,7 @@ def client():
         raise ValueError("Unknown TRAVEL_LLM_PROVIDER.")
     if not os.getenv("OPENAI_API_KEY"):
         raise ValueError("Configure OPENAI_API_KEY on the backend.")
-    return OpenAI(timeout=65, max_retries=1)
+    return OpenAI(timeout=30, max_retries=1)
 
 
 def compact_schema(schema):
@@ -156,6 +157,12 @@ class Dialogue:
                                 "max_completion_tokens": self.completion_limit,
                             }
                             if self.groq
+                            else {
+                                "tool_choice": "required",
+                                "parallel_tool_calls": False,
+                                "max_completion_tokens": self.completion_limit,
+                            }
+                            if provider() == "openai"
                             else {}
                         ),
                         tools=[
@@ -167,6 +174,7 @@ class Dialogue:
                         ],
                     )
                     usage = getattr(r, "usage", None)
+                    self.response_model = getattr(r, "model", None)
                     self.usage = (
                         usage.model_dump(
                             include={
@@ -273,5 +281,37 @@ def failure_reason(exc):
         category = re.search(
             r"(tokens|requests) per (minute|day)", str(exc), re.IGNORECASE
         )
-        return f"Model rate limit (429, {category[0].lower() if category else 'quota'}). Retry after replenishment."
+        message = (
+            f"Model rate limit (429, {category[0].lower() if category else 'quota'})."
+        )
+        response = getattr(exc, "response", None)
+        delay = (
+            response.headers.get("retry-after", "").strip()
+            if response is not None
+            else ""
+        )
+        if re.fullmatch(r"[0-9]{1,7}", delay) and int(delay) > 0:
+            if int(delay) < 60:
+                return f"{message} The provider suggests retrying in {delay} seconds."
+            # Round up so the displayed minute never precedes the provider's delay.
+            retry_at = datetime.now(UTC) + timedelta(seconds=int(delay))
+            if retry_at.second or retry_at.microsecond:
+                retry_at = retry_at.replace(second=0, microsecond=0) + timedelta(
+                    minutes=1
+                )
+            return f"{message} The provider suggests retrying at {retry_at:%H:%M UTC on %b %d}."
+        return f"{message} Retry after replenishment."
+    if isinstance(exc, APITimeoutError):
+        return "The planning model took too long to respond. Try again shortly."
+    if isinstance(exc, APIConnectionError):
+        return "The planning model could not be reached. Try again shortly."
     return f"Model request failed ({status or type(exc).__name__}). Check access and quota."
+
+
+def recoverable(exc):
+    status = getattr(exc, "status_code", 0) or 0
+    return (
+        isinstance(exc, APIConnectionError)
+        or status in {408, 413, 429}
+        or status >= 500
+    )

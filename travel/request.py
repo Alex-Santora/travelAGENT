@@ -89,6 +89,22 @@ def explicit_travel_dates(text):
     return (start, end) if start and end and start <= end else None
 
 
+def explicit_flight_legs(text):
+    """Read explicitly dated airport pairs in a list of requested flights."""
+    legs = set()
+    for origin, destination, raw in re.findall(
+        r"\b([a-z]{3})\s*(?:to|→)\s*([a-z]{3})\s+(?:on|departing|returning)\s+(\d{4}-\d{2}-\d{2})\b",
+        text,
+        re.IGNORECASE,
+    ):
+        try:
+            day = date.fromisoformat(raw)
+        except ValueError:
+            continue
+        legs.add((origin.upper(), destination.upper(), day))
+    return legs
+
+
 def explicit_budget(text):
     """A single explicitly labeled party ceiling takes precedence over inference."""
     matches = re.findall(

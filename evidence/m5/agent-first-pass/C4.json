@@ -1,0 +1,4877 @@
+{
+  "trip": {
+    "origin": "Boston",
+    "destinations": [
+      "Washington D.C."
+    ],
+    "open_destination": false,
+    "duration_days": 5,
+    "flexible_dates": false,
+    "start": "2027-05-04",
+    "end": "2027-05-08",
+    "adults": 1,
+    "currency": "USD",
+    "budget": "75",
+    "daily_visits": true,
+    "requirements": [
+      "Flights between Boston and Washington",
+      "Hotel",
+      "City center airport access at both ends",
+      "Car transfers",
+      "Daily museum sightseeing"
+    ],
+    "assumptions": [
+      "Round trip origin treated as Boston.",
+      "Washington interpreted as Washington, DC using DCA.",
+      "One adult traveler.",
+      "Budget interpreted as the stated trip budget; planning allowances recorded separately.",
+      "City center endpoints. Allow 90 minutes before departure and 60 minutes after landing.",
+      "Car routes use OSRM driving time plus 25% and 15 minutes for pickup and traffic. Fares are unverified.",
+      "Confirm the room type, early checkout, and luggage storage before check-in or after checkout.",
+      "Visits last 90 minutes. Regular weekly hours exclude special closures. Confirm tickets, holiday hours, baggage and hotel fees.",
+      "Washington D.C. weather is uncertain. Recheck closer to departure."
+    ]
+  },
+  "selected": {
+    "items": [
+      {
+        "evidence": "E35",
+        "name": "City center → departure airport",
+        "kind": "route",
+        "start": "2027-05-04T08:38:00-04:00",
+        "end": "2027-05-04T09:05:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E8",
+        "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+        "kind": "flight",
+        "start": "2027-05-04T10:35:00-04:00",
+        "end": "2027-05-04T12:14:00-04:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E45",
+        "name": "Washington D.C. airport → hotel",
+        "kind": "route",
+        "start": "2027-05-04T13:14:00-04:00",
+        "end": "2027-05-04T14:00:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E20",
+        "name": "Red Roof PLUS+ Washington, DC - Oxon Hill",
+        "kind": "hotel",
+        "start": "2027-05-04T15:00:00-04:00",
+        "end": "2027-05-08T11:00:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E47",
+        "name": "Hotel → Smithsonian's National Air and Space Museum",
+        "kind": "route",
+        "start": "2027-05-05T09:21:00-04:00",
+        "end": "2027-05-05T10:00:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E25",
+        "name": "Smithsonian's National Air and Space Museum",
+        "kind": "place",
+        "start": "2027-05-05T10:00:00-04:00",
+        "end": "2027-05-05T11:30:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E48",
+        "name": "Smithsonian's National Air and Space Museum → hotel",
+        "kind": "route",
+        "start": "2027-05-05T11:30:00-04:00",
+        "end": "2027-05-05T12:09:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E49",
+        "name": "Hotel → National Museum of the American Indian",
+        "kind": "route",
+        "start": "2027-05-06T09:21:00-04:00",
+        "end": "2027-05-06T10:00:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E26",
+        "name": "National Museum of the American Indian",
+        "kind": "place",
+        "start": "2027-05-06T10:00:00-04:00",
+        "end": "2027-05-06T11:30:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E50",
+        "name": "National Museum of the American Indian → hotel",
+        "kind": "route",
+        "start": "2027-05-06T11:30:00-04:00",
+        "end": "2027-05-06T12:08:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E51",
+        "name": "Hotel → Smithsonian National Museum of American History",
+        "kind": "route",
+        "start": "2027-05-07T09:20:00-04:00",
+        "end": "2027-05-07T10:00:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E27",
+        "name": "Smithsonian National Museum of American History",
+        "kind": "place",
+        "start": "2027-05-07T10:00:00-04:00",
+        "end": "2027-05-07T11:30:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E52",
+        "name": "Smithsonian National Museum of American History → hotel",
+        "kind": "route",
+        "start": "2027-05-07T11:30:00-04:00",
+        "end": "2027-05-07T12:12:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E46",
+        "name": "Washington D.C. hotel → airport",
+        "kind": "route",
+        "start": "2027-05-08T16:30:00-04:00",
+        "end": "2027-05-08T17:15:00-04:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E8",
+        "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+        "kind": "flight",
+        "start": "2027-05-08T18:45:00-04:00",
+        "end": "2027-05-08T20:22:00-04:00",
+        "timing": "provider",
+        "slice_index": 1
+      },
+      {
+        "evidence": "E36",
+        "name": "Arrival airport → home city center",
+        "kind": "route",
+        "start": "2027-05-08T21:22:00-04:00",
+        "end": "2027-05-08T21:48:00-04:00",
+        "timing": "proposed"
+      }
+    ],
+    "costs": [
+      {
+        "evidence": "E8",
+        "item": "JetBlue Airways · BOS–DCA / DCA–BOS",
+        "amount": "317.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "317.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E20",
+        "item": "Red Roof PLUS+ Washington, DC - Oxon Hill",
+        "amount": "367",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "367.00",
+        "exchange_source": null
+      }
+    ],
+    "known_total": "684.00",
+    "currency": "USD",
+    "total_status": "partial",
+    "travel_minutes": 577,
+    "transfers": 0,
+    "geographically_supported_destinations": [
+      "Washington D.C."
+    ],
+    "issues": [
+      "Unresolved journey, opening hours or required activity",
+      "Known costs exceed the trip budget",
+      "Priced items plus requested reserves exceed budget",
+      "Conflict in this candidate: USD 684.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+    ],
+    "gaps": [
+      "Unpriced: City center → departure airport",
+      "Unpriced: Arrival airport → home city center",
+      "Unpriced: Washington D.C. airport → hotel",
+      "Unpriced: Washington D.C. hotel → airport",
+      "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+      "Unpriced: Smithsonian's National Air and Space Museum",
+      "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+      "Unpriced: Hotel → National Museum of the American Indian",
+      "Unpriced: National Museum of the American Indian",
+      "Unpriced: National Museum of the American Indian → hotel",
+      "Unpriced: Hotel → Smithsonian National Museum of American History",
+      "Unpriced: Smithsonian National Museum of American History",
+      "Unpriced: Smithsonian National Museum of American History → hotel",
+      "Requires confirmation: flights between boston and washington",
+      "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+      "The full trip cost and budget fit are unverified."
+    ],
+    "reserves": [
+      {
+        "assumption": "USD 65 per person per day for food",
+        "units": 5,
+        "status": "traveler reserve",
+        "amount": "325"
+      },
+      {
+        "assumption": "USD 55 per ride",
+        "units": 10,
+        "status": "traveler reserve",
+        "amount": "550"
+      },
+      {
+        "assumption": "USD 40 per visit",
+        "units": 3,
+        "status": "traveler reserve",
+        "amount": "120"
+      },
+      {
+        "assumption": "USD 150 for contingency",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "150"
+      }
+    ],
+    "planning_subtotal": "1829.00"
+  },
+  "alternatives": [
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-05-04T07:08:00-04:00",
+          "end": "2027-05-04T07:35:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-04T09:05:00-04:00",
+          "end": "2027-05-04T10:46:00-04:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E45",
+          "name": "Washington D.C. airport → hotel",
+          "kind": "route",
+          "start": "2027-05-04T11:46:00-04:00",
+          "end": "2027-05-04T12:32:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E20",
+          "name": "Red Roof PLUS+ Washington, DC - Oxon Hill",
+          "kind": "hotel",
+          "start": "2027-05-04T15:00:00-04:00",
+          "end": "2027-05-08T11:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E47",
+          "name": "Hotel → Smithsonian's National Air and Space Museum",
+          "kind": "route",
+          "start": "2027-05-05T09:21:00-04:00",
+          "end": "2027-05-05T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "Smithsonian's National Air and Space Museum",
+          "kind": "place",
+          "start": "2027-05-05T10:00:00-04:00",
+          "end": "2027-05-05T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E48",
+          "name": "Smithsonian's National Air and Space Museum → hotel",
+          "kind": "route",
+          "start": "2027-05-05T11:30:00-04:00",
+          "end": "2027-05-05T12:09:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E49",
+          "name": "Hotel → National Museum of the American Indian",
+          "kind": "route",
+          "start": "2027-05-06T09:21:00-04:00",
+          "end": "2027-05-06T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "National Museum of the American Indian",
+          "kind": "place",
+          "start": "2027-05-06T10:00:00-04:00",
+          "end": "2027-05-06T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E50",
+          "name": "National Museum of the American Indian → hotel",
+          "kind": "route",
+          "start": "2027-05-06T11:30:00-04:00",
+          "end": "2027-05-06T12:08:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E51",
+          "name": "Hotel → Smithsonian National Museum of American History",
+          "kind": "route",
+          "start": "2027-05-07T09:20:00-04:00",
+          "end": "2027-05-07T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E27",
+          "name": "Smithsonian National Museum of American History",
+          "kind": "place",
+          "start": "2027-05-07T10:00:00-04:00",
+          "end": "2027-05-07T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E52",
+          "name": "Smithsonian National Museum of American History → hotel",
+          "kind": "route",
+          "start": "2027-05-07T11:30:00-04:00",
+          "end": "2027-05-07T12:12:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E46",
+          "name": "Washington D.C. hotel → airport",
+          "kind": "route",
+          "start": "2027-05-08T14:00:00-04:00",
+          "end": "2027-05-08T14:45:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-08T16:15:00-04:00",
+          "end": "2027-05-08T17:50:00-04:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-05-08T18:50:00-04:00",
+          "end": "2027-05-08T19:16:00-04:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E7",
+          "item": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "317.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E20",
+          "item": "Red Roof PLUS+ Washington, DC - Oxon Hill",
+          "amount": "367",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "367.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "684.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 577,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Washington D.C."
+      ],
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 684.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 5,
+          "status": "traveler reserve",
+          "amount": "325"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1829.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-05-04T08:38:00-04:00",
+          "end": "2027-05-04T09:05:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E8",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-04T10:35:00-04:00",
+          "end": "2027-05-04T12:14:00-04:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E37",
+          "name": "Washington D.C. airport → hotel",
+          "kind": "route",
+          "start": "2027-05-04T13:14:00-04:00",
+          "end": "2027-05-04T13:42:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E23",
+          "name": "District hotel",
+          "kind": "hotel",
+          "start": "2027-05-04T16:00:00-04:00",
+          "end": "2027-05-08T11:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Hotel → Smithsonian's National Air and Space Museum",
+          "kind": "route",
+          "start": "2027-05-05T09:38:00-04:00",
+          "end": "2027-05-05T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "Smithsonian's National Air and Space Museum",
+          "kind": "place",
+          "start": "2027-05-05T10:00:00-04:00",
+          "end": "2027-05-05T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "Smithsonian's National Air and Space Museum → hotel",
+          "kind": "route",
+          "start": "2027-05-05T11:30:00-04:00",
+          "end": "2027-05-05T11:52:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Hotel → National Museum of the American Indian",
+          "kind": "route",
+          "start": "2027-05-06T09:38:00-04:00",
+          "end": "2027-05-06T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "National Museum of the American Indian",
+          "kind": "place",
+          "start": "2027-05-06T10:00:00-04:00",
+          "end": "2027-05-06T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E42",
+          "name": "National Museum of the American Indian → hotel",
+          "kind": "route",
+          "start": "2027-05-06T11:30:00-04:00",
+          "end": "2027-05-06T11:52:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Hotel → Smithsonian National Museum of American History",
+          "kind": "route",
+          "start": "2027-05-07T09:39:00-04:00",
+          "end": "2027-05-07T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E27",
+          "name": "Smithsonian National Museum of American History",
+          "kind": "place",
+          "start": "2027-05-07T10:00:00-04:00",
+          "end": "2027-05-07T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Smithsonian National Museum of American History → hotel",
+          "kind": "route",
+          "start": "2027-05-07T11:30:00-04:00",
+          "end": "2027-05-07T11:50:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E38",
+          "name": "Washington D.C. hotel → airport",
+          "kind": "route",
+          "start": "2027-05-08T16:45:00-04:00",
+          "end": "2027-05-08T17:15:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E8",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-08T18:45:00-04:00",
+          "end": "2027-05-08T20:22:00-04:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-05-08T21:22:00-04:00",
+          "end": "2027-05-08T21:48:00-04:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E8",
+          "item": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "317.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E23",
+          "item": "District hotel",
+          "amount": "532",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "532.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "849.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 436,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Washington D.C."
+      ],
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 849.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 5,
+          "status": "traveler reserve",
+          "amount": "325"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1994.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-05-04T07:08:00-04:00",
+          "end": "2027-05-04T07:35:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-04T09:05:00-04:00",
+          "end": "2027-05-04T10:46:00-04:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E37",
+          "name": "Washington D.C. airport → hotel",
+          "kind": "route",
+          "start": "2027-05-04T11:46:00-04:00",
+          "end": "2027-05-04T12:14:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E23",
+          "name": "District hotel",
+          "kind": "hotel",
+          "start": "2027-05-04T16:00:00-04:00",
+          "end": "2027-05-08T11:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Hotel → Smithsonian's National Air and Space Museum",
+          "kind": "route",
+          "start": "2027-05-05T09:38:00-04:00",
+          "end": "2027-05-05T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "Smithsonian's National Air and Space Museum",
+          "kind": "place",
+          "start": "2027-05-05T10:00:00-04:00",
+          "end": "2027-05-05T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "Smithsonian's National Air and Space Museum → hotel",
+          "kind": "route",
+          "start": "2027-05-05T11:30:00-04:00",
+          "end": "2027-05-05T11:52:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Hotel → National Museum of the American Indian",
+          "kind": "route",
+          "start": "2027-05-06T09:38:00-04:00",
+          "end": "2027-05-06T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "National Museum of the American Indian",
+          "kind": "place",
+          "start": "2027-05-06T10:00:00-04:00",
+          "end": "2027-05-06T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E42",
+          "name": "National Museum of the American Indian → hotel",
+          "kind": "route",
+          "start": "2027-05-06T11:30:00-04:00",
+          "end": "2027-05-06T11:52:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Hotel → Smithsonian National Museum of American History",
+          "kind": "route",
+          "start": "2027-05-07T09:39:00-04:00",
+          "end": "2027-05-07T10:00:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E27",
+          "name": "Smithsonian National Museum of American History",
+          "kind": "place",
+          "start": "2027-05-07T10:00:00-04:00",
+          "end": "2027-05-07T11:30:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Smithsonian National Museum of American History → hotel",
+          "kind": "route",
+          "start": "2027-05-07T11:30:00-04:00",
+          "end": "2027-05-07T11:50:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E38",
+          "name": "Washington D.C. hotel → airport",
+          "kind": "route",
+          "start": "2027-05-08T14:15:00-04:00",
+          "end": "2027-05-08T14:45:00-04:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E7",
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "kind": "flight",
+          "start": "2027-05-08T16:15:00-04:00",
+          "end": "2027-05-08T17:50:00-04:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-05-08T18:50:00-04:00",
+          "end": "2027-05-08T19:16:00-04:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E7",
+          "item": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "317.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E23",
+          "item": "District hotel",
+          "amount": "532",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "532.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "849.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 436,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Washington D.C."
+      ],
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 849.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 5,
+          "status": "traveler reserve",
+          "amount": "325"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1994.00"
+    }
+  ],
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "response_model": "gpt-5.4-mini-2026-03-17",
+  "api_mode": "chat",
+  "trace": [
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 1
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "interpret_trip"
+      ],
+      "usage": {
+        "completion_tokens": 210,
+        "prompt_tokens": 1434,
+        "total_tokens": 1644
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "started",
+      "inputs": {
+        "query": "Washington official tourism admission hours and airport transport fares"
+      }
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded",
+      "actor": "model",
+      "inputs": {
+        "origin": "Boston",
+        "destinations": [
+          "Washington"
+        ],
+        "open_destination": false,
+        "duration_days": 5,
+        "flexible_dates": false,
+        "start": "2027-05-04",
+        "end": "2027-05-08",
+        "adults": 1,
+        "currency": "USD",
+        "budget": "75",
+        "daily_visits": true,
+        "requirements": [
+          "Flights between Boston and Washington",
+          "Hotel",
+          "City center airport access at both ends",
+          "Car transfers",
+          "Daily museum sightseeing"
+        ],
+        "assumptions": [
+          "Round trip origin treated as Boston.",
+          "Washington interpreted as Washington, DC using DCA.",
+          "One adult traveler.",
+          "Budget interpreted as the stated trip budget; planning allowances recorded separately."
+        ]
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 2
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_flights"
+      ],
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 1449,
+        "total_tokens": 1513
+      }
+    },
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "BOS",
+            "destination": "DCA",
+            "departure_date": "2027-05-04"
+          },
+          {
+            "origin": "DCA",
+            "destination": "BOS",
+            "departure_date": "2027-05-08"
+          }
+        ],
+        "adults": 1
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "fares": {
+        "E6": {
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-05-04T10:35:00-04:00",
+              "end": "2027-05-04T12:14:00-04:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-05-08T16:15:00-04:00",
+              "end": "2027-05-08T17:50:00-04:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E7": {
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-05-04T09:05:00-04:00",
+              "end": "2027-05-04T10:46:00-04:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-05-08T16:15:00-04:00",
+              "end": "2027-05-08T17:50:00-04:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E8": {
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-05-04T10:35:00-04:00",
+              "end": "2027-05-04T12:14:00-04:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-05-08T18:45:00-04:00",
+              "end": "2027-05-08T20:22:00-04:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E9": {
+          "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+          "amount": "317.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-05-04T10:35:00-04:00",
+              "end": "2027-05-04T12:14:00-04:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-05-08T20:55:00-04:00",
+              "end": "2027-05-08T22:33:00-04:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 3
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "assemble_journey"
+      ],
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2034,
+        "total_tokens": 2059
+      }
+    },
+    {
+      "tool": "assemble_journey",
+      "state": "validating",
+      "actor": "model",
+      "inputs": {
+        "activity": "museums",
+        "priority": "balanced"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Boston"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Washington"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in Washington D.C., United States",
+        "osm_tag": null,
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "start": "2027-05-04",
+        "end": "2027-05-08"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 42.35843,
+          "longitude": -71.05977
+        },
+        "destination": {
+          "latitude": 42.362944,
+          "longitude": -71.006389
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E35"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 42.362944,
+          "longitude": -71.006389
+        },
+        "destination": {
+          "latitude": 42.35843,
+          "longitude": -71.05977
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E36"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E37"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E38"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E39"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E40"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E41"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E42"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E43"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E44"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E45"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E46"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E47"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E48"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E49"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E50"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E51"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E52"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8910644,
+          "longitude": -77.032614
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E53"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8910644,
+          "longitude": -77.032614
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E54"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8881608,
+          "longitude": -77.0229682
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E55"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8881608,
+          "longitude": -77.0229682
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E56"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8982326,
+          "longitude": -77.0081764
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E57"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8982326,
+          "longitude": -77.0081764
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E58"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8912662,
+          "longitude": -77.0260654
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E59"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8912662,
+          "longitude": -77.0260654
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E60"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8881665,
+          "longitude": -77.027384
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E61"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.8881665,
+          "longitude": -77.027384
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E62"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "unresolved",
+      "message": "No issue-free match among 4 checked schedules. Inspect conflicts and missing evidence."
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 1,
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 684.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 2,
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 684.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 3,
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 849.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 4,
+      "issues": [
+        "Unresolved journey, opening hours or required activity",
+        "Known costs exceed the trip budget",
+        "Priced items plus requested reserves exceed budget",
+        "Conflict in this candidate: USD 849.00 already exceeds the USD 75 ceiling before missing prices. No claim about other inventory."
+      ],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Washington D.C. airport → hotel",
+        "Unpriced: Washington D.C. hotel → airport",
+        "Unpriced: Hotel → Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum",
+        "Unpriced: Smithsonian's National Air and Space Museum → hotel",
+        "Unpriced: Hotel → National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian",
+        "Unpriced: National Museum of the American Indian → hotel",
+        "Unpriced: Hotel → Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History",
+        "Unpriced: Smithsonian National Museum of American History → hotel",
+        "Requires confirmation: flights between boston and washington"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "kind": "web",
+      "name": "Prices - King County, Washington",
+      "provider": "Google via SerpApi",
+      "source": "https://kingcounty.gov/en/dept/metro/fares-and-payment/prices",
+      "retrieved": "2026-12-13T23:47:03.294754Z",
+      "details": {
+        "snippet": "The ORCA card is all you need to pay your fare on buses and trains in the Puget Sound region. More about ORCA cards. Single ride $3.00.",
+        "query": "Washington official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E2": {
+      "kind": "web",
+      "name": "How to pay | Fares",
+      "provider": "Google via SerpApi",
+      "source": "https://www.soundtransit.org/ride-with-us/how-to-pay/fares",
+      "retrieved": "2026-12-13T23:47:03.294847Z",
+      "details": {
+        "snippet": "Fares by Sound Transit service · 1 and 2 Line light rail fares. Adult fares (age 19-64). One-way adult fares are $3.00. · ST Express bus fares. Fare type, All ST ...",
+        "query": "Washington official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E3": {
+      "kind": "web",
+      "name": "UW Transportation Services - University of Washington",
+      "provider": "Google via SerpApi",
+      "source": "https://transportation.uw.edu/index",
+      "retrieved": "2026-12-13T23:47:03.294864Z",
+      "details": {
+        "snippet": "Introducing the North Campus Loop shuttle. A new shuttle service starts Jan. 4, 2027. Dec 02, 2026 ; Transportation Sales Office holiday hours. Nov 16, 2026.",
+        "query": "Washington official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E4": {
+      "kind": "web",
+      "name": "Seattle For Visitors",
+      "provider": "Google via SerpApi",
+      "source": "https://seattletransitblog.com/seattle-for-visitors/",
+      "retrieved": "2026-12-13T23:47:03.294878Z",
+      "details": {
+        "snippet": "Otherwise, as rule of thumb, $6 a day should be enough if you plan to travel around on transit, in addition to the $3 fee for the card. You can ...",
+        "date": "Jul 31, 2025",
+        "query": "Washington official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E5": {
+      "kind": "web",
+      "name": "Visit Seattle Washington | Travel & Tourism | Official Site",
+      "provider": "Google via SerpApi",
+      "source": "https://visitseattle.org/",
+      "retrieved": "2026-12-13T23:47:03.294921Z",
+      "details": {
+        "snippet": "Welcome to the official source for information on visiting Seattle, Washington. Lodging, entertainment, food/drink, sports, attractions & more.",
+        "query": "Washington official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E6": {
+      "kind": "flight",
+      "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/ftumth9bbj",
+      "retrieved": "2026-12-13T23:47:04.578983Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "destination": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "departing_at": "2027-05-04T10:35:00-04:00",
+                "arriving_at": "2027-05-04T12:14:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61055",
+                "duration_minutes": 99.0
+              }
+            ],
+            "duration_minutes": 99.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "destination": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "departing_at": "2027-05-08T16:15:00-04:00",
+                "arriving_at": "2027-05-08T17:50:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61554",
+                "duration_minutes": 95.0
+              }
+            ],
+            "duration_minutes": 95.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 317.0,
+            "priceFormatted": "317 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "BOS",
+              "to": "DCA",
+              "departureTime": "2027-05-04T10:35:00",
+              "arrivalTime": "2027-05-04T12:14:00"
+            },
+            "inbound": {
+              "from": "DCA",
+              "to": "BOS",
+              "departureTime": "2027-05-08T16:15:00",
+              "arrivalTime": "2027-05-08T17:50:00"
+            }
+          }
+        }
+      },
+      "amount": "317.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E7": {
+      "kind": "flight",
+      "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/3mkwn4yrv4",
+      "retrieved": "2026-12-13T23:47:04.579214Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "destination": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "departing_at": "2027-05-04T09:05:00-04:00",
+                "arriving_at": "2027-05-04T10:46:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B62355",
+                "duration_minutes": 101.0
+              }
+            ],
+            "duration_minutes": 101.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "destination": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "departing_at": "2027-05-08T16:15:00-04:00",
+                "arriving_at": "2027-05-08T17:50:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61554",
+                "duration_minutes": 95.0
+              }
+            ],
+            "duration_minutes": 95.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 317.0,
+            "priceFormatted": "317 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "BOS",
+              "to": "DCA",
+              "departureTime": "2027-05-04T09:05:00",
+              "arrivalTime": "2027-05-04T10:46:00"
+            },
+            "inbound": {
+              "from": "DCA",
+              "to": "BOS",
+              "departureTime": "2027-05-08T16:15:00",
+              "arrivalTime": "2027-05-08T17:50:00"
+            }
+          }
+        }
+      },
+      "amount": "317.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E8": {
+      "kind": "flight",
+      "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/qg7t5c8v7z",
+      "retrieved": "2026-12-13T23:47:04.579313Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "destination": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "departing_at": "2027-05-04T10:35:00-04:00",
+                "arriving_at": "2027-05-04T12:14:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61055",
+                "duration_minutes": 99.0
+              }
+            ],
+            "duration_minutes": 99.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "destination": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "departing_at": "2027-05-08T18:45:00-04:00",
+                "arriving_at": "2027-05-08T20:22:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B62754",
+                "duration_minutes": 97.0
+              }
+            ],
+            "duration_minutes": 97.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 317.0,
+            "priceFormatted": "317 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "BOS",
+              "to": "DCA",
+              "departureTime": "2027-05-04T10:35:00",
+              "arrivalTime": "2027-05-04T12:14:00"
+            },
+            "inbound": {
+              "from": "DCA",
+              "to": "BOS",
+              "departureTime": "2027-05-08T18:45:00",
+              "arrivalTime": "2027-05-08T20:22:00"
+            }
+          }
+        }
+      },
+      "amount": "317.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E9": {
+      "kind": "flight",
+      "name": "JetBlue Airways · BOS–DCA / DCA–BOS",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/d2qv5gwgqs",
+      "retrieved": "2026-12-13T23:47:04.579404Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "destination": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "departing_at": "2027-05-04T10:35:00-04:00",
+                "arriving_at": "2027-05-04T12:14:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61055",
+                "duration_minutes": 99.0
+              }
+            ],
+            "duration_minutes": 99.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "DCA",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 38.85144,
+                  "longitude": -77.037721
+                },
+                "destination": {
+                  "iata_code": "BOS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/New_York",
+                  "latitude": 42.362944,
+                  "longitude": -71.006389
+                },
+                "departing_at": "2027-05-08T20:55:00-04:00",
+                "arriving_at": "2027-05-08T22:33:00-04:00",
+                "airline": "JetBlue Airways",
+                "marketing_carrier_flight_number": "B61854",
+                "duration_minutes": 98.0
+              }
+            ],
+            "duration_minutes": 98.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 317.0,
+            "priceFormatted": "317 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "BOS",
+              "to": "DCA",
+              "departureTime": "2027-05-04T10:35:00",
+              "arrivalTime": "2027-05-04T12:14:00"
+            },
+            "inbound": {
+              "from": "DCA",
+              "to": "BOS",
+              "departureTime": "2027-05-08T20:55:00",
+              "arrivalTime": "2027-05-08T22:33:00"
+            }
+          }
+        }
+      },
+      "amount": "317.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E10": {
+      "kind": "location",
+      "name": "Boston",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Boston&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.008804Z",
+      "details": {
+        "latitude": 42.35843,
+        "longitude": -71.05977,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Massachusetts",
+        "timezone": "America/New_York",
+        "id": 4930956
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E11": {
+      "kind": "location",
+      "name": "Boston",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Boston&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.008942Z",
+      "details": {
+        "latitude": 42.62895,
+        "longitude": -78.73753,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "New York",
+        "timezone": "America/New_York",
+        "id": 5109797
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E12": {
+      "kind": "location",
+      "name": "Boston",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Boston&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.008984Z",
+      "details": {
+        "latitude": 30.79186,
+        "longitude": -83.78989,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Georgia",
+        "timezone": "America/New_York",
+        "id": 4183849
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E13": {
+      "kind": "location",
+      "name": "Boston",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Boston&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.009016Z",
+      "details": {
+        "latitude": 37.78756,
+        "longitude": -85.67274,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Kentucky",
+        "timezone": "America/New_York",
+        "id": 4285208
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E14": {
+      "kind": "location",
+      "name": "Boston",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Boston&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.009047Z",
+      "details": {
+        "latitude": 39.74116,
+        "longitude": -84.8519,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Indiana",
+        "timezone": "America/Indiana/Indianapolis",
+        "id": 4254810
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E15": {
+      "kind": "location",
+      "name": "Washington D.C.",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Washington&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.210465Z",
+      "details": {
+        "latitude": 38.89511,
+        "longitude": -77.03637,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "District of Columbia",
+        "timezone": "America/New_York",
+        "id": 4140963
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E16": {
+      "kind": "location",
+      "name": "Washington",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Washington&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.210601Z",
+      "details": {
+        "latitude": 40.17396,
+        "longitude": -80.24617,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Pennsylvania",
+        "timezone": "America/New_York",
+        "id": 5218069
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E17": {
+      "kind": "location",
+      "name": "Washington",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Washington&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.210645Z",
+      "details": {
+        "latitude": 38.65922,
+        "longitude": -87.17279,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Indiana",
+        "timezone": "America/Indiana/Vincennes",
+        "id": 4266586
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E18": {
+      "kind": "location",
+      "name": "Washington",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Washington&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.210681Z",
+      "details": {
+        "latitude": 35.54655,
+        "longitude": -77.05217,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "North Carolina",
+        "timezone": "America/New_York",
+        "id": 4497666
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E19": {
+      "kind": "location",
+      "name": "Washington",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Washington&count=5&language=en",
+      "retrieved": "2026-12-13T23:47:06.210715Z",
+      "details": {
+        "latitude": 41.29918,
+        "longitude": -91.69294,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Iowa",
+        "timezone": "America/Chicago",
+        "id": 4880731
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E20": {
+      "kind": "hotel",
+      "name": "Red Roof PLUS+ Washington, DC - Oxon Hill",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.redroof.com/property/md/oxon-hill/RRI181",
+      "retrieved": "2026-12-13T23:47:08.985646Z",
+      "details": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "total_rate": {
+          "display_price": "$325",
+          "extracted_display_price": 325,
+          "lowest": "$367",
+          "extracted_lowest": 367,
+          "before_taxes_fees": "$325",
+          "extracted_before_taxes_fees": 325,
+          "after_taxes_fees": "$367",
+          "extracted_after_taxes_fees": 367
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:47:07.133Z"
+      },
+      "amount": "367",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E21": {
+      "kind": "hotel",
+      "name": "Holiday Inn Express Washington DC N-Silver Spring by IHG",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.ihg.com/holidayinnexpress/hotels/us/en/silver-spring/cgsss/hoteldetail",
+      "retrieved": "2026-12-13T23:47:08.985419Z",
+      "details": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.986728,
+          "longitude": -77.027112
+        },
+        "total_rate": {
+          "display_price": "$390",
+          "extracted_display_price": 390,
+          "lowest": "$441",
+          "extracted_lowest": 441,
+          "before_taxes_fees": "$390",
+          "extracted_before_taxes_fees": 390,
+          "after_taxes_fees": "$441",
+          "extracted_after_taxes_fees": 441
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:47:07.133Z"
+      },
+      "amount": "441",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E22": {
+      "kind": "hotel",
+      "name": "Ledroit Park Renaissance Bed and Breakfast",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.ledroitparkrenaissancebedandbreakfast.com/",
+      "retrieved": "2026-12-13T23:47:08.985944Z",
+      "details": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:30:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.9156915,
+          "longitude": -77.01488739999999
+        },
+        "total_rate": {
+          "display_price": "$450",
+          "extracted_display_price": 450,
+          "lowest": "$520",
+          "extracted_lowest": 520,
+          "before_taxes_fees": "$450",
+          "extracted_before_taxes_fees": 450,
+          "after_taxes_fees": "$520",
+          "extracted_after_taxes_fees": 520
+        },
+        "check_in_time": "4:30 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:47:07.133Z"
+      },
+      "amount": "520",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E23": {
+      "kind": "hotel",
+      "name": "District hotel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.districthotel.com/",
+      "retrieved": "2026-12-13T23:47:08.986175Z",
+      "details": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "total_rate": {
+          "display_price": "$461",
+          "extracted_display_price": 461,
+          "lowest": "$532",
+          "extracted_lowest": 532,
+          "before_taxes_fees": "$461",
+          "extracted_before_taxes_fees": 461,
+          "after_taxes_fees": "$532",
+          "extracted_after_taxes_fees": 532
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:47:07.133Z"
+      },
+      "amount": "532",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E24": {
+      "kind": "hotel",
+      "name": "Architect Hotel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.thearchitecthotel.com/",
+      "retrieved": "2026-12-13T23:47:08.985257Z",
+      "details": {
+        "city": "Washington D.C., United States",
+        "center": {
+          "latitude": 38.89511,
+          "longitude": -77.03637
+        },
+        "check_in": "2027-05-04",
+        "check_out": "2027-05-08",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.9035806,
+          "longitude": -77.0342257
+        },
+        "total_rate": {
+          "display_price": "$500",
+          "extracted_display_price": 500,
+          "lowest": "$580",
+          "extracted_lowest": 580,
+          "before_taxes_fees": "$500",
+          "extracted_before_taxes_fees": 500,
+          "after_taxes_fees": "$580",
+          "extracted_after_taxes_fees": 580
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:47:07.133Z"
+      },
+      "amount": "580",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E25": {
+      "kind": "place",
+      "name": "Smithsonian's National Air and Space Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Smithsonian%27s+National+Air+and+Space+Museum&query_place_id=ChIJISQme4O3t4kRG-iM3TfJ5_g",
+      "retrieved": "2026-12-13T23:47:11.433467Z",
+      "details": {
+        "address": "650 Jefferson Dr SW, Washington, DC 20004",
+        "website": "https://airandspace.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "National museum",
+        "location": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E26": {
+      "kind": "place",
+      "name": "National Museum of the American Indian",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+the+American+Indian&query_place_id=ChIJF-dY_IO3t4kRGBj1JD-V4Q0",
+      "retrieved": "2026-12-13T23:47:11.434025Z",
+      "details": {
+        "address": "4th St SW, Washington, DC 20560",
+        "website": "https://americanindian.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "History museum",
+        "location": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E27": {
+      "kind": "place",
+      "name": "Smithsonian National Museum of American History",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Smithsonian+National+Museum+of+American+History&query_place_id=ChIJx7K17Ji3t4kR6h3neQYXsjI",
+      "retrieved": "2026-12-13T23:47:11.434507Z",
+      "details": {
+        "address": "1300 Constitution Ave. NW, Washington, DC 20560",
+        "website": "https://americanhistory.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "History museum",
+        "location": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E28": {
+      "kind": "place",
+      "name": "National Museum of African American History and Culture",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+African+American+History+and+Culture&query_place_id=ChIJF4Mpspi3t4kRBi9jWNebAZg",
+      "retrieved": "2026-12-13T23:47:11.434986Z",
+      "details": {
+        "address": "1400 Constitution Ave. NW, Washington, DC 20560",
+        "website": "https://nmaahc.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "12–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "National museum",
+        "location": {
+          "latitude": 38.8910644,
+          "longitude": -77.032614
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E29": {
+      "kind": "place",
+      "name": "Hirshhorn Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Hirshhorn+Museum&query_place_id=ChIJhx1puJy3t4kRmXVaeMNjBDU",
+      "retrieved": "2026-12-13T23:47:11.435422Z",
+      "details": {
+        "address": "Independence Ave SW &, 7th St SW, Washington, DC 20560",
+        "website": "https://hirshhorn.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "12–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.8881608,
+          "longitude": -77.0229682
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E30": {
+      "kind": "place",
+      "name": "Smithsonian National Postal Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Smithsonian+National+Postal+Museum&query_place_id=ChIJoX3lMSe4t4kRIijaqecXwLA",
+      "retrieved": "2026-12-13T23:47:11.435756Z",
+      "details": {
+        "address": "2 Massachusetts Ave NE, Washington, DC 20002",
+        "website": "https://postalmuseum.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.8982326,
+          "longitude": -77.0081764
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E31": {
+      "kind": "place",
+      "name": "Smithsonian National Museum of Natural History",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Smithsonian+National+Museum+of+Natural+History&query_place_id=ChIJx7K17Ji3t4kRr3VvqMTw7cc",
+      "retrieved": "2026-12-13T23:47:11.437170Z",
+      "details": {
+        "address": "10th St. & Constitution Ave. NW, Washington, DC 20560",
+        "website": "https://naturalhistory.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Natural history museum",
+        "location": {
+          "latitude": 38.8912662,
+          "longitude": -77.0260654
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E32": {
+      "kind": "place",
+      "name": "National Museum of Asian Art",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Asian+Art&query_place_id=ChIJjSN0Kpy3t4kRYfYpsKGZ8IM",
+      "retrieved": "2026-12-13T23:47:11.437643Z",
+      "details": {
+        "address": "1050 Independence Ave SW, Washington, DC 20004",
+        "website": "http://asia.si.edu/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "10 AM–5:30 PM",
+          "tuesday": "10 AM–5:30 PM",
+          "wednesday": "10 AM–5:30 PM",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.8881665,
+          "longitude": -77.027384
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E33": {
+      "kind": "place",
+      "name": "National Museum of Women in the Arts",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Women+in+the+Arts&query_place_id=ChIJcyy3n5a3t4kRQpgS0C_S6U8",
+      "retrieved": "2026-12-13T23:47:11.438102Z",
+      "details": {
+        "address": "1250 New York Ave NW, Washington, DC 20005",
+        "website": "https://nmwa.org/?utm_source=google-business&utm_medium=organic",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.9000933,
+          "longitude": -77.0291116
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E34": {
+      "kind": "place",
+      "name": "The Phillips Collection",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=The+Phillips+Collection&query_place_id=ChIJERCNwci3t4kR92ClBSxkv14",
+      "retrieved": "2026-12-13T23:47:11.438522Z",
+      "details": {
+        "address": "1600 21st St NW, Washington, DC 20009",
+        "website": "https://www.phillipscollection.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Modern art museum",
+        "location": {
+          "latitude": 38.911857499999996,
+          "longitude": -77.0469689
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "timeZone": {
+          "id": "America/New_York"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E35": {
+      "kind": "route",
+      "name": "City center → departure airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-71.05977,42.35843;-71.006389,42.362944",
+      "retrieved": "2026-12-13T23:47:11.766869Z",
+      "details": {
+        "origin": {
+          "latitude": 42.35843,
+          "longitude": -71.05977
+        },
+        "destination": {
+          "latitude": 42.362944,
+          "longitude": -71.006389
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 546.9,
+        "meters": 5819.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E36": {
+      "kind": "route",
+      "name": "Arrival airport → home city center",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-71.006389,42.362944;-71.05977,42.35843",
+      "retrieved": "2026-12-13T23:47:11.867002Z",
+      "details": {
+        "origin": {
+          "latitude": 42.362944,
+          "longitude": -71.006389
+        },
+        "destination": {
+          "latitude": 42.35843,
+          "longitude": -71.05977
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 497.2,
+        "meters": 5333.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E37": {
+      "kind": "route",
+      "name": "Washington D.C. airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.037721,38.85144;-77.03323069999999,38.9080059",
+      "retrieved": "2026-12-13T23:47:11.970728Z",
+      "details": {
+        "origin": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 615.9,
+        "meters": 7154.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E38": {
+      "kind": "route",
+      "name": "Washington D.C. hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03323069999999,38.9080059;-77.037721,38.85144",
+      "retrieved": "2026-12-13T23:47:12.073113Z",
+      "details": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 692.5,
+        "meters": 8704.6
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E39": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian's National Air and Space Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03323069999999,38.9080059;-77.0198164,38.8882063",
+      "retrieved": "2026-12-13T23:47:12.180270Z",
+      "details": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 321.4,
+        "meters": 3131.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E40": {
+      "kind": "route",
+      "name": "Smithsonian's National Air and Space Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.0198164,38.8882063;-77.03323069999999,38.9080059",
+      "retrieved": "2026-12-13T23:47:12.282171Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 335.5,
+        "meters": 3411.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E41": {
+      "kind": "route",
+      "name": "Hotel → National Museum of the American Indian",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03323069999999,38.9080059;-77.01650339999999,38.8883484",
+      "retrieved": "2026-12-13T23:47:12.382603Z",
+      "details": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 330.1,
+        "meters": 3514.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E42": {
+      "kind": "route",
+      "name": "National Museum of the American Indian → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.01650339999999,38.8883484;-77.03323069999999,38.9080059",
+      "retrieved": "2026-12-13T23:47:12.486080Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 316.4,
+        "meters": 3485.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E43": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian National Museum of American History",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03323069999999,38.9080059;-77.03005089999999,38.8912793",
+      "retrieved": "2026-12-13T23:47:12.589280Z",
+      "details": {
+        "origin": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "destination": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 264.1,
+        "meters": 2398.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E44": {
+      "kind": "route",
+      "name": "Smithsonian National Museum of American History → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03005089999999,38.8912793;-77.03323069999999,38.9080059",
+      "retrieved": "2026-12-13T23:47:12.694808Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "destination": {
+          "latitude": 38.9080059,
+          "longitude": -77.03323069999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 233.6,
+        "meters": 2105.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E45": {
+      "kind": "route",
+      "name": "Washington D.C. airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.037721,38.85144;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:12.813961Z",
+      "details": {
+        "origin": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1480.4,
+        "meters": 18527
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E46": {
+      "kind": "route",
+      "name": "Washington D.C. hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.037721,38.85144",
+      "retrieved": "2026-12-13T23:47:12.915567Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.85144,
+          "longitude": -77.037721
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1421.8,
+        "meters": 16507.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E47": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian's National Air and Space Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.0198164,38.8882063",
+      "retrieved": "2026-12-13T23:47:13.019145Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1141,
+        "meters": 14341.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E48": {
+      "kind": "route",
+      "name": "Smithsonian's National Air and Space Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.0198164,38.8882063;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:13.275682Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8882063,
+          "longitude": -77.0198164
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1148.7,
+        "meters": 13954.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E49": {
+      "kind": "route",
+      "name": "Hotel → National Museum of the American Indian",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.01650339999999,38.8883484",
+      "retrieved": "2026-12-13T23:47:13.377594Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1110.9,
+        "meters": 13652
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E50": {
+      "kind": "route",
+      "name": "National Museum of the American Indian → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.01650339999999,38.8883484;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:13.483600Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8883484,
+          "longitude": -77.01650339999999
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1099.6,
+        "meters": 13604.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E51": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian National Museum of American History",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.03005089999999,38.8912793",
+      "retrieved": "2026-12-13T23:47:13.586524Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1172.6,
+        "meters": 15187.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E52": {
+      "kind": "route",
+      "name": "Smithsonian National Museum of American History → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.03005089999999,38.8912793;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:13.690677Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8912793,
+          "longitude": -77.03005089999999
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1254.6,
+        "meters": 15307.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E53": {
+      "kind": "route",
+      "name": "Hotel → National Museum of African American History and Culture",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.032614,38.8910644",
+      "retrieved": "2026-12-13T23:47:13.794677Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8910644,
+          "longitude": -77.032614
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1187.8,
+        "meters": 15327.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E54": {
+      "kind": "route",
+      "name": "National Museum of African American History and Culture → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.032614,38.8910644;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:13.896842Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8910644,
+          "longitude": -77.032614
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1223.1,
+        "meters": 15331.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E55": {
+      "kind": "route",
+      "name": "Hotel → Hirshhorn Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.0229682,38.8881608",
+      "retrieved": "2026-12-13T23:47:13.999153Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8881608,
+          "longitude": -77.0229682
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1140.8,
+        "meters": 14279
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E56": {
+      "kind": "route",
+      "name": "Hirshhorn Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.0229682,38.8881608;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:14.101790Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8881608,
+          "longitude": -77.0229682
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1162.5,
+        "meters": 14247.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E57": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian National Postal Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.0081764,38.8982326",
+      "retrieved": "2026-12-13T23:47:14.208054Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8982326,
+          "longitude": -77.0081764
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1205.1,
+        "meters": 14534.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E58": {
+      "kind": "route",
+      "name": "Smithsonian National Postal Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.0081764,38.8982326;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:14.314755Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8982326,
+          "longitude": -77.0081764
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1179.8,
+        "meters": 13995
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E59": {
+      "kind": "route",
+      "name": "Hotel → Smithsonian National Museum of Natural History",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.0260654,38.8912662",
+      "retrieved": "2026-12-13T23:47:14.419460Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8912662,
+          "longitude": -77.0260654
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1164.1,
+        "meters": 15197.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E60": {
+      "kind": "route",
+      "name": "Smithsonian National Museum of Natural History → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.0260654,38.8912662;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:14.521910Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8912662,
+          "longitude": -77.0260654
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1208.3,
+        "meters": 14956.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E61": {
+      "kind": "route",
+      "name": "Hotel → National Museum of Asian Art",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-76.97993,38.803124;-77.027384,38.8881665",
+      "retrieved": "2026-12-13T23:47:14.629332Z",
+      "details": {
+        "origin": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "destination": {
+          "latitude": 38.8881665,
+          "longitude": -77.027384
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1132.1,
+        "meters": 14609.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E62": {
+      "kind": "route",
+      "name": "National Museum of Asian Art → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-77.027384,38.8881665;-76.97993,38.803124",
+      "retrieved": "2026-12-13T23:47:14.733910Z",
+      "details": {
+        "origin": {
+          "latitude": 38.8881665,
+          "longitude": -77.027384
+        },
+        "destination": {
+          "latitude": 38.803124,
+          "longitude": -76.97993
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1247.2,
+        "meters": 15544.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    }
+  },
+  "request": "Plan a round trip for one adult from Boston (BOS) to Washington (DCA) departing 2027-05-04 returning 2027-05-08. Budget USD 75. Include both flights, a hotel, city center airport access at both ends, car transfers and daily museum sightseeing where time permits. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.",
+  "ui": "Streamlit AppTest → FastAPI /plan/stream",
+  "elapsed_seconds": 15.92,
+  "credentials": [
+    "GROQ_API_KEY",
+    "SERPAPI_API_KEY"
+  ],
+  "metrics": [
+    "USD 684.00",
+    "USD 1829.00",
+    "USD 75",
+    "USD 684.00",
+    "USD 1829.00",
+    "USD 75",
+    "USD 849.00",
+    "USD 1994.00",
+    "USD 75",
+    "USD 849.00",
+    "USD 1994.00",
+    "USD 75"
+  ],
+  "recorded_at": "2026-12-13T23:47:14.901422+00:00"
+}

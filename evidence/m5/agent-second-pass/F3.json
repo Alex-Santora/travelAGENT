@@ -1,0 +1,4257 @@
+{
+  "trip": {
+    "origin": "Los Angeles",
+    "destinations": [
+      "San Francisco"
+    ],
+    "open_destination": false,
+    "duration_days": 4,
+    "flexible_dates": false,
+    "start": "2027-04-06",
+    "end": "2027-04-09",
+    "adults": 1,
+    "currency": "USD",
+    "budget": "2000",
+    "daily_visits": true,
+    "requirements": [],
+    "assumptions": [
+      "One adult traveler",
+      "Round trip uses the exact dates 2027-04-06 to 2027-04-09",
+      "Include flights, hotel, airport access at both ends, car transfers, and museum sightseeing where time permits",
+      "City center endpoints. Allow 90 minutes before departure and 60 minutes after landing.",
+      "Car routes use OSRM driving time plus 25% and 15 minutes for pickup and traffic. Fares are unverified.",
+      "Confirm the room type, early checkout, and luggage storage before check-in or after checkout.",
+      "Visits last 90 minutes. Regular weekly hours exclude special closures. Confirm tickets, holiday hours, baggage and hotel fees.",
+      "San Francisco weather is uncertain. Recheck closer to departure."
+    ]
+  },
+  "selected": {
+    "items": [
+      {
+        "evidence": "E35",
+        "name": "City center → departure airport",
+        "kind": "route",
+        "start": "2027-04-06T15:08:00-07:00",
+        "end": "2027-04-06T15:56:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E8",
+        "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+        "kind": "flight",
+        "start": "2027-04-06T17:26:00-07:00",
+        "end": "2027-04-06T18:54:00-07:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E47",
+        "name": "San Francisco airport → hotel",
+        "kind": "route",
+        "start": "2027-04-06T19:54:00-07:00",
+        "end": "2027-04-06T20:38:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E22",
+        "name": "Chapter San Francisco",
+        "kind": "hotel",
+        "start": "2027-04-06T20:38:00-07:00",
+        "end": "2027-04-09T10:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E51",
+        "name": "Hotel → de Young Museum",
+        "kind": "route",
+        "start": "2027-04-07T08:58:00-07:00",
+        "end": "2027-04-07T09:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E25",
+        "name": "de Young Museum",
+        "kind": "place",
+        "start": "2027-04-07T09:30:00-07:00",
+        "end": "2027-04-07T11:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E52",
+        "name": "de Young Museum → hotel",
+        "kind": "route",
+        "start": "2027-04-07T11:00:00-07:00",
+        "end": "2027-04-07T11:31:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E53",
+        "name": "Hotel → Exploratorium",
+        "kind": "route",
+        "start": "2027-04-08T09:35:00-07:00",
+        "end": "2027-04-08T10:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E26",
+        "name": "Exploratorium",
+        "kind": "place",
+        "start": "2027-04-08T10:00:00-07:00",
+        "end": "2027-04-08T11:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E54",
+        "name": "Exploratorium → hotel",
+        "kind": "route",
+        "start": "2027-04-08T11:30:00-07:00",
+        "end": "2027-04-08T11:54:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E48",
+        "name": "San Francisco hotel → airport",
+        "kind": "route",
+        "start": "2027-04-09T12:53:00-07:00",
+        "end": "2027-04-09T13:38:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E8",
+        "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+        "kind": "flight",
+        "start": "2027-04-09T15:08:00-07:00",
+        "end": "2027-04-09T16:38:00-07:00",
+        "timing": "provider",
+        "slice_index": 1
+      },
+      {
+        "evidence": "E36",
+        "name": "Arrival airport → home city center",
+        "kind": "route",
+        "start": "2027-04-09T17:38:00-07:00",
+        "end": "2027-04-09T18:27:00-07:00",
+        "timing": "proposed"
+      }
+    ],
+    "costs": [
+      {
+        "evidence": "E8",
+        "item": "Alaska Airlines · LAX–SFO / SFO–LAX",
+        "amount": "180.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "180.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E22",
+        "item": "Chapter San Francisco",
+        "amount": "143",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "143.00",
+        "exchange_source": null
+      }
+    ],
+    "known_total": "323.00",
+    "currency": "USD",
+    "total_status": "partial",
+    "travel_minutes": 476,
+    "transfers": 0,
+    "geographically_supported_destinations": [
+      "San Francisco"
+    ],
+    "issues": [],
+    "gaps": [
+      "Unpriced: City center → departure airport",
+      "Unpriced: Arrival airport → home city center",
+      "Unpriced: San Francisco airport → hotel",
+      "Unpriced: San Francisco hotel → airport",
+      "Unpriced: Hotel → de Young Museum",
+      "Unpriced: de Young Museum",
+      "Unpriced: de Young Museum → hotel",
+      "Unpriced: Hotel → Exploratorium",
+      "Unpriced: Exploratorium",
+      "Unpriced: Exploratorium → hotel",
+      "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+      "The full trip cost and budget fit are unverified."
+    ],
+    "reserves": [
+      {
+        "assumption": "USD 65 per person per day for food",
+        "units": 4,
+        "status": "traveler reserve",
+        "amount": "260"
+      },
+      {
+        "assumption": "USD 55 per ride",
+        "units": 8,
+        "status": "traveler reserve",
+        "amount": "440"
+      },
+      {
+        "assumption": "USD 40 per visit",
+        "units": 2,
+        "status": "traveler reserve",
+        "amount": "80"
+      },
+      {
+        "assumption": "USD 150 for contingency",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "150"
+      }
+    ],
+    "planning_subtotal": "1253.00"
+  },
+  "alternatives": [
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-06T15:08:00-07:00",
+          "end": "2027-04-06T15:56:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E8",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-06T17:26:00-07:00",
+          "end": "2027-04-06T18:54:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E37",
+          "name": "San Francisco airport → hotel",
+          "kind": "route",
+          "start": "2027-04-06T19:54:00-07:00",
+          "end": "2027-04-06T20:42:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E21",
+          "name": "Samesun San Francisco",
+          "kind": "hotel",
+          "start": "2027-04-06T20:42:00-07:00",
+          "end": "2027-04-09T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Hotel → de Young Museum",
+          "kind": "route",
+          "start": "2027-04-07T08:56:00-07:00",
+          "end": "2027-04-07T09:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "de Young Museum",
+          "kind": "place",
+          "start": "2027-04-07T09:30:00-07:00",
+          "end": "2027-04-07T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E42",
+          "name": "de Young Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-07T11:00:00-07:00",
+          "end": "2027-04-07T11:33:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Hotel → Exploratorium",
+          "kind": "route",
+          "start": "2027-04-08T09:37:00-07:00",
+          "end": "2027-04-08T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Exploratorium",
+          "kind": "place",
+          "start": "2027-04-08T10:00:00-07:00",
+          "end": "2027-04-08T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Exploratorium → hotel",
+          "kind": "route",
+          "start": "2027-04-08T11:30:00-07:00",
+          "end": "2027-04-08T11:53:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E38",
+          "name": "San Francisco hotel → airport",
+          "kind": "route",
+          "start": "2027-04-09T12:49:00-07:00",
+          "end": "2027-04-09T13:38:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E8",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-09T15:08:00-07:00",
+          "end": "2027-04-09T16:38:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-09T17:38:00-07:00",
+          "end": "2027-04-09T18:27:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E8",
+          "item": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "180.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E21",
+          "item": "Samesun San Francisco",
+          "amount": "122",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "122.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "302.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 485,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "San Francisco"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 8,
+          "status": "traveler reserve",
+          "amount": "440"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 2,
+          "status": "traveler reserve",
+          "amount": "80"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1232.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-06T11:38:00-07:00",
+          "end": "2027-04-06T12:26:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-06T13:56:00-07:00",
+          "end": "2027-04-06T15:24:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E37",
+          "name": "San Francisco airport → hotel",
+          "kind": "route",
+          "start": "2027-04-06T16:24:00-07:00",
+          "end": "2027-04-06T17:12:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E21",
+          "name": "Samesun San Francisco",
+          "kind": "hotel",
+          "start": "2027-04-06T17:12:00-07:00",
+          "end": "2027-04-09T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Hotel → Musée Mécanique",
+          "kind": "route",
+          "start": "2027-04-06T18:10:00-07:00",
+          "end": "2027-04-06T18:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E31",
+          "name": "Musée Mécanique",
+          "kind": "place",
+          "start": "2027-04-06T18:30:00-07:00",
+          "end": "2027-04-06T20:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "Musée Mécanique → hotel",
+          "kind": "route",
+          "start": "2027-04-06T20:00:00-07:00",
+          "end": "2027-04-06T20:21:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Hotel → de Young Museum",
+          "kind": "route",
+          "start": "2027-04-07T08:56:00-07:00",
+          "end": "2027-04-07T09:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "de Young Museum",
+          "kind": "place",
+          "start": "2027-04-07T09:30:00-07:00",
+          "end": "2027-04-07T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E42",
+          "name": "de Young Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-07T11:00:00-07:00",
+          "end": "2027-04-07T11:33:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Hotel → Exploratorium",
+          "kind": "route",
+          "start": "2027-04-08T09:37:00-07:00",
+          "end": "2027-04-08T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Exploratorium",
+          "kind": "place",
+          "start": "2027-04-08T10:00:00-07:00",
+          "end": "2027-04-08T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Exploratorium → hotel",
+          "kind": "route",
+          "start": "2027-04-08T11:30:00-07:00",
+          "end": "2027-04-08T11:53:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E38",
+          "name": "San Francisco hotel → airport",
+          "kind": "route",
+          "start": "2027-04-09T12:49:00-07:00",
+          "end": "2027-04-09T13:38:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-09T15:08:00-07:00",
+          "end": "2027-04-09T16:38:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-09T17:38:00-07:00",
+          "end": "2027-04-09T18:27:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E9",
+          "item": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "180.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E21",
+          "item": "Samesun San Francisco",
+          "amount": "122",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "122.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "302.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 526,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "San Francisco"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → Musée Mécanique",
+        "Unpriced: Musée Mécanique",
+        "Unpriced: Musée Mécanique → hotel",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1382.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-06T11:38:00-07:00",
+          "end": "2027-04-06T12:26:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-06T13:56:00-07:00",
+          "end": "2027-04-06T15:24:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E47",
+          "name": "San Francisco airport → hotel",
+          "kind": "route",
+          "start": "2027-04-06T16:24:00-07:00",
+          "end": "2027-04-06T17:08:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E22",
+          "name": "Chapter San Francisco",
+          "kind": "hotel",
+          "start": "2027-04-06T17:08:00-07:00",
+          "end": "2027-04-09T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E49",
+          "name": "Hotel → Musée Mécanique",
+          "kind": "route",
+          "start": "2027-04-06T18:06:00-07:00",
+          "end": "2027-04-06T18:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E31",
+          "name": "Musée Mécanique",
+          "kind": "place",
+          "start": "2027-04-06T18:30:00-07:00",
+          "end": "2027-04-06T20:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E50",
+          "name": "Musée Mécanique → hotel",
+          "kind": "route",
+          "start": "2027-04-06T20:00:00-07:00",
+          "end": "2027-04-06T20:24:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E51",
+          "name": "Hotel → de Young Museum",
+          "kind": "route",
+          "start": "2027-04-07T08:58:00-07:00",
+          "end": "2027-04-07T09:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "de Young Museum",
+          "kind": "place",
+          "start": "2027-04-07T09:30:00-07:00",
+          "end": "2027-04-07T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E52",
+          "name": "de Young Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-07T11:00:00-07:00",
+          "end": "2027-04-07T11:31:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E53",
+          "name": "Hotel → Exploratorium",
+          "kind": "route",
+          "start": "2027-04-08T09:35:00-07:00",
+          "end": "2027-04-08T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Exploratorium",
+          "kind": "place",
+          "start": "2027-04-08T10:00:00-07:00",
+          "end": "2027-04-08T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E54",
+          "name": "Exploratorium → hotel",
+          "kind": "route",
+          "start": "2027-04-08T11:30:00-07:00",
+          "end": "2027-04-08T11:54:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E48",
+          "name": "San Francisco hotel → airport",
+          "kind": "route",
+          "start": "2027-04-09T12:53:00-07:00",
+          "end": "2027-04-09T13:38:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "kind": "flight",
+          "start": "2027-04-09T15:08:00-07:00",
+          "end": "2027-04-09T16:38:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-09T17:38:00-07:00",
+          "end": "2027-04-09T18:27:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E9",
+          "item": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "180.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E22",
+          "item": "Chapter San Francisco",
+          "amount": "143",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "143.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "323.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 524,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "San Francisco"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → Musée Mécanique",
+        "Unpriced: Musée Mécanique",
+        "Unpriced: Musée Mécanique → hotel",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1403.00"
+    }
+  ],
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "response_model": "gpt-5.4-mini-2026-03-17",
+  "api_mode": "chat",
+  "trace": [
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 1
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "interpret_trip"
+      ],
+      "usage": {
+        "completion_tokens": 185,
+        "prompt_tokens": 1437,
+        "total_tokens": 1622
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "started",
+      "inputs": {
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      }
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded",
+      "actor": "model",
+      "inputs": {
+        "origin": "Los Angeles",
+        "destinations": [
+          "San Francisco"
+        ],
+        "open_destination": false,
+        "duration_days": 4,
+        "flexible_dates": false,
+        "start": "2027-04-06",
+        "end": "2027-04-09",
+        "adults": 1,
+        "currency": "USD",
+        "budget": "2000",
+        "daily_visits": true,
+        "requirements": [],
+        "assumptions": [
+          "One adult traveler",
+          "Round trip uses the exact dates 2027-04-06 to 2027-04-09",
+          "Budget is USD 2000 total",
+          "Include flights, hotel, airport access at both ends, car transfers, and museum sightseeing where time permits"
+        ]
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 2
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_flights"
+      ],
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 1443,
+        "total_tokens": 1507
+      }
+    },
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "LAX",
+            "destination": "SFO",
+            "departure_date": "2027-04-06"
+          },
+          {
+            "origin": "SFO",
+            "destination": "LAX",
+            "departure_date": "2027-04-09"
+          }
+        ],
+        "adults": 1
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "fares": {
+        "E6": {
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-06T13:56:00-07:00",
+              "end": "2027-04-06T15:24:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-09T07:30:00-07:00",
+              "end": "2027-04-09T08:59:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E7": {
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-06T17:26:00-07:00",
+              "end": "2027-04-06T18:54:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-09T07:30:00-07:00",
+              "end": "2027-04-09T08:59:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E8": {
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-06T17:26:00-07:00",
+              "end": "2027-04-06T18:54:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-09T15:08:00-07:00",
+              "end": "2027-04-09T16:38:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E9": {
+          "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+          "amount": "180.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-06T13:56:00-07:00",
+              "end": "2027-04-06T15:24:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-09T15:08:00-07:00",
+              "end": "2027-04-09T16:38:00-07:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 3
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "assemble_journey"
+      ],
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2032,
+        "total_tokens": 2057
+      }
+    },
+    {
+      "tool": "assemble_journey",
+      "state": "validating",
+      "actor": "model",
+      "inputs": {
+        "activity": "museums",
+        "priority": "balanced"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Los Angeles"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "San Francisco"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in San Francisco, United States",
+        "osm_tag": null,
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "start": "2027-04-06",
+        "end": "2027-04-09"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 34.05223,
+          "longitude": -118.24368
+        },
+        "destination": {
+          "latitude": 33.942496,
+          "longitude": -118.408049
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E35"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 33.942496,
+          "longitude": -118.408049
+        },
+        "destination": {
+          "latitude": 34.05223,
+          "longitude": -118.24368
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E36"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E37"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E38"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E39"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E40"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E41"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E42"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E43"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E44"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.806436999999995,
+          "longitude": -122.4239199
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E45"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.806436999999995,
+          "longitude": -122.4239199
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E46"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E47"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E48"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E49"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E50"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E51"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E52"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E53"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E54"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 1,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 2,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 3,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → Musée Mécanique",
+        "Unpriced: Musée Mécanique",
+        "Unpriced: Musée Mécanique → hotel",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 4,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: San Francisco airport → hotel",
+        "Unpriced: San Francisco hotel → airport",
+        "Unpriced: Hotel → Musée Mécanique",
+        "Unpriced: Musée Mécanique",
+        "Unpriced: Musée Mécanique → hotel",
+        "Unpriced: Hotel → de Young Museum",
+        "Unpriced: de Young Museum",
+        "Unpriced: de Young Museum → hotel",
+        "Unpriced: Hotel → Exploratorium",
+        "Unpriced: Exploratorium",
+        "Unpriced: Exploratorium → hotel"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "kind": "web",
+      "name": "San Francisco Travel | Official Visitor Information",
+      "provider": "Google via SerpApi",
+      "source": "https://www.sftravel.com/",
+      "retrieved": "2026-12-13T23:49:55.829098Z",
+      "details": {
+        "snippet": "Official site for planning a trip to San Francisco and Northern California. Snag your tickets and save on San Francisco's most popular and awe-inspiring ...",
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E2": {
+      "kind": "web",
+      "name": "What is a 3-day travel ticket for San Francisco transportation?",
+      "provider": "Google via SerpApi",
+      "source": "https://www.facebook.com/groups/sanfranciscotraveltips/posts/885598530834671/",
+      "retrieved": "2026-12-13T23:49:55.829195Z",
+      "details": {
+        "snippet": "When we arrive in SF in August, we’ll be arriving at SF international. We’re staying at Fisherman’s Wharf. We plan to get the BART to Embarcadero ...",
+        "date": "10 months ago",
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E3": {
+      "kind": "web",
+      "name": "Airport Info - Fisherman's Wharf San Francisco",
+      "provider": "Google via SerpApi",
+      "source": "https://www.fishermanswharf.org/plan-your-visit/getting-around/airport-info/",
+      "retrieved": "2026-12-13T23:49:55.829211Z",
+      "details": {
+        "snippet": "The average cost is around $50 – $55 plus tip. typical charge is between $57 and $60 for curbside pick up. Some and limos are available 24 hours a day. Each ...",
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E4": {
+      "kind": "web",
+      "name": "Getting Around San Francisco in 2026. Transportation ...",
+      "provider": "Google via SerpApi",
+      "source": "https://www.inside-guide-to-san-francisco-tourism.com/getting-around-san-francisco.html",
+      "retrieved": "2026-12-13T23:49:55.829223Z",
+      "details": {
+        "snippet": "Fares Adult & Youth: $9.00 Senior/Disabled: $9.00 7 am - 9 pm; $4.00 9 pm - 7 am. Payment accepted: cash, paper tickets, SF Visitor Passport, Clipper Card, ...",
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E5": {
+      "kind": "web",
+      "name": "Public Transit | San Francisco International Airport",
+      "provider": "Google via SerpApi",
+      "source": "https://www.flysfo.com/passengers/ground-transportation/public-transit",
+      "retrieved": "2026-12-13T23:49:55.829234Z",
+      "details": {
+        "snippet": "Fares can be paid by the Tap and Ride system or Clipper card. operate during weekday commute hours. Caltrain operates 7 days per week, Call Redi-Wheels and ...",
+        "query": "San Francisco official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E6": {
+      "kind": "flight",
+      "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/bsnxm826sv",
+      "retrieved": "2026-12-13T23:49:57.339873Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-06T13:56:00-07:00",
+                "arriving_at": "2027-04-06T15:24:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1639",
+                "duration_minutes": 88.0
+              }
+            ],
+            "duration_minutes": 88.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "departing_at": "2027-04-09T07:30:00-07:00",
+                "arriving_at": "2027-04-09T08:59:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS726",
+                "duration_minutes": 89.0
+              }
+            ],
+            "duration_minutes": 89.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 180.0,
+            "priceFormatted": "180 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "LAX",
+              "to": "SFO",
+              "departureTime": "2027-04-06T13:56:00",
+              "arrivalTime": "2027-04-06T15:24:00"
+            },
+            "inbound": {
+              "from": "SFO",
+              "to": "LAX",
+              "departureTime": "2027-04-09T07:30:00",
+              "arrivalTime": "2027-04-09T08:59:00"
+            }
+          }
+        }
+      },
+      "amount": "180.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E7": {
+      "kind": "flight",
+      "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/qdxcw9j56g",
+      "retrieved": "2026-12-13T23:49:57.340184Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-06T17:26:00-07:00",
+                "arriving_at": "2027-04-06T18:54:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1667",
+                "duration_minutes": 88.0
+              }
+            ],
+            "duration_minutes": 88.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "departing_at": "2027-04-09T07:30:00-07:00",
+                "arriving_at": "2027-04-09T08:59:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS726",
+                "duration_minutes": 89.0
+              }
+            ],
+            "duration_minutes": 89.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 180.0,
+            "priceFormatted": "180 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "LAX",
+              "to": "SFO",
+              "departureTime": "2027-04-06T17:26:00",
+              "arrivalTime": "2027-04-06T18:54:00"
+            },
+            "inbound": {
+              "from": "SFO",
+              "to": "LAX",
+              "departureTime": "2027-04-09T07:30:00",
+              "arrivalTime": "2027-04-09T08:59:00"
+            }
+          }
+        }
+      },
+      "amount": "180.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E8": {
+      "kind": "flight",
+      "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/qfxtp563b3",
+      "retrieved": "2026-12-13T23:49:57.340343Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-06T17:26:00-07:00",
+                "arriving_at": "2027-04-06T18:54:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1667",
+                "duration_minutes": 88.0
+              }
+            ],
+            "duration_minutes": 88.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "departing_at": "2027-04-09T15:08:00-07:00",
+                "arriving_at": "2027-04-09T16:38:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS731",
+                "duration_minutes": 90.0
+              }
+            ],
+            "duration_minutes": 90.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 180.0,
+            "priceFormatted": "180 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "LAX",
+              "to": "SFO",
+              "departureTime": "2027-04-06T17:26:00",
+              "arrivalTime": "2027-04-06T18:54:00"
+            },
+            "inbound": {
+              "from": "SFO",
+              "to": "LAX",
+              "departureTime": "2027-04-09T15:08:00",
+              "arrivalTime": "2027-04-09T16:38:00"
+            }
+          }
+        }
+      },
+      "amount": "180.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E9": {
+      "kind": "flight",
+      "name": "Alaska Airlines · LAX–SFO / SFO–LAX",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/gvngrb66mf",
+      "retrieved": "2026-12-13T23:49:57.340482Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "destination": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "departing_at": "2027-04-06T13:56:00-07:00",
+                "arriving_at": "2027-04-06T15:24:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS1639",
+                "duration_minutes": 88.0
+              }
+            ],
+            "duration_minutes": 88.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SFO",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 37.618806,
+                  "longitude": -122.375417
+                },
+                "destination": {
+                  "iata_code": "LAX",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 33.942496,
+                  "longitude": -118.408049
+                },
+                "departing_at": "2027-04-09T15:08:00-07:00",
+                "arriving_at": "2027-04-09T16:38:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS731",
+                "duration_minutes": 90.0
+              }
+            ],
+            "duration_minutes": 90.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 180.0,
+            "priceFormatted": "180 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "LAX",
+              "to": "SFO",
+              "departureTime": "2027-04-06T13:56:00",
+              "arrivalTime": "2027-04-06T15:24:00"
+            },
+            "inbound": {
+              "from": "SFO",
+              "to": "LAX",
+              "departureTime": "2027-04-09T15:08:00",
+              "arrivalTime": "2027-04-09T16:38:00"
+            }
+          }
+        }
+      },
+      "amount": "180.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E10": {
+      "kind": "location",
+      "name": "Los Angeles",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Los+Angeles&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.537831Z",
+      "details": {
+        "latitude": 34.05223,
+        "longitude": -118.24368,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "California",
+        "timezone": "America/Los_Angeles",
+        "id": 5368361
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E11": {
+      "kind": "location",
+      "name": "Los Ángeles",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Los+Angeles&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.537979Z",
+      "details": {
+        "latitude": -37.46973,
+        "longitude": -72.35366,
+        "country": "Chile",
+        "country_code": "CL",
+        "admin1": "Biobio",
+        "timezone": "America/Santiago",
+        "id": 3882428
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E12": {
+      "kind": "location",
+      "name": "Los Ángeles",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Los+Angeles&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.538009Z",
+      "details": {
+        "latitude": 7.88463,
+        "longitude": -80.35497,
+        "country": "Panama",
+        "country_code": "PA",
+        "admin1": "Los Santos Province",
+        "timezone": "America/Panama",
+        "id": 3705544
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E13": {
+      "kind": "location",
+      "name": "Los Ángeles",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Los+Angeles&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.538028Z",
+      "details": {
+        "latitude": 8.52571,
+        "longitude": -82.20286,
+        "country": "Panama",
+        "country_code": "PA",
+        "admin1": "Chiriquí Province",
+        "timezone": "America/Panama",
+        "id": 3705542
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E14": {
+      "kind": "location",
+      "name": "Los Ángeles",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Los+Angeles&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.538048Z",
+      "details": {
+        "latitude": 25.60239,
+        "longitude": -108.48093,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin1": "Sinaloa",
+        "timezone": "America/Mazatlan",
+        "id": 3998147
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E15": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.651299Z",
+      "details": {
+        "latitude": 37.77493,
+        "longitude": -122.41942,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "California",
+        "timezone": "America/Los_Angeles",
+        "id": 5391959
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E16": {
+      "kind": "location",
+      "name": "San Francisco Coacalco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.651435Z",
+      "details": {
+        "latitude": 19.62962,
+        "longitude": -99.10448,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin1": "México",
+        "timezone": "America/Mexico_City",
+        "id": 3530569
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E17": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.651480Z",
+      "details": {
+        "latitude": 8.53556,
+        "longitude": 125.95,
+        "country": "Philippines",
+        "country_code": "PH",
+        "admin1": "Caraga",
+        "timezone": "Asia/Manila",
+        "id": 1690019
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E18": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.651568Z",
+      "details": {
+        "latitude": 13.69408,
+        "longitude": -88.10407,
+        "country": "El Salvador",
+        "country_code": "SV",
+        "admin1": "Morazan",
+        "timezone": "America/El_Salvador",
+        "id": 3583747
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E19": {
+      "kind": "location",
+      "name": "San Francisco",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Francisco&count=5&language=en",
+      "retrieved": "2026-12-13T23:49:58.651638Z",
+      "details": {
+        "latitude": -31.42497,
+        "longitude": -62.08404,
+        "country": "Argentina",
+        "country_code": "AR",
+        "admin1": "Cordoba",
+        "timezone": "America/Argentina/Cordoba",
+        "id": 3837675
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E20": {
+      "kind": "hotel",
+      "name": "HI San Francisco Fisherman's Wharf Hostel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.hiusa.org/find-hostels/california/san-francisco-building240-fortmason/",
+      "retrieved": "2026-12-13T23:50:01.033744Z",
+      "details": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 37.807110099999996,
+          "longitude": -122.42833069999999
+        },
+        "total_rate": {
+          "display_price": "$104",
+          "extracted_display_price": 104,
+          "lowest": "$105",
+          "extracted_lowest": 105,
+          "before_taxes_fees": "$104",
+          "extracted_before_taxes_fees": 104,
+          "after_taxes_fees": "$105",
+          "extracted_after_taxes_fees": 105
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:49:59.579Z"
+      },
+      "amount": "105",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E21": {
+      "kind": "hotel",
+      "name": "Samesun San Francisco",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.samesun.com/",
+      "retrieved": "2026-12-13T23:50:01.033233Z",
+      "details": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "total_rate": {
+          "display_price": "$119",
+          "extracted_display_price": 119,
+          "lowest": "$122",
+          "extracted_lowest": 122,
+          "before_taxes_fees": "$119",
+          "extracted_before_taxes_fees": 119,
+          "after_taxes_fees": "$122",
+          "extracted_after_taxes_fees": 122
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:49:59.579Z"
+      },
+      "amount": "122",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E22": {
+      "kind": "hotel",
+      "name": "Chapter San Francisco",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.chaptersanfrancisco.com/",
+      "retrieved": "2026-12-13T23:50:01.033847Z",
+      "details": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "10:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "total_rate": {
+          "display_price": "$122",
+          "extracted_display_price": 122,
+          "lowest": "$143",
+          "extracted_lowest": 143,
+          "before_taxes_fees": "$122",
+          "extracted_before_taxes_fees": 122,
+          "after_taxes_fees": "$143",
+          "extracted_after_taxes_fees": 143
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "10:00 AM",
+        "created_at": "2026-12-13T23:49:59.579Z"
+      },
+      "amount": "143",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E23": {
+      "kind": "hotel",
+      "name": "ITH San Francisco Pacific Tradewinds Backpacker Hostel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://ithhostels.com/ith-san-francisco-pacific-tradewinds-backpacker-hostel/",
+      "retrieved": "2026-12-13T23:50:01.034611Z",
+      "details": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 37.793723899999996,
+          "longitude": -122.4041726
+        },
+        "total_rate": {
+          "display_price": "$148",
+          "extracted_display_price": 148,
+          "lowest": "$173",
+          "extracted_lowest": 173,
+          "before_taxes_fees": "$148",
+          "extracted_before_taxes_fees": 148,
+          "after_taxes_fees": "$173",
+          "extracted_after_taxes_fees": 173
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:49:59.579Z"
+      },
+      "amount": "173",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E24": {
+      "kind": "hotel",
+      "name": "HI San Francisco Downtown Hostel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.hiusa.org/find-hostels/california/san-francisco-312-mason-street",
+      "retrieved": "2026-12-13T23:50:01.034417Z",
+      "details": {
+        "city": "San Francisco, United States",
+        "center": {
+          "latitude": 37.77493,
+          "longitude": -122.41942
+        },
+        "check_in": "2027-04-06",
+        "check_out": "2027-04-09",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 37.7865146,
+          "longitude": -122.40953129999998
+        },
+        "total_rate": {
+          "display_price": "$154",
+          "extracted_display_price": 154,
+          "lowest": "$179",
+          "extracted_lowest": 179,
+          "before_taxes_fees": "$154",
+          "extracted_before_taxes_fees": 154,
+          "after_taxes_fees": "$179",
+          "extracted_after_taxes_fees": 179
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:49:59.579Z"
+      },
+      "amount": "179",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E25": {
+      "kind": "place",
+      "name": "de Young Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=de+Young+Museum&query_place_id=ChIJI7NivpmAhYARSuRPlbbn_2w",
+      "retrieved": "2026-12-13T23:50:01.058345Z",
+      "details": {
+        "address": "50 Hagiwara Tea Garden Dr, San Francisco, CA 94118",
+        "website": "https://www.famsf.org/visit/de-young",
+        "operating_hours": {
+          "sunday": "9:30 AM–5:15 PM",
+          "monday": "Closed",
+          "tuesday": "9:30 AM–5:15 PM",
+          "wednesday": "9:30 AM–5:15 PM",
+          "thursday": "9:30 AM–5:15 PM",
+          "friday": "9:30 AM–5:15 PM",
+          "saturday": "9:30 AM–5:15 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 15
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E26": {
+      "kind": "place",
+      "name": "Exploratorium",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Exploratorium&query_place_id=ChIJk2vl5NSGhYARwPGvs_ubIws",
+      "retrieved": "2026-12-13T23:50:01.059032Z",
+      "details": {
+        "address": "Pier 15 Embarcadero at, Green St, San Francisco, CA 94111",
+        "website": "https://www.exploratorium.edu/",
+        "operating_hours": {
+          "sunday": "12–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM, 6–10 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Science museum",
+        "location": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E27": {
+      "kind": "place",
+      "name": "San Francisco Museum of Modern Art",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=San+Francisco+Museum+of+Modern+Art&query_place_id=ChIJ53I1Yn2AhYAR_Vl1vNygfMg",
+      "retrieved": "2026-12-13T23:50:01.059627Z",
+      "details": {
+        "address": "151 3rd St, San Francisco, CA 94103",
+        "website": "https://www.sfmoma.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "Closed",
+          "thursday": "12–8 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Modern art museum",
+        "location": {
+          "latitude": 37.7857182,
+          "longitude": -122.4010508
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E28": {
+      "kind": "place",
+      "name": "Asian Art Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Asian+Art+Museum&query_place_id=ChIJkQQVTZqAhYARHxPt2iJkm1Q",
+      "retrieved": "2026-12-13T23:50:01.060184Z",
+      "details": {
+        "address": "200 Larkin St, San Francisco, CA 94102",
+        "website": "https://asianart.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "Closed",
+          "wednesday": "Closed",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 37.7802772,
+          "longitude": -122.41616049999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E29": {
+      "kind": "place",
+      "name": "Cable Car Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Cable+Car+Museum&query_place_id=ChIJX1oMlvKAhYARNZquwetszd8",
+      "retrieved": "2026-12-13T23:50:01.060824Z",
+      "details": {
+        "address": "1201 Mason St, San Francisco, CA 94108",
+        "website": "http://www.cablecarmuseum.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–4 PM",
+          "wednesday": "10 AM–4 PM",
+          "thursday": "10 AM–4 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Rail museum",
+        "location": {
+          "latitude": 37.7946366,
+          "longitude": -122.41150739999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E30": {
+      "kind": "place",
+      "name": "Legion of Honor",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Legion+of+Honor&query_place_id=ChIJabri1qyHhYARLE0Vd4zY_7k",
+      "retrieved": "2026-12-13T23:50:01.061397Z",
+      "details": {
+        "address": "100 34th Ave, San Francisco, CA 94121",
+        "website": "https://www.famsf.org/visit/legion-of-honor",
+        "operating_hours": {
+          "sunday": "9:30 AM–5:15 PM",
+          "monday": "Closed",
+          "tuesday": "9:30 AM–5:15 PM",
+          "wednesday": "9:30 AM–5:15 PM",
+          "thursday": "9:30 AM–5:15 PM",
+          "friday": "9:30 AM–5:15 PM",
+          "saturday": "9:30 AM–5:15 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 37.784466099999996,
+          "longitude": -122.5008419
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 15
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 15
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E31": {
+      "kind": "place",
+      "name": "Musée Mécanique",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+M%C3%A9canique&query_place_id=ChIJCQAzVOKAhYARuOpiALmomu0",
+      "retrieved": "2026-12-13T23:50:01.061903Z",
+      "details": {
+        "address": "Pier 45, San Francisco, CA 94133",
+        "website": "https://museemecanique.com/",
+        "operating_hours": {
+          "sunday": "10 AM–8 PM",
+          "monday": "10 AM–8 PM",
+          "tuesday": "10 AM–8 PM",
+          "wednesday": "10 AM–8 PM",
+          "thursday": "10 AM–8 PM",
+          "friday": "10 AM–8 PM",
+          "saturday": "10 AM–8 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E32": {
+      "kind": "place",
+      "name": "The Walt Disney Family Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=The+Walt+Disney+Family+Museum&query_place_id=ChIJ5f7ZKtiGhYAR9WaYFS6bH1U",
+      "retrieved": "2026-12-13T23:50:01.062388Z",
+      "details": {
+        "address": "104 Montgomery St, San Francisco, CA 94129",
+        "website": "https://www.waltdisney.org/",
+        "operating_hours": {
+          "sunday": "10 AM–5:30 PM",
+          "monday": "Closed",
+          "tuesday": "Closed",
+          "wednesday": "Closed",
+          "thursday": "10 AM–5:30 PM",
+          "friday": "10 AM–5:30 PM",
+          "saturday": "10 AM–5:30 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 37.801378299999996,
+          "longitude": -122.45864309999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E33": {
+      "kind": "place",
+      "name": "San Francisco Maritime National Historical Park",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=San+Francisco+Maritime+National+Historical+Park&query_place_id=ChIJ7bPtqOGAhYARlc1YRlOfGrc",
+      "retrieved": "2026-12-13T23:50:01.063034Z",
+      "details": {
+        "address": "San Francisco, CA 94109",
+        "website": "http://www.nps.gov/safr",
+        "operating_hours": {
+          "sunday": "Open 24 hours",
+          "monday": "Open 24 hours",
+          "tuesday": "Open 24 hours",
+          "wednesday": "Open 24 hours",
+          "thursday": "Open 24 hours",
+          "friday": "Open 24 hours",
+          "saturday": "Open 24 hours"
+        },
+        "type": "Historical place",
+        "location": {
+          "latitude": 37.806436999999995,
+          "longitude": -122.4239199
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 0,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 0,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 0,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E34": {
+      "kind": "place",
+      "name": "California Academy of Sciences",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=California+Academy+of+Sciences&query_place_id=ChIJIUT7rEOHhYARucp3wM-HhBs",
+      "retrieved": "2026-12-13T23:50:01.063484Z",
+      "details": {
+        "address": "55 Music Concourse Dr, San Francisco, CA 94118",
+        "website": "https://www.calacademy.org/",
+        "operating_hours": {
+          "sunday": "11 AM–5 PM",
+          "monday": "9:30 AM–5 PM",
+          "tuesday": "9:30 AM–5 PM",
+          "wednesday": "9:30 AM–5 PM",
+          "thursday": "9:30 AM–5 PM",
+          "friday": "9:30 AM–5 PM",
+          "saturday": "9:30 AM–5 PM"
+        },
+        "type": "Science museum",
+        "location": {
+          "latitude": 37.7698646,
+          "longitude": -122.4660947
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:19 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E35": {
+      "kind": "route",
+      "name": "City center → departure airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-118.24368,34.05223;-118.408049,33.942496",
+      "retrieved": "2026-12-13T23:50:01.548050Z",
+      "details": {
+        "origin": {
+          "latitude": 34.05223,
+          "longitude": -118.24368
+        },
+        "destination": {
+          "latitude": 33.942496,
+          "longitude": -118.408049
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1568.9,
+        "meters": 25666.6
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E36": {
+      "kind": "route",
+      "name": "Arrival airport → home city center",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-118.408049,33.942496;-118.24368,34.05223",
+      "retrieved": "2026-12-13T23:50:01.671521Z",
+      "details": {
+        "origin": {
+          "latitude": 33.942496,
+          "longitude": -118.408049
+        },
+        "destination": {
+          "latitude": 34.05223,
+          "longitude": -118.24368
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1621.8,
+        "meters": 30184.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E37": {
+      "kind": "route",
+      "name": "San Francisco airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.375417,37.618806;-122.42585410000001,37.800923499999996",
+      "retrieved": "2026-12-13T23:50:01.793968Z",
+      "details": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1553.2,
+        "meters": 24634
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E38": {
+      "kind": "route",
+      "name": "San Francisco hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42585410000001,37.800923499999996;-122.375417,37.618806",
+      "retrieved": "2026-12-13T23:50:01.920325Z",
+      "details": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1610,
+        "meters": 24551.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E39": {
+      "kind": "route",
+      "name": "Hotel → Musée Mécanique",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42585410000001,37.800923499999996;-122.4159684,37.8093037",
+      "retrieved": "2026-12-13T23:50:02.045419Z",
+      "details": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 202.7,
+        "meters": 1750.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E40": {
+      "kind": "route",
+      "name": "Musée Mécanique → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.4159684,37.8093037;-122.42585410000001,37.800923499999996",
+      "retrieved": "2026-12-13T23:50:02.170163Z",
+      "details": {
+        "origin": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 255.4,
+        "meters": 1998.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E41": {
+      "kind": "route",
+      "name": "Hotel → de Young Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42585410000001,37.800923499999996;-122.46867549999999,37.771468999999996",
+      "retrieved": "2026-12-13T23:50:02.297171Z",
+      "details": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 902.5,
+        "meters": 8696.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E42": {
+      "kind": "route",
+      "name": "de Young Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.46867549999999,37.771468999999996;-122.42585410000001,37.800923499999996",
+      "retrieved": "2026-12-13T23:50:02.440807Z",
+      "details": {
+        "origin": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 850.5,
+        "meters": 8542.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E43": {
+      "kind": "route",
+      "name": "Hotel → Exploratorium",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42585410000001,37.800923499999996;-122.397348,37.8016649",
+      "retrieved": "2026-12-13T23:50:02.564753Z",
+      "details": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 354.4,
+        "meters": 3269.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E44": {
+      "kind": "route",
+      "name": "Exploratorium → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.397348,37.8016649;-122.42585410000001,37.800923499999996",
+      "retrieved": "2026-12-13T23:50:02.686007Z",
+      "details": {
+        "origin": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 369.7,
+        "meters": 3367.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E45": {
+      "kind": "route",
+      "name": "Hotel → San Francisco Maritime National Historical Park",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42585410000001,37.800923499999996;-122.4239199,37.806436999999995",
+      "retrieved": "2026-12-13T23:50:02.810807Z",
+      "details": {
+        "origin": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "destination": {
+          "latitude": 37.806436999999995,
+          "longitude": -122.4239199
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 155.6,
+        "meters": 943.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E46": {
+      "kind": "route",
+      "name": "San Francisco Maritime National Historical Park → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.4239199,37.806436999999995;-122.42585410000001,37.800923499999996",
+      "retrieved": "2026-12-13T23:50:02.932537Z",
+      "details": {
+        "origin": {
+          "latitude": 37.806436999999995,
+          "longitude": -122.4239199
+        },
+        "destination": {
+          "latitude": 37.800923499999996,
+          "longitude": -122.42585410000001
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 198.7,
+        "meters": 1174.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E47": {
+      "kind": "route",
+      "name": "San Francisco airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.375417,37.618806;-122.42384679999999,37.7888178",
+      "retrieved": "2026-12-13T23:50:03.061253Z",
+      "details": {
+        "origin": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1373.1,
+        "meters": 23233.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E48": {
+      "kind": "route",
+      "name": "San Francisco hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42384679999999,37.7888178;-122.375417,37.618806",
+      "retrieved": "2026-12-13T23:50:03.183048Z",
+      "details": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.618806,
+          "longitude": -122.375417
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1432.8,
+        "meters": 23420.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E49": {
+      "kind": "route",
+      "name": "Hotel → Musée Mécanique",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42384679999999,37.7888178;-122.4159684,37.8093037",
+      "retrieved": "2026-12-13T23:50:03.307277Z",
+      "details": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 425.6,
+        "meters": 3557
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E50": {
+      "kind": "route",
+      "name": "Musée Mécanique → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.4159684,37.8093037;-122.42384679999999,37.7888178",
+      "retrieved": "2026-12-13T23:50:03.430352Z",
+      "details": {
+        "origin": {
+          "latitude": 37.8093037,
+          "longitude": -122.4159684
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 400.8,
+        "meters": 3389.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E51": {
+      "kind": "route",
+      "name": "Hotel → de Young Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42384679999999,37.7888178;-122.46867549999999,37.771468999999996",
+      "retrieved": "2026-12-13T23:50:03.553449Z",
+      "details": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 773.5,
+        "meters": 7099.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E52": {
+      "kind": "route",
+      "name": "de Young Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.46867549999999,37.771468999999996;-122.42384679999999,37.7888178",
+      "retrieved": "2026-12-13T23:50:03.678924Z",
+      "details": {
+        "origin": {
+          "latitude": 37.771468999999996,
+          "longitude": -122.46867549999999
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 741.1,
+        "meters": 7088.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E53": {
+      "kind": "route",
+      "name": "Hotel → Exploratorium",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.42384679999999,37.7888178;-122.397348,37.8016649",
+      "retrieved": "2026-12-13T23:50:03.804101Z",
+      "details": {
+        "origin": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "destination": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 438.2,
+        "meters": 3819.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E54": {
+      "kind": "route",
+      "name": "Exploratorium → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-122.397348,37.8016649;-122.42384679999999,37.7888178",
+      "retrieved": "2026-12-13T23:50:03.927773Z",
+      "details": {
+        "origin": {
+          "latitude": 37.8016649,
+          "longitude": -122.397348
+        },
+        "destination": {
+          "latitude": 37.7888178,
+          "longitude": -122.42384679999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 429.2,
+        "meters": 3698.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    }
+  },
+  "request": "Plan a round trip for one adult from Los Angeles (LAX) to San Francisco (SFO) departing 2027-04-06 returning 2027-04-09. Budget USD 2000. Include both flights, a hotel, city center airport access at both ends, car transfers and daily museum sightseeing where time permits. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.",
+  "ui": "Streamlit AppTest → FastAPI /plan/stream",
+  "elapsed_seconds": 12.02,
+  "credentials": [
+    "GROQ_API_KEY",
+    "SERPAPI_API_KEY"
+  ],
+  "metrics": [
+    "USD 323.00",
+    "USD 1253.00",
+    "USD 2000",
+    "USD 302.00",
+    "USD 1232.00",
+    "USD 2000",
+    "USD 302.00",
+    "USD 1382.00",
+    "USD 2000",
+    "USD 323.00",
+    "USD 1403.00",
+    "USD 2000"
+  ],
+  "recorded_at": "2026-12-13T23:50:04.085322+00:00"
+}

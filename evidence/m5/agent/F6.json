@@ -1,0 +1,4417 @@
+{
+  "trip": {
+    "origin": "San Diego",
+    "destinations": [
+      "Las Vegas"
+    ],
+    "open_destination": false,
+    "duration_days": 4,
+    "flexible_dates": false,
+    "start": "2027-04-20",
+    "end": "2027-04-23",
+    "adults": 1,
+    "currency": "USD",
+    "budget": "2000",
+    "daily_visits": true,
+    "requirements": [
+      "city center airport access at both ends",
+      "car transfers",
+      "daily museum sightseeing where time permits"
+    ],
+    "assumptions": [
+      "One adult traveler.",
+      "Round trip is San Diego to Las Vegas and back on the stated dates.",
+      "Budget and planning allowances are treated as soft planning constraints.",
+      "City center endpoints. Allow 90 minutes before departure and 60 minutes after landing.",
+      "Car routes use OSRM driving time plus 25% and 15 minutes for pickup and traffic. Fares are unverified.",
+      "Confirm the room type, early checkout, and luggage storage before check-in or after checkout.",
+      "Visits last 90 minutes. Regular weekly hours exclude special closures. Confirm tickets, holiday hours, baggage and hotel fees.",
+      "Las Vegas weather is uncertain. Recheck closer to departure."
+    ]
+  },
+  "selected": {
+    "items": [
+      {
+        "evidence": "E35",
+        "name": "City center → departure airport",
+        "kind": "route",
+        "start": "2027-04-20T12:37:00-07:00",
+        "end": "2027-04-20T13:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E6",
+        "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+        "kind": "flight",
+        "start": "2027-04-20T14:30:00-07:00",
+        "end": "2027-04-20T16:00:00-07:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E37",
+        "name": "Las Vegas airport → hotel",
+        "kind": "route",
+        "start": "2027-04-20T17:00:00-07:00",
+        "end": "2027-04-20T18:02:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E20",
+        "name": "OYO Hotel and Casino Las Vegas",
+        "kind": "hotel",
+        "start": "2027-04-20T18:02:00-07:00",
+        "end": "2027-04-23T09:20:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E45",
+        "name": "Hotel → Meow Wolf Las Vegas' Omega Mart",
+        "kind": "route",
+        "start": "2027-04-20T18:33:00-07:00",
+        "end": "2027-04-20T19:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E31",
+        "name": "Meow Wolf Las Vegas' Omega Mart",
+        "kind": "place",
+        "start": "2027-04-20T19:00:00-07:00",
+        "end": "2027-04-20T20:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E46",
+        "name": "Meow Wolf Las Vegas' Omega Mart → hotel",
+        "kind": "route",
+        "start": "2027-04-20T20:30:00-07:00",
+        "end": "2027-04-20T20:56:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E39",
+        "name": "Hotel → The Mob Museum",
+        "kind": "route",
+        "start": "2027-04-21T08:31:00-07:00",
+        "end": "2027-04-21T09:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E25",
+        "name": "The Mob Museum",
+        "kind": "place",
+        "start": "2027-04-21T09:00:00-07:00",
+        "end": "2027-04-21T10:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E40",
+        "name": "The Mob Museum → hotel",
+        "kind": "route",
+        "start": "2027-04-21T10:30:00-07:00",
+        "end": "2027-04-21T11:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E41",
+        "name": "Hotel → Las Vegas Science & Natural History Museum",
+        "kind": "route",
+        "start": "2027-04-22T08:30:00-07:00",
+        "end": "2027-04-22T09:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E26",
+        "name": "Las Vegas Science & Natural History Museum",
+        "kind": "place",
+        "start": "2027-04-22T09:00:00-07:00",
+        "end": "2027-04-22T10:30:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E42",
+        "name": "Las Vegas Science & Natural History Museum → hotel",
+        "kind": "route",
+        "start": "2027-04-22T10:30:00-07:00",
+        "end": "2027-04-22T11:00:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E38",
+        "name": "Las Vegas hotel → airport",
+        "kind": "route",
+        "start": "2027-04-23T09:35:00-07:00",
+        "end": "2027-04-23T10:40:00-07:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E6",
+        "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+        "kind": "flight",
+        "start": "2027-04-23T12:10:00-07:00",
+        "end": "2027-04-23T13:29:00-07:00",
+        "timing": "provider",
+        "slice_index": 1
+      },
+      {
+        "evidence": "E36",
+        "name": "Arrival airport → home city center",
+        "kind": "route",
+        "start": "2027-04-23T14:29:00-07:00",
+        "end": "2027-04-23T14:52:00-07:00",
+        "timing": "proposed"
+      }
+    ],
+    "costs": [
+      {
+        "evidence": "E6",
+        "item": "Frontier Airlines · SAN–LAS / LAS–SAN",
+        "amount": "57.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "57.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E20",
+        "item": "OYO Hotel and Casino Las Vegas",
+        "amount": "172",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "172.00",
+        "exchange_source": null
+      }
+    ],
+    "known_total": "229.00",
+    "currency": "USD",
+    "total_status": "partial",
+    "travel_minutes": 514,
+    "transfers": 0,
+    "geographically_supported_destinations": [
+      "Las Vegas"
+    ],
+    "issues": [],
+    "gaps": [
+      "Unpriced: City center → departure airport",
+      "Unpriced: Arrival airport → home city center",
+      "Unpriced: Las Vegas airport → hotel",
+      "Unpriced: Las Vegas hotel → airport",
+      "Unpriced: Hotel → Meow Wolf Las Vegas' Omega Mart",
+      "Unpriced: Meow Wolf Las Vegas' Omega Mart",
+      "Unpriced: Meow Wolf Las Vegas' Omega Mart → hotel",
+      "Unpriced: Hotel → The Mob Museum",
+      "Unpriced: The Mob Museum",
+      "Unpriced: The Mob Museum → hotel",
+      "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+      "Unpriced: Las Vegas Science & Natural History Museum",
+      "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+      "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+      "The full trip cost and budget fit are unverified."
+    ],
+    "reserves": [
+      {
+        "assumption": "USD 65 per person per day for food",
+        "units": 4,
+        "status": "traveler reserve",
+        "amount": "260"
+      },
+      {
+        "assumption": "USD 55 per ride",
+        "units": 10,
+        "status": "traveler reserve",
+        "amount": "550"
+      },
+      {
+        "assumption": "USD 40 per visit",
+        "units": 3,
+        "status": "traveler reserve",
+        "amount": "120"
+      },
+      {
+        "assumption": "USD 150 for contingency",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "150"
+      }
+    ],
+    "planning_subtotal": "1309.00"
+  },
+  "alternatives": [
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-20T12:37:00-07:00",
+          "end": "2027-04-20T13:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E6",
+          "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-20T14:30:00-07:00",
+          "end": "2027-04-20T16:00:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E47",
+          "name": "Las Vegas airport → hotel",
+          "kind": "route",
+          "start": "2027-04-20T17:00:00-07:00",
+          "end": "2027-04-20T18:02:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E21",
+          "name": "Excalibur Hotel & Casino",
+          "kind": "hotel",
+          "start": "2027-04-20T18:02:00-07:00",
+          "end": "2027-04-23T09:21:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E55",
+          "name": "Hotel → Meow Wolf Las Vegas' Omega Mart",
+          "kind": "route",
+          "start": "2027-04-20T18:33:00-07:00",
+          "end": "2027-04-20T19:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E31",
+          "name": "Meow Wolf Las Vegas' Omega Mart",
+          "kind": "place",
+          "start": "2027-04-20T19:00:00-07:00",
+          "end": "2027-04-20T20:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E56",
+          "name": "Meow Wolf Las Vegas' Omega Mart → hotel",
+          "kind": "route",
+          "start": "2027-04-20T20:30:00-07:00",
+          "end": "2027-04-20T20:58:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E49",
+          "name": "Hotel → The Mob Museum",
+          "kind": "route",
+          "start": "2027-04-21T08:29:00-07:00",
+          "end": "2027-04-21T09:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "The Mob Museum",
+          "kind": "place",
+          "start": "2027-04-21T09:00:00-07:00",
+          "end": "2027-04-21T10:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E50",
+          "name": "The Mob Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-21T10:30:00-07:00",
+          "end": "2027-04-21T11:01:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E51",
+          "name": "Hotel → Las Vegas Science & Natural History Museum",
+          "kind": "route",
+          "start": "2027-04-22T08:28:00-07:00",
+          "end": "2027-04-22T09:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Las Vegas Science & Natural History Museum",
+          "kind": "place",
+          "start": "2027-04-22T09:00:00-07:00",
+          "end": "2027-04-22T10:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E52",
+          "name": "Las Vegas Science & Natural History Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-22T10:30:00-07:00",
+          "end": "2027-04-22T11:02:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E48",
+          "name": "Las Vegas hotel → airport",
+          "kind": "route",
+          "start": "2027-04-23T09:36:00-07:00",
+          "end": "2027-04-23T10:40:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E6",
+          "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-23T12:10:00-07:00",
+          "end": "2027-04-23T13:29:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-23T14:29:00-07:00",
+          "end": "2027-04-23T14:52:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E6",
+          "item": "Frontier Airlines · SAN–LAS / LAS–SAN",
+          "amount": "57.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "57.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E21",
+          "item": "Excalibur Hotel & Casino",
+          "amount": "179",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "179.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "236.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 522,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Las Vegas"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart → hotel",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1316.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-20T08:51:00-07:00",
+          "end": "2027-04-20T09:14:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-20T10:44:00-07:00",
+          "end": "2027-04-20T12:13:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E37",
+          "name": "Las Vegas airport → hotel",
+          "kind": "route",
+          "start": "2027-04-20T13:13:00-07:00",
+          "end": "2027-04-20T14:15:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E20",
+          "name": "OYO Hotel and Casino Las Vegas",
+          "kind": "hotel",
+          "start": "2027-04-20T16:00:00-07:00",
+          "end": "2027-04-23T09:20:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E39",
+          "name": "Hotel → The Mob Museum",
+          "kind": "route",
+          "start": "2027-04-20T16:31:00-07:00",
+          "end": "2027-04-20T17:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "The Mob Museum",
+          "kind": "place",
+          "start": "2027-04-20T17:00:00-07:00",
+          "end": "2027-04-20T18:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E40",
+          "name": "The Mob Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-20T18:30:00-07:00",
+          "end": "2027-04-20T19:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E41",
+          "name": "Hotel → Las Vegas Science & Natural History Museum",
+          "kind": "route",
+          "start": "2027-04-21T08:30:00-07:00",
+          "end": "2027-04-21T09:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Las Vegas Science & Natural History Museum",
+          "kind": "place",
+          "start": "2027-04-21T09:00:00-07:00",
+          "end": "2027-04-21T10:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E42",
+          "name": "Las Vegas Science & Natural History Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-21T10:30:00-07:00",
+          "end": "2027-04-21T11:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E43",
+          "name": "Hotel → Discovery Children's Museum",
+          "kind": "route",
+          "start": "2027-04-22T09:31:00-07:00",
+          "end": "2027-04-22T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E27",
+          "name": "Discovery Children's Museum",
+          "kind": "place",
+          "start": "2027-04-22T10:00:00-07:00",
+          "end": "2027-04-22T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E44",
+          "name": "Discovery Children's Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-22T11:30:00-07:00",
+          "end": "2027-04-22T11:58:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E38",
+          "name": "Las Vegas hotel → airport",
+          "kind": "route",
+          "start": "2027-04-23T09:35:00-07:00",
+          "end": "2027-04-23T10:40:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-23T12:10:00-07:00",
+          "end": "2027-04-23T13:29:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-23T14:29:00-07:00",
+          "end": "2027-04-23T14:52:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E9",
+          "item": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "amount": "111.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "111.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E20",
+          "item": "OYO Hotel and Casino Las Vegas",
+          "amount": "172",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "172.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "283.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 517,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Las Vegas"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+        "Unpriced: Hotel → Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1363.00"
+    },
+    {
+      "items": [
+        {
+          "evidence": "E35",
+          "name": "City center → departure airport",
+          "kind": "route",
+          "start": "2027-04-20T08:51:00-07:00",
+          "end": "2027-04-20T09:14:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-20T10:44:00-07:00",
+          "end": "2027-04-20T12:13:00-07:00",
+          "timing": "provider",
+          "slice_index": 0
+        },
+        {
+          "evidence": "E47",
+          "name": "Las Vegas airport → hotel",
+          "kind": "route",
+          "start": "2027-04-20T13:13:00-07:00",
+          "end": "2027-04-20T14:15:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E21",
+          "name": "Excalibur Hotel & Casino",
+          "kind": "hotel",
+          "start": "2027-04-20T15:00:00-07:00",
+          "end": "2027-04-23T09:21:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E49",
+          "name": "Hotel → The Mob Museum",
+          "kind": "route",
+          "start": "2027-04-20T15:59:00-07:00",
+          "end": "2027-04-20T16:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E25",
+          "name": "The Mob Museum",
+          "kind": "place",
+          "start": "2027-04-20T16:30:00-07:00",
+          "end": "2027-04-20T18:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E50",
+          "name": "The Mob Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-20T18:00:00-07:00",
+          "end": "2027-04-20T18:31:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E51",
+          "name": "Hotel → Las Vegas Science & Natural History Museum",
+          "kind": "route",
+          "start": "2027-04-21T08:28:00-07:00",
+          "end": "2027-04-21T09:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E26",
+          "name": "Las Vegas Science & Natural History Museum",
+          "kind": "place",
+          "start": "2027-04-21T09:00:00-07:00",
+          "end": "2027-04-21T10:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E52",
+          "name": "Las Vegas Science & Natural History Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-21T10:30:00-07:00",
+          "end": "2027-04-21T11:02:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E53",
+          "name": "Hotel → Discovery Children's Museum",
+          "kind": "route",
+          "start": "2027-04-22T09:30:00-07:00",
+          "end": "2027-04-22T10:00:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E27",
+          "name": "Discovery Children's Museum",
+          "kind": "place",
+          "start": "2027-04-22T10:00:00-07:00",
+          "end": "2027-04-22T11:30:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E54",
+          "name": "Discovery Children's Museum → hotel",
+          "kind": "route",
+          "start": "2027-04-22T11:30:00-07:00",
+          "end": "2027-04-22T11:59:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E48",
+          "name": "Las Vegas hotel → airport",
+          "kind": "route",
+          "start": "2027-04-23T09:36:00-07:00",
+          "end": "2027-04-23T10:40:00-07:00",
+          "timing": "proposed"
+        },
+        {
+          "evidence": "E9",
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "kind": "flight",
+          "start": "2027-04-23T12:10:00-07:00",
+          "end": "2027-04-23T13:29:00-07:00",
+          "timing": "provider",
+          "slice_index": 1
+        },
+        {
+          "evidence": "E36",
+          "name": "Arrival airport → home city center",
+          "kind": "route",
+          "start": "2027-04-23T14:29:00-07:00",
+          "end": "2027-04-23T14:52:00-07:00",
+          "timing": "proposed"
+        }
+      ],
+      "costs": [
+        {
+          "evidence": "E9",
+          "item": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "amount": "111.0",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "111.00",
+          "exchange_source": null
+        },
+        {
+          "evidence": "E21",
+          "item": "Excalibur Hotel & Casino",
+          "amount": "179",
+          "currency": "USD",
+          "basis": "party total",
+          "status": "published",
+          "converted_party_cost": "179.00",
+          "exchange_source": null
+        }
+      ],
+      "known_total": "290.00",
+      "currency": "USD",
+      "total_status": "partial",
+      "travel_minutes": 525,
+      "transfers": 0,
+      "geographically_supported_destinations": [
+        "Las Vegas"
+      ],
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+        "Unpriced: Hotel → Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum → hotel",
+        "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+        "The full trip cost and budget fit are unverified."
+      ],
+      "reserves": [
+        {
+          "assumption": "USD 65 per person per day for food",
+          "units": 4,
+          "status": "traveler reserve",
+          "amount": "260"
+        },
+        {
+          "assumption": "USD 55 per ride",
+          "units": 10,
+          "status": "traveler reserve",
+          "amount": "550"
+        },
+        {
+          "assumption": "USD 40 per visit",
+          "units": 3,
+          "status": "traveler reserve",
+          "amount": "120"
+        },
+        {
+          "assumption": "USD 150 for contingency",
+          "units": 1,
+          "status": "traveler reserve",
+          "amount": "150"
+        }
+      ],
+      "planning_subtotal": "1370.00"
+    }
+  ],
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "response_model": "gpt-5.4-mini-2026-03-17",
+  "api_mode": "chat",
+  "trace": [
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 1
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "interpret_trip"
+      ],
+      "usage": {
+        "completion_tokens": 189,
+        "prompt_tokens": 1459,
+        "total_tokens": 1648
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "started",
+      "inputs": {
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      }
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded",
+      "actor": "model",
+      "inputs": {
+        "origin": "San Diego",
+        "destinations": [
+          "Las Vegas"
+        ],
+        "open_destination": false,
+        "duration_days": 4,
+        "flexible_dates": false,
+        "start": "2027-04-20",
+        "end": "2027-04-23",
+        "adults": 1,
+        "currency": "USD",
+        "budget": "2000",
+        "daily_visits": true,
+        "requirements": [
+          "city center airport access at both ends",
+          "car transfers",
+          "daily museum sightseeing where time permits"
+        ],
+        "assumptions": [
+          "One adult traveler.",
+          "Round trip is San Diego to Las Vegas and back on the stated dates.",
+          "Budget and planning allowances are treated as soft planning constraints."
+        ]
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 2
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_flights"
+      ],
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1439,
+        "total_tokens": 1499
+      }
+    },
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "SAN",
+            "destination": "LAS",
+            "departure_date": "2027-04-20"
+          },
+          {
+            "origin": "LAS",
+            "destination": "SAN",
+            "departure_date": "2027-04-23"
+          }
+        ],
+        "adults": 1
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 4,
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "fares": {
+        "E6": {
+          "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+          "amount": "57.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-20T14:30:00-07:00",
+              "end": "2027-04-20T16:00:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-23T12:10:00-07:00",
+              "end": "2027-04-23T13:29:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E7": {
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "amount": "111.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-20T14:58:00-07:00",
+              "end": "2027-04-20T16:24:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-23T12:10:00-07:00",
+              "end": "2027-04-23T13:29:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E8": {
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "amount": "111.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-20T17:19:00-07:00",
+              "end": "2027-04-20T18:46:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-23T12:10:00-07:00",
+              "end": "2027-04-23T13:29:00-07:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E9": {
+          "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+          "amount": "111.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "return",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-04-20T10:44:00-07:00",
+              "end": "2027-04-20T12:13:00-07:00",
+              "stops": 0
+            },
+            {
+              "slice_index": 1,
+              "start": "2027-04-23T12:10:00-07:00",
+              "end": "2027-04-23T13:29:00-07:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 3
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "assemble_journey"
+      ],
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2008,
+        "total_tokens": 2033
+      }
+    },
+    {
+      "tool": "assemble_journey",
+      "state": "validating",
+      "actor": "model",
+      "inputs": {
+        "activity": "museums",
+        "priority": "balanced"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "San Diego"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Las Vegas"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in Las Vegas, United States",
+        "osm_tag": null,
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "start": "2027-04-20",
+        "end": "2027-04-23"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 32.71571,
+          "longitude": -117.16472
+        },
+        "destination": {
+          "latitude": 32.733563,
+          "longitude": -117.189663
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E35"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 32.733563,
+          "longitude": -117.189663
+        },
+        "destination": {
+          "latitude": 32.71571,
+          "longitude": -117.16472
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E36"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E37"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E38"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E39"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E40"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E41"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E42"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E43"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E44"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E45"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E46"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E47"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E48"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E49"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E50"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E51"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E52"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E53"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E54"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E55"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E56"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 1,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart → hotel",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 2,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart",
+        "Unpriced: Meow Wolf Las Vegas' Omega Mart → hotel",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 3,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+        "Unpriced: Hotel → Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum → hotel"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 4,
+      "issues": [],
+      "gaps": [
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Las Vegas airport → hotel",
+        "Unpriced: Las Vegas hotel → airport",
+        "Unpriced: Hotel → The Mob Museum",
+        "Unpriced: The Mob Museum",
+        "Unpriced: The Mob Museum → hotel",
+        "Unpriced: Hotel → Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum",
+        "Unpriced: Las Vegas Science & Natural History Museum → hotel",
+        "Unpriced: Hotel → Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum",
+        "Unpriced: Discovery Children's Museum → hotel"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "kind": "web",
+      "name": "Fares & Passes – Ways to Travel",
+      "provider": "Google via SerpApi",
+      "source": "https://www.rtcsnv.com/ways-to-travel/fares-passes/",
+      "retrieved": "2026-12-13T23:55:46.303571Z",
+      "details": {
+        "snippet": "24-Hour Pass. $7.00. $7.00 ; 7-Day Pass. $25.00. $25.00 ; 15-Day Pass. Eliminated. Eliminated ; 31-Day Pass. $80.00. $80.00 ; STRIP FARES.",
+        "date": "Nov 30, 2026",
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E2": {
+      "kind": "web",
+      "name": "Transportation Options Around the City - Las Vegas",
+      "provider": "Google via SerpApi",
+      "source": "https://www.visitlasvegas.com/experience/post/getting-around-vegas/",
+      "retrieved": "2026-12-13T23:55:46.303673Z",
+      "details": {
+        "snippet": "The Monorail offers mobile tickets and several fare types to suit travel needs, open 24 hours a day, 365 days a year, with continuous shuttle ...",
+        "date": "Dec 5, 2026",
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E3": {
+      "kind": "web",
+      "name": "5 Las Vegas Rules Nobody Tells Tourists: Resort Fees, Taxi ...",
+      "provider": "Google via SerpApi",
+      "source": "https://www.facebook.com/easeandeveryday/videos/5-las-vegas-rules-nobody-tells-tourists-save-this-before-your-las-vegas-trip-1-t/1373190038164322/",
+      "retrieved": "2026-12-13T23:55:46.303695Z",
+      "details": {
+        "snippet": "2️⃣ THE AIRPORT TAXI FARE IS FIXED BY LAW Taxis from the airport to Strip hotels charge a flat fare by zone: $22.25, $26.25 or $30.25 ...",
+        "date": "5 days ago",
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E4": {
+      "kind": "web",
+      "name": "Las Vegas Transportation | Monorail, Loop & Special Needs",
+      "provider": "Google via SerpApi",
+      "source": "https://www.vegasmeansbusiness.com/planning-tools/transportation/",
+      "retrieved": "2026-12-13T23:55:46.303710Z",
+      "details": {
+        "snippet": "The center is open 24 hours a day, 365 days a year, with continuous shuttle service to and from airport terminals. There are several standalone rental sites ...",
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E5": {
+      "kind": "web",
+      "name": "Getting Around Las Vegas, USA",
+      "provider": "Google via SerpApi",
+      "source": "https://www.traveloka.com/en-en/explore/destination/pl-cg-getting-around-las-vegas/231139",
+      "retrieved": "2026-12-13T23:55:46.303723Z",
+      "details": {
+        "snippet": "A single ride costs USD 5. For unlimited rides within 24 hours, the fare is USD 13. Fares are around USD 6 for a 2-hour pass and USD 8 for a 24 ...",
+        "date": "Jun 22, 2025",
+        "query": "Las Vegas official tourism admission hours and airport transport fares"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E6": {
+      "kind": "flight",
+      "name": "Frontier Airlines · SAN–LAS / LAS–SAN",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/uq6hj9bzvj",
+      "retrieved": "2026-12-13T23:55:47.611236Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "destination": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "departing_at": "2027-04-20T14:30:00-07:00",
+                "arriving_at": "2027-04-20T16:00:00-07:00",
+                "airline": "Frontier Airlines",
+                "marketing_carrier_flight_number": "F91470",
+                "duration_minutes": 90.0
+              }
+            ],
+            "duration_minutes": 90.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "destination": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "departing_at": "2027-04-23T12:10:00-07:00",
+                "arriving_at": "2027-04-23T13:29:00-07:00",
+                "airline": "Frontier Airlines",
+                "marketing_carrier_flight_number": "F91325",
+                "duration_minutes": 79.0
+              }
+            ],
+            "duration_minutes": 79.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 57.0,
+            "priceFormatted": "57 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SAN",
+              "to": "LAS",
+              "departureTime": "2027-04-20T14:30:00",
+              "arrivalTime": "2027-04-20T16:00:00"
+            },
+            "inbound": {
+              "from": "LAS",
+              "to": "SAN",
+              "departureTime": "2027-04-23T12:10:00",
+              "arrivalTime": "2027-04-23T13:29:00"
+            }
+          }
+        }
+      },
+      "amount": "57.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E7": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/yw54d6dnft",
+      "retrieved": "2026-12-13T23:55:47.611469Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "destination": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "departing_at": "2027-04-20T14:58:00-07:00",
+                "arriving_at": "2027-04-20T16:24:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS2126",
+                "duration_minutes": 86.0
+              }
+            ],
+            "duration_minutes": 86.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "destination": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "departing_at": "2027-04-23T12:10:00-07:00",
+                "arriving_at": "2027-04-23T13:29:00-07:00",
+                "airline": "Frontier Airlines",
+                "marketing_carrier_flight_number": "F91325",
+                "duration_minutes": 79.0
+              }
+            ],
+            "duration_minutes": 79.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 111.0,
+            "priceFormatted": "111 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SAN",
+              "to": "LAS",
+              "departureTime": "2027-04-20T14:58:00",
+              "arrivalTime": "2027-04-20T16:24:00"
+            },
+            "inbound": {
+              "from": "LAS",
+              "to": "SAN",
+              "departureTime": "2027-04-23T12:10:00",
+              "arrivalTime": "2027-04-23T13:29:00"
+            }
+          }
+        }
+      },
+      "amount": "111.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E8": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/h5x9s4942n",
+      "retrieved": "2026-12-13T23:55:47.611573Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "destination": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "departing_at": "2027-04-20T17:19:00-07:00",
+                "arriving_at": "2027-04-20T18:46:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS2018",
+                "duration_minutes": 87.0
+              }
+            ],
+            "duration_minutes": 87.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "destination": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "departing_at": "2027-04-23T12:10:00-07:00",
+                "arriving_at": "2027-04-23T13:29:00-07:00",
+                "airline": "Frontier Airlines",
+                "marketing_carrier_flight_number": "F91325",
+                "duration_minutes": 79.0
+              }
+            ],
+            "duration_minutes": 79.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 111.0,
+            "priceFormatted": "111 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SAN",
+              "to": "LAS",
+              "departureTime": "2027-04-20T17:19:00",
+              "arrivalTime": "2027-04-20T18:46:00"
+            },
+            "inbound": {
+              "from": "LAS",
+              "to": "SAN",
+              "departureTime": "2027-04-23T12:10:00",
+              "arrivalTime": "2027-04-23T13:29:00"
+            }
+          }
+        }
+      },
+      "amount": "111.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E9": {
+      "kind": "flight",
+      "name": "Alaska Airlines · SAN–LAS / LAS–SAN",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/v9h45433mz",
+      "retrieved": "2026-12-13T23:55:47.611667Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "destination": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "departing_at": "2027-04-20T10:44:00-07:00",
+                "arriving_at": "2027-04-20T12:13:00-07:00",
+                "airline": "Alaska Airlines",
+                "marketing_carrier_flight_number": "AS2068",
+                "duration_minutes": 89.0
+              }
+            ],
+            "duration_minutes": 89.0
+          },
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LAS",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 36.080343,
+                  "longitude": -115.152449
+                },
+                "destination": {
+                  "iata_code": "SAN",
+                  "iata_country_code": "US",
+                  "time_zone": "America/Los_Angeles",
+                  "latitude": 32.733563,
+                  "longitude": -117.189663
+                },
+                "departing_at": "2027-04-23T12:10:00-07:00",
+                "arriving_at": "2027-04-23T13:29:00-07:00",
+                "airline": "Frontier Airlines",
+                "marketing_carrier_flight_number": "F91325",
+                "duration_minutes": 79.0
+              }
+            ],
+            "duration_minutes": 79.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "return",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 111.0,
+            "priceFormatted": "111 USD",
+            "tripType": "return",
+            "outbound": {
+              "from": "SAN",
+              "to": "LAS",
+              "departureTime": "2027-04-20T10:44:00",
+              "arrivalTime": "2027-04-20T12:13:00"
+            },
+            "inbound": {
+              "from": "LAS",
+              "to": "SAN",
+              "departureTime": "2027-04-23T12:10:00",
+              "arrivalTime": "2027-04-23T13:29:00"
+            }
+          }
+        }
+      },
+      "amount": "111.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E10": {
+      "kind": "location",
+      "name": "San Diego",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Diego&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.724967Z",
+      "details": {
+        "latitude": 32.71571,
+        "longitude": -117.16472,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "California",
+        "timezone": "America/Los_Angeles",
+        "id": 5391811
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E11": {
+      "kind": "location",
+      "name": "San Diego",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Diego&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.725054Z",
+      "details": {
+        "latitude": 27.76391,
+        "longitude": -98.2389,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Texas",
+        "timezone": "America/Chicago",
+        "id": 4726311
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E12": {
+      "kind": "location",
+      "name": "San Diego",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Diego&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.725074Z",
+      "details": {
+        "latitude": 10.33384,
+        "longitude": -73.18048,
+        "country": "Colombia",
+        "country_code": "CO",
+        "admin1": "Cesar Department",
+        "timezone": "America/Bogota",
+        "id": 3669947
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E13": {
+      "kind": "location",
+      "name": "San Diego",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Diego&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.725222Z",
+      "details": {
+        "latitude": 14.78979,
+        "longitude": -89.77639,
+        "country": "Guatemala",
+        "country_code": "GT",
+        "admin1": "Zacapa",
+        "timezone": "America/Guatemala",
+        "id": 3590312
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E14": {
+      "kind": "location",
+      "name": "San Diego",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=San+Diego&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.725254Z",
+      "details": {
+        "latitude": 10.26057,
+        "longitude": -67.95363,
+        "country": "Venezuela",
+        "country_code": "VE",
+        "admin1": "Carabobo",
+        "timezone": "America/Caracas",
+        "id": 3628462
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E15": {
+      "kind": "location",
+      "name": "Las Vegas",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Las+Vegas&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.829343Z",
+      "details": {
+        "latitude": 36.17497,
+        "longitude": -115.13722,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Nevada",
+        "timezone": "America/Los_Angeles",
+        "id": 5506956
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E16": {
+      "kind": "location",
+      "name": "Las Vegas",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Las+Vegas&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.829469Z",
+      "details": {
+        "latitude": 35.59393,
+        "longitude": -105.2239,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "New Mexico",
+        "timezone": "America/Denver",
+        "id": 5475433
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E17": {
+      "kind": "location",
+      "name": "Las Vegas",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Las+Vegas&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.829508Z",
+      "details": {
+        "latitude": 9.53724,
+        "longitude": -68.63022,
+        "country": "Venezuela",
+        "country_code": "VE",
+        "admin1": "Cojedes",
+        "timezone": "America/Caracas",
+        "id": 3635260
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E18": {
+      "kind": "location",
+      "name": "Las Vegas",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Las+Vegas&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.829540Z",
+      "details": {
+        "latitude": 15.01667,
+        "longitude": -87.45,
+        "country": "Honduras",
+        "country_code": "HN",
+        "admin1": "Yoro Department",
+        "timezone": "America/Tegucigalpa",
+        "id": 3606250
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E19": {
+      "kind": "location",
+      "name": "Las Vegas",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Las+Vegas&count=5&language=en",
+      "retrieved": "2026-12-13T23:55:48.829571Z",
+      "details": {
+        "latitude": 15.3375,
+        "longitude": -92.505,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin1": "Chiapas",
+        "timezone": "America/Mexico_City",
+        "id": 8871330
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E20": {
+      "kind": "hotel",
+      "name": "OYO Hotel and Casino Las Vegas",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.oyorooms.com/us/83680/",
+      "retrieved": "2026-12-13T23:55:51.930286Z",
+      "details": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "total_rate": {
+          "display_price": "$152",
+          "extracted_display_price": 152,
+          "lowest": "$172",
+          "extracted_lowest": 172,
+          "before_taxes_fees": "$152",
+          "extracted_before_taxes_fees": 152,
+          "after_taxes_fees": "$172",
+          "extracted_after_taxes_fees": 172
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:55:49.757Z"
+      },
+      "amount": "172",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E21": {
+      "kind": "hotel",
+      "name": "Excalibur Hotel & Casino",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://excalibur.mgmresorts.com/en.html",
+      "retrieved": "2026-12-13T23:55:51.929808Z",
+      "details": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "total_rate": {
+          "display_price": "$158",
+          "extracted_display_price": 158,
+          "lowest": "$179",
+          "extracted_lowest": 179,
+          "before_taxes_fees": "$158",
+          "extracted_before_taxes_fees": 158,
+          "after_taxes_fees": "$179",
+          "extracted_after_taxes_fees": 179
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:55:49.757Z"
+      },
+      "amount": "179",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E22": {
+      "kind": "hotel",
+      "name": "The LINQ - A Caesars Rewards Destination",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.caesars.com/linq",
+      "retrieved": "2026-12-13T23:55:51.928870Z",
+      "details": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "08:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 36.1182282,
+          "longitude": -115.1713506
+        },
+        "total_rate": {
+          "display_price": "$168",
+          "extracted_display_price": 168,
+          "lowest": "$191",
+          "extracted_lowest": 191,
+          "before_taxes_fees": "$168",
+          "extracted_before_taxes_fees": 168,
+          "after_taxes_fees": "$191",
+          "extracted_after_taxes_fees": 191
+        },
+        "check_in_time": "8:00 AM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:55:49.757Z"
+      },
+      "amount": "191",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E23": {
+      "kind": "hotel",
+      "name": "Horseshoe Las Vegas",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.caesars.com/horseshoe-las-vegas",
+      "retrieved": "2026-12-13T23:55:51.929997Z",
+      "details": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 36.1137144,
+          "longitude": -115.16778860000001
+        },
+        "total_rate": {
+          "display_price": "$168",
+          "extracted_display_price": 168,
+          "lowest": "$191",
+          "extracted_lowest": 191,
+          "before_taxes_fees": "$168",
+          "extracted_before_taxes_fees": 168,
+          "after_taxes_fees": "$191",
+          "extracted_after_taxes_fees": 191
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:55:49.757Z"
+      },
+      "amount": "191",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E24": {
+      "kind": "hotel",
+      "name": "Flamingo Las Vegas",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.caesars.com/flamingo-las-vegas",
+      "retrieved": "2026-12-13T23:55:51.929262Z",
+      "details": {
+        "city": "Las Vegas, United States",
+        "center": {
+          "latitude": 36.17497,
+          "longitude": -115.13722
+        },
+        "check_in": "2027-04-20",
+        "check_out": "2027-04-23",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "16:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 36.1166377,
+          "longitude": -115.1703905
+        },
+        "total_rate": {
+          "display_price": "$178",
+          "extracted_display_price": 178,
+          "lowest": "$201",
+          "extracted_lowest": 201,
+          "before_taxes_fees": "$178",
+          "extracted_before_taxes_fees": 178,
+          "after_taxes_fees": "$201",
+          "extracted_after_taxes_fees": 201
+        },
+        "check_in_time": "4:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:55:49.757Z"
+      },
+      "amount": "201",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E25": {
+      "kind": "place",
+      "name": "The Mob Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=The+Mob+Museum&query_place_id=ChIJ6dSwgwrDyIARnTLnwBzbNVU",
+      "retrieved": "2026-12-13T23:55:51.962416Z",
+      "details": {
+        "address": "300 Stewart Ave, Las Vegas, NV 89101",
+        "website": "https://themobmuseum.org/",
+        "operating_hours": {
+          "sunday": "9 AM–9 PM",
+          "monday": "9 AM–9 PM",
+          "tuesday": "9 AM–9 PM",
+          "wednesday": "9 AM–9 PM",
+          "thursday": "10 AM–9 PM",
+          "friday": "9 AM–6 PM",
+          "saturday": "9 AM–9 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E26": {
+      "kind": "place",
+      "name": "Las Vegas Science & Natural History Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Las+Vegas+Science+%26+Natural+History+Museum&query_place_id=ChIJEYSZ3w7DyIARfTw1yvRJL9A",
+      "retrieved": "2026-12-13T23:55:51.963537Z",
+      "details": {
+        "address": "900 Las Vegas Blvd N, Las Vegas, NV 89101",
+        "website": "http://www.lvnhm.org/",
+        "operating_hours": {
+          "sunday": "9 AM–4 PM",
+          "monday": "9 AM–4 PM",
+          "tuesday": "9 AM–4 PM",
+          "wednesday": "9 AM–4 PM",
+          "thursday": "9 AM–4 PM",
+          "friday": "9 AM–4 PM",
+          "saturday": "9 AM–4 PM"
+        },
+        "type": "Natural history museum",
+        "location": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E27": {
+      "kind": "place",
+      "name": "Discovery Children's Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Discovery+Children%27s+Museum&query_place_id=ChIJ8xDwpaLDyIAReADNnK5sWZE",
+      "retrieved": "2026-12-13T23:55:51.964115Z",
+      "details": {
+        "address": "360 Promenade Pl, Las Vegas, NV 89106",
+        "website": "https://www.discoverykidslv.org/",
+        "operating_hours": {
+          "sunday": "12–5 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Children's museum",
+        "location": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E28": {
+      "kind": "place",
+      "name": "Springs Preserve",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Springs+Preserve&query_place_id=ChIJq9KzHmPByIARQmNwjHv5ENs",
+      "retrieved": "2026-12-13T23:55:51.964621Z",
+      "details": {
+        "address": "333 S Valley View Blvd, Las Vegas, NV 89107",
+        "website": "https://www.springspreserve.org/",
+        "operating_hours": {
+          "sunday": "9 AM–4 PM",
+          "monday": "9 AM–4 PM",
+          "tuesday": "Closed",
+          "wednesday": "Closed",
+          "thursday": "9 AM–4 PM",
+          "friday": "9 AM–4 PM",
+          "saturday": "9 AM–4 PM"
+        },
+        "type": "Nature preserve",
+        "location": {
+          "latitude": 36.1693608,
+          "longitude": -115.1906908
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E29": {
+      "kind": "place",
+      "name": "The Punk Rock Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=The+Punk+Rock+Museum&query_place_id=ChIJ16DrcNXDyIARaXq5xlOHep4",
+      "retrieved": "2026-12-13T23:55:51.965128Z",
+      "details": {
+        "address": "1422 Western Ave, Las Vegas, NV 89102",
+        "website": "https://www.thepunkrockmuseum.com/",
+        "operating_hours": {
+          "sunday": "12–6 PM",
+          "monday": "11 AM–5 PM",
+          "tuesday": "1–6 PM",
+          "wednesday": "1–6 PM",
+          "thursday": "1–6 PM",
+          "friday": "12–7 PM",
+          "saturday": "12–7 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 36.1542822,
+          "longitude": -115.160637
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E30": {
+      "kind": "place",
+      "name": "Nevada State Museum, Las Vegas",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Nevada+State+Museum%2C+Las+Vegas&query_place_id=ChIJG3CnTtTDyIAR5Cpz-HAZjXg",
+      "retrieved": "2026-12-13T23:55:51.965561Z",
+      "details": {
+        "address": "309 S Valley View Blvd, Las Vegas, NV 89107",
+        "website": "http://lasvegasnvmuseum.org/",
+        "operating_hours": {
+          "sunday": "9 AM–4 PM",
+          "monday": "9 AM–4 PM",
+          "tuesday": "Closed",
+          "wednesday": "Closed",
+          "thursday": "9 AM–4 PM",
+          "friday": "9 AM–4 PM",
+          "saturday": "9 AM–4 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 36.1722031,
+          "longitude": -115.19023399999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 16,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 16,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E31": {
+      "kind": "place",
+      "name": "Meow Wolf Las Vegas' Omega Mart",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Meow+Wolf+Las+Vegas%27+Omega+Mart&query_place_id=ChIJNcqHOKjFyIAR6vNB2672wQ4",
+      "retrieved": "2026-12-13T23:55:51.966100Z",
+      "details": {
+        "address": "3215 Rancho Dr #100, Las Vegas, NV 89102",
+        "website": "https://meowwolf.com/visit/las-vegas?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+        "operating_hours": {
+          "sunday": "10 AM–11 PM",
+          "monday": "10 AM–11 PM",
+          "tuesday": "10 AM–11 PM",
+          "wednesday": "10 AM–11 PM",
+          "thursday": "10 AM–11 PM",
+          "friday": "10 AM–11 PM",
+          "saturday": "10 AM–11 PM"
+        },
+        "type": "Tourist attraction",
+        "location": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 23,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 23,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E32": {
+      "kind": "place",
+      "name": "Zak Bagans' The Haunted Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Zak+Bagans%27+The+Haunted+Museum&query_place_id=ChIJRwvpFYPDyIARV3ZxKfa8NO0",
+      "retrieved": "2026-12-13T23:55:51.966603Z",
+      "details": {
+        "address": "600 E Charleston Blvd, Las Vegas, NV 89104",
+        "website": "https://thehauntedmuseum.com/",
+        "operating_hours": {
+          "sunday": "11 AM–9 PM",
+          "monday": "11 AM–9 PM",
+          "tuesday": "Closed",
+          "wednesday": "11 AM–9 PM",
+          "thursday": "11 AM–9 PM",
+          "friday": "11 AM–9 PM",
+          "saturday": "11 AM–9 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 36.1581706,
+          "longitude": -115.14590059999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E33": {
+      "kind": "place",
+      "name": "Evel Knievel Experience",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Evel+Knievel+Experience&query_place_id=ChIJMQYcbADDyIARX6R3iYEx3n0",
+      "retrieved": "2026-12-13T23:55:51.967101Z",
+      "details": {
+        "address": "1001 S 1st St Ste 100, Las Vegas, NV 89101",
+        "website": "https://www.ekexperience.com/",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "10 AM–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Tourist attraction",
+        "location": {
+          "latitude": 36.1601287,
+          "longitude": -115.1519422
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E34": {
+      "kind": "place",
+      "name": "Titanic: The Artifact Exhibition",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Titanic%3A+The+Artifact+Exhibition&query_place_id=ChIJJ2BLPs7FyIAR_z-wekDws_g",
+      "retrieved": "2026-12-13T23:55:51.967589Z",
+      "details": {
+        "address": "3900 S Las Vegas Blvd, Las Vegas, NV 89119",
+        "website": "https://rmstitanicinc.com/exhibitions/titanic-las-vegas/?utm_source=google&utm_medium=localcards&utm_campaign=368157_las",
+        "operating_hours": {
+          "sunday": "11 AM–6 PM",
+          "monday": "11 AM–6 PM",
+          "tuesday": "11 AM–6 PM",
+          "wednesday": "11 AM–6 PM",
+          "thursday": "11 AM–6 PM",
+          "friday": "11 AM–6 PM",
+          "saturday": "11 AM–6 PM"
+        },
+        "type": "Exhibit",
+        "location": {
+          "latitude": 36.09551,
+          "longitude": -115.17606719999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 11,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:46:39 UTC",
+        "timeZone": {
+          "id": "America/Los_Angeles"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E35": {
+      "kind": "route",
+      "name": "City center → departure airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-117.16472,32.71571;-117.189663,32.733563",
+      "retrieved": "2026-12-13T23:55:52.329458Z",
+      "details": {
+        "origin": {
+          "latitude": 32.71571,
+          "longitude": -117.16472
+        },
+        "destination": {
+          "latitude": 32.733563,
+          "longitude": -117.189663
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 360.3,
+        "meters": 4575.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E36": {
+      "kind": "route",
+      "name": "Arrival airport → home city center",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-117.189663,32.733563;-117.16472,32.71571",
+      "retrieved": "2026-12-13T23:55:52.466520Z",
+      "details": {
+        "origin": {
+          "latitude": 32.733563,
+          "longitude": -117.189663
+        },
+        "destination": {
+          "latitude": 32.71571,
+          "longitude": -117.16472
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 356.6,
+        "meters": 4581.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E37": {
+      "kind": "route",
+      "name": "Las Vegas airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.152449,36.080343;-115.1677237,36.100389899999996",
+      "retrieved": "2026-12-13T23:55:52.604075Z",
+      "details": {
+        "origin": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 2214.2,
+        "meters": 12711.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E38": {
+      "kind": "route",
+      "name": "Las Vegas hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1677237,36.100389899999996;-115.152449,36.080343",
+      "retrieved": "2026-12-13T23:55:52.740937Z",
+      "details": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 2375.7,
+        "meters": 14069.6
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E39": {
+      "kind": "route",
+      "name": "Hotel → The Mob Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1677237,36.100389899999996;-115.1412395,36.1728198",
+      "retrieved": "2026-12-13T23:55:52.877720Z",
+      "details": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 667.6,
+        "meters": 11557.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E40": {
+      "kind": "route",
+      "name": "The Mob Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1412395,36.1728198;-115.1677237,36.100389899999996",
+      "retrieved": "2026-12-13T23:55:53.017204Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 684.9,
+        "meters": 11891.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E41": {
+      "kind": "route",
+      "name": "Hotel → Las Vegas Science & Natural History Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1677237,36.100389899999996;-115.13382059999999,36.1798749",
+      "retrieved": "2026-12-13T23:55:53.152757Z",
+      "details": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 714.7,
+        "meters": 12422.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E42": {
+      "kind": "route",
+      "name": "Las Vegas Science & Natural History Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.13382059999999,36.1798749;-115.1677237,36.100389899999996",
+      "retrieved": "2026-12-13T23:55:53.289766Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 716.7,
+        "meters": 12586.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E43": {
+      "kind": "route",
+      "name": "Hotel → Discovery Children's Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1677237,36.100389899999996;-115.1527217,36.1687965",
+      "retrieved": "2026-12-13T23:55:53.556760Z",
+      "details": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 625.3,
+        "meters": 9727.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E44": {
+      "kind": "route",
+      "name": "Discovery Children's Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1527217,36.1687965;-115.1677237,36.100389899999996",
+      "retrieved": "2026-12-13T23:55:53.698208Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 611.5,
+        "meters": 9833.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E45": {
+      "kind": "route",
+      "name": "Hotel → Meow Wolf Las Vegas' Omega Mart",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1677237,36.100389899999996;-115.18185229999999,36.1324617",
+      "retrieved": "2026-12-13T23:55:53.832597Z",
+      "details": {
+        "origin": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "destination": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 559.5,
+        "meters": 5964.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E46": {
+      "kind": "route",
+      "name": "Meow Wolf Las Vegas' Omega Mart → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.18185229999999,36.1324617;-115.1677237,36.100389899999996",
+      "retrieved": "2026-12-13T23:55:53.972385Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "destination": {
+          "latitude": 36.100389899999996,
+          "longitude": -115.1677237
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 526.9,
+        "meters": 6364.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E47": {
+      "kind": "route",
+      "name": "Las Vegas airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.152449,36.080343;-115.17543119999998,36.0987973",
+      "retrieved": "2026-12-13T23:55:54.107929Z",
+      "details": {
+        "origin": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 2212.6,
+        "meters": 12365.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E48": {
+      "kind": "route",
+      "name": "Las Vegas hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.17543119999998,36.0987973;-115.152449,36.080343",
+      "retrieved": "2026-12-13T23:55:54.242868Z",
+      "details": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.080343,
+          "longitude": -115.152449
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 2346.4,
+        "meters": 13530.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E49": {
+      "kind": "route",
+      "name": "Hotel → The Mob Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.17543119999998,36.0987973;-115.1412395,36.1728198",
+      "retrieved": "2026-12-13T23:55:54.374008Z",
+      "details": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 722.5,
+        "meters": 11719.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E50": {
+      "kind": "route",
+      "name": "The Mob Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1412395,36.1728198;-115.17543119999998,36.0987973",
+      "retrieved": "2026-12-13T23:55:54.496644Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1728198,
+          "longitude": -115.1412395
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 739.5,
+        "meters": 12212.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E51": {
+      "kind": "route",
+      "name": "Hotel → Las Vegas Science & Natural History Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.17543119999998,36.0987973;-115.13382059999999,36.1798749",
+      "retrieved": "2026-12-13T23:55:54.597234Z",
+      "details": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 769.6,
+        "meters": 12584.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E52": {
+      "kind": "route",
+      "name": "Las Vegas Science & Natural History Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.13382059999999,36.1798749;-115.17543119999998,36.0987973",
+      "retrieved": "2026-12-13T23:55:54.702457Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1798749,
+          "longitude": -115.13382059999999
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 771.3,
+        "meters": 12908
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E53": {
+      "kind": "route",
+      "name": "Hotel → Discovery Children's Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.17543119999998,36.0987973;-115.1527217,36.1687965",
+      "retrieved": "2026-12-13T23:55:54.801394Z",
+      "details": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 680.2,
+        "meters": 9889
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E54": {
+      "kind": "route",
+      "name": "Discovery Children's Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.1527217,36.1687965;-115.17543119999998,36.0987973",
+      "retrieved": "2026-12-13T23:55:54.927844Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1687965,
+          "longitude": -115.1527217
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 666.1,
+        "meters": 10154.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E55": {
+      "kind": "route",
+      "name": "Hotel → Meow Wolf Las Vegas' Omega Mart",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.17543119999998,36.0987973;-115.18185229999999,36.1324617",
+      "retrieved": "2026-12-13T23:55:55.041458Z",
+      "details": {
+        "origin": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "destination": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 570.8,
+        "meters": 5647.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E56": {
+      "kind": "route",
+      "name": "Meow Wolf Las Vegas' Omega Mart → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.18185229999999,36.1324617;-115.17543119999998,36.0987973",
+      "retrieved": "2026-12-13T23:55:55.138259Z",
+      "details": {
+        "origin": {
+          "latitude": 36.1324617,
+          "longitude": -115.18185229999999
+        },
+        "destination": {
+          "latitude": 36.0987973,
+          "longitude": -115.17543119999998
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 581.5,
+        "meters": 6685.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    }
+  },
+  "request": "Plan a round trip for one adult from San Diego (SAN) to Las Vegas (LAS) departing 2027-04-20 returning 2027-04-23. Budget USD 2000. Include both flights, a hotel, city center airport access at both ends, car transfers and daily museum sightseeing where time permits. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.",
+  "ui": "Streamlit AppTest → FastAPI /plan/stream",
+  "elapsed_seconds": 17.37,
+  "credentials": [
+    "GROQ_API_KEY",
+    "SERPAPI_API_KEY"
+  ],
+  "metrics": [
+    "USD 229.00",
+    "USD 1309.00",
+    "USD 2000",
+    "USD 236.00",
+    "USD 1316.00",
+    "USD 2000",
+    "USD 283.00",
+    "USD 1363.00",
+    "USD 2000",
+    "USD 290.00",
+    "USD 1370.00",
+    "USD 2000"
+  ],
+  "recorded_at": "2026-12-13T23:55:55.287132+00:00"
+}

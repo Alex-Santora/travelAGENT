@@ -1,0 +1,5417 @@
+{
+  "trip": {
+    "origin": "London",
+    "destinations": [
+      "Lisbon",
+      "Madrid"
+    ],
+    "open_destination": false,
+    "duration_days": 7,
+    "flexible_dates": false,
+    "start": "2027-03-09",
+    "end": "2027-03-15",
+    "adults": 1,
+    "currency": "USD",
+    "budget": "3000",
+    "daily_visits": true,
+    "requirements": [
+      "Three separate flights: STN to LIS departing 2027-03-09, LIS to MAD on 2027-03-12, MAD to STN returning 2027-03-15",
+      "Hotels",
+      "Car transfers from and to each airport",
+      "City center airport access",
+      "Daily museum sightseeing where time permits",
+      "Research intercity options"
+    ],
+    "assumptions": [
+      "One adult traveler",
+      "Budget and planning allowances are provided in USD",
+      "City order is Lisbon then Madrid",
+      "City center endpoints. Allow 90 minutes before departure and 60 minutes after landing.",
+      "Car routes use OSRM driving time plus 25% and 15 minutes for pickup and traffic. Fares are unverified.",
+      "Confirm the room type, early checkout, and luggage storage before check-in or after checkout.",
+      "Visits last 90 minutes. Regular weekly hours exclude special closures. Confirm tickets, holiday hours, baggage and hotel fees.",
+      "Lisbon weather is uncertain. Recheck closer to departure.",
+      "Madrid weather is uncertain. Recheck closer to departure."
+    ]
+  },
+  "selected": {
+    "items": [
+      {
+        "evidence": "E65",
+        "name": "City center → departure airport",
+        "kind": "route",
+        "start": "2027-03-09T02:41:00+00:00",
+        "end": "2027-03-09T04:35:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E17",
+        "name": "Ryanair · STN–LIS",
+        "kind": "flight",
+        "start": "2027-03-09T06:05:00+00:00",
+        "end": "2027-03-09T08:55:00+00:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E67",
+        "name": "Lisbon airport → hotel",
+        "kind": "route",
+        "start": "2027-03-09T09:55:00+00:00",
+        "end": "2027-03-09T10:31:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E38",
+        "name": "Lx SoHo Boutique Hotel",
+        "kind": "hotel",
+        "start": "2027-03-09T14:00:00+00:00",
+        "end": "2027-03-12T04:53:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E69",
+        "name": "Hotel → Museum of Contemporary Art – MAC/CCB",
+        "kind": "route",
+        "start": "2027-03-09T14:30:00+00:00",
+        "end": "2027-03-09T15:00:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E41",
+        "name": "Museum of Contemporary Art – MAC/CCB",
+        "kind": "place",
+        "start": "2027-03-09T15:00:00+00:00",
+        "end": "2027-03-09T16:30:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E70",
+        "name": "Museum of Contemporary Art – MAC/CCB → hotel",
+        "kind": "route",
+        "start": "2027-03-09T16:30:00+00:00",
+        "end": "2027-03-09T16:59:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E71",
+        "name": "Hotel → Calouste Gulbenkian Museum",
+        "kind": "route",
+        "start": "2027-03-10T09:37:00+00:00",
+        "end": "2027-03-10T10:00:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E40",
+        "name": "Calouste Gulbenkian Museum",
+        "kind": "place",
+        "start": "2027-03-10T10:00:00+00:00",
+        "end": "2027-03-10T11:30:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E72",
+        "name": "Calouste Gulbenkian Museum → hotel",
+        "kind": "route",
+        "start": "2027-03-10T11:30:00+00:00",
+        "end": "2027-03-10T11:54:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E73",
+        "name": "Hotel → MAAT - Museum of Art, Architecture and Technology",
+        "kind": "route",
+        "start": "2027-03-11T09:32:00+00:00",
+        "end": "2027-03-11T10:00:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E42",
+        "name": "MAAT - Museum of Art, Architecture and Technology",
+        "kind": "place",
+        "start": "2027-03-11T10:00:00+00:00",
+        "end": "2027-03-11T11:30:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E74",
+        "name": "MAAT - Museum of Art, Architecture and Technology → hotel",
+        "kind": "route",
+        "start": "2027-03-11T11:30:00+00:00",
+        "end": "2027-03-11T11:57:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E68",
+        "name": "Lisbon hotel → airport",
+        "kind": "route",
+        "start": "2027-03-12T05:08:00+00:00",
+        "end": "2027-03-12T05:40:00+00:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E18",
+        "name": "TAP Portugal · LIS–MAD",
+        "kind": "flight",
+        "start": "2027-03-12T07:10:00+00:00",
+        "end": "2027-03-12T09:30:00+01:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E75",
+        "name": "Madrid airport → hotel",
+        "kind": "route",
+        "start": "2027-03-12T10:30:00+01:00",
+        "end": "2027-03-12T11:18:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E51",
+        "name": "The Loft House Madrid",
+        "kind": "hotel",
+        "start": "2027-03-12T15:00:00+01:00",
+        "end": "2027-03-15T10:46:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E77",
+        "name": "Hotel → Museo Nacional del Prado",
+        "kind": "route",
+        "start": "2027-03-12T15:36:00+01:00",
+        "end": "2027-03-12T16:00:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E55",
+        "name": "Museo Nacional del Prado",
+        "kind": "place",
+        "start": "2027-03-12T16:00:00+01:00",
+        "end": "2027-03-12T17:30:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E78",
+        "name": "Museo Nacional del Prado → hotel",
+        "kind": "route",
+        "start": "2027-03-12T17:30:00+01:00",
+        "end": "2027-03-12T17:55:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E79",
+        "name": "Hotel → Thyssen-Bornemisza National Museum",
+        "kind": "route",
+        "start": "2027-03-13T09:36:00+01:00",
+        "end": "2027-03-13T10:00:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E56",
+        "name": "Thyssen-Bornemisza National Museum",
+        "kind": "place",
+        "start": "2027-03-13T10:00:00+01:00",
+        "end": "2027-03-13T11:30:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E80",
+        "name": "Thyssen-Bornemisza National Museum → hotel",
+        "kind": "route",
+        "start": "2027-03-13T11:30:00+01:00",
+        "end": "2027-03-13T11:53:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E81",
+        "name": "Hotel → Museo Nacional Centro de Arte Reina Sofía",
+        "kind": "route",
+        "start": "2027-03-14T09:40:00+01:00",
+        "end": "2027-03-14T10:00:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E57",
+        "name": "Museo Nacional Centro de Arte Reina Sofía",
+        "kind": "place",
+        "start": "2027-03-14T10:00:00+01:00",
+        "end": "2027-03-14T11:30:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E82",
+        "name": "Museo Nacional Centro de Arte Reina Sofía → hotel",
+        "kind": "route",
+        "start": "2027-03-14T11:30:00+01:00",
+        "end": "2027-03-14T11:51:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E76",
+        "name": "Madrid hotel → airport",
+        "kind": "route",
+        "start": "2027-03-15T11:01:00+01:00",
+        "end": "2027-03-15T11:50:00+01:00",
+        "timing": "proposed"
+      },
+      {
+        "evidence": "E19",
+        "name": "Ryanair · MAD–STN",
+        "kind": "flight",
+        "start": "2027-03-15T13:20:00+01:00",
+        "end": "2027-03-15T14:50:00+00:00",
+        "timing": "provider",
+        "slice_index": 0
+      },
+      {
+        "evidence": "E66",
+        "name": "Arrival airport → home city center",
+        "kind": "route",
+        "start": "2027-03-15T15:50:00+00:00",
+        "end": "2027-03-15T17:45:00+00:00",
+        "timing": "proposed"
+      }
+    ],
+    "costs": [
+      {
+        "evidence": "E17",
+        "item": "Ryanair · STN–LIS",
+        "amount": "53.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "53.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E18",
+        "item": "TAP Portugal · LIS–MAD",
+        "amount": "44.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "44.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E19",
+        "item": "Ryanair · MAD–STN",
+        "amount": "48.0",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "48.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E38",
+        "item": "Lx SoHo Boutique Hotel",
+        "amount": "239",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "239.00",
+        "exchange_source": null
+      },
+      {
+        "evidence": "E51",
+        "item": "The Loft House Madrid",
+        "amount": "105",
+        "currency": "USD",
+        "basis": "party total",
+        "status": "published",
+        "converted_party_cost": "105.00",
+        "exchange_source": null
+      }
+    ],
+    "known_total": "489.00",
+    "currency": "USD",
+    "total_status": "incomplete",
+    "travel_minutes": 1092,
+    "transfers": 0,
+    "geographically_supported_destinations": [
+      "Lisbon",
+      "Madrid"
+    ],
+    "issues": [],
+    "gaps": [
+      "Combined itinerary fare unavailable. Separate tickets only.",
+      "Unpriced: City center → departure airport",
+      "Unpriced: Arrival airport → home city center",
+      "Unpriced: Lisbon airport → hotel",
+      "Unpriced: Lisbon hotel → airport",
+      "Unpriced: Hotel → Museum of Contemporary Art – MAC/CCB",
+      "Unpriced: Museum of Contemporary Art – MAC/CCB",
+      "Unpriced: Museum of Contemporary Art – MAC/CCB → hotel",
+      "Unpriced: Hotel → Calouste Gulbenkian Museum",
+      "Unpriced: Calouste Gulbenkian Museum",
+      "Unpriced: Calouste Gulbenkian Museum → hotel",
+      "Unpriced: Hotel → MAAT - Museum of Art, Architecture and Technology",
+      "Unpriced: MAAT - Museum of Art, Architecture and Technology",
+      "Unpriced: MAAT - Museum of Art, Architecture and Technology → hotel",
+      "Unpriced: Madrid airport → hotel",
+      "Unpriced: Madrid hotel → airport",
+      "Unpriced: Hotel → Museo Nacional del Prado",
+      "Unpriced: Museo Nacional del Prado",
+      "Unpriced: Museo Nacional del Prado → hotel",
+      "Unpriced: Hotel → Thyssen-Bornemisza National Museum",
+      "Unpriced: Thyssen-Bornemisza National Museum",
+      "Unpriced: Thyssen-Bornemisza National Museum → hotel",
+      "Unpriced: Hotel → Museo Nacional Centro de Arte Reina Sofía",
+      "Unpriced: Museo Nacional Centro de Arte Reina Sofía",
+      "Unpriced: Museo Nacional Centro de Arte Reina Sofía → hotel",
+      "Published hotel prices are search snapshots. Confirm the final price and availability with the seller.",
+      "The full trip cost and budget fit are unverified."
+    ],
+    "reserves": [
+      {
+        "assumption": "USD 65 per person per day for food",
+        "units": 7,
+        "status": "traveler reserve",
+        "amount": "455"
+      },
+      {
+        "assumption": "USD 55 per ride",
+        "units": 18,
+        "status": "traveler reserve",
+        "amount": "990"
+      },
+      {
+        "assumption": "USD 40 per visit",
+        "units": 6,
+        "status": "traveler reserve",
+        "amount": "240"
+      },
+      {
+        "assumption": "USD 150 for contingency",
+        "units": 1,
+        "status": "traveler reserve",
+        "amount": "150"
+      }
+    ],
+    "planning_subtotal": "2324.00"
+  },
+  "alternatives": [],
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "response_model": "gpt-5.4-mini-2026-03-17",
+  "api_mode": "chat",
+  "trace": [
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 1
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "interpret_trip"
+      ],
+      "usage": {
+        "completion_tokens": 219,
+        "prompt_tokens": 1480,
+        "total_tokens": 1699
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "started",
+      "inputs": {
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      }
+    },
+    {
+      "tool": "interpret_trip",
+      "state": "recorded",
+      "actor": "model",
+      "inputs": {
+        "origin": "London",
+        "destinations": [
+          "Lisbon",
+          "Madrid"
+        ],
+        "open_destination": false,
+        "duration_days": 7,
+        "flexible_dates": false,
+        "start": "2027-03-09",
+        "end": "2027-03-15",
+        "adults": 1,
+        "currency": "USD",
+        "budget": "3000",
+        "daily_visits": true,
+        "requirements": [
+          "Three separate flights: STN to LIS departing 2027-03-09, LIS to MAD on 2027-03-12, MAD to STN returning 2027-03-15",
+          "Hotels",
+          "Car transfers from and to each airport",
+          "City center airport access",
+          "Daily museum sightseeing where time permits",
+          "Research intercity options"
+        ],
+        "assumptions": [
+          "One adult traveler",
+          "Budget and planning allowances are provided in USD",
+          "City order is Lisbon then Madrid"
+        ]
+      }
+    },
+    {
+      "tool": "search_web",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 2
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_airports"
+      ],
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 1611,
+        "total_tokens": 1629
+      }
+    },
+    {
+      "tool": "search_airports",
+      "state": "started",
+      "inputs": {
+        "query": "London"
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_airports",
+      "state": "returned",
+      "count": 8,
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 3
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_airports"
+      ],
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 2628,
+        "total_tokens": 2647
+      }
+    },
+    {
+      "tool": "search_airports",
+      "state": "started",
+      "inputs": {
+        "query": "Lisbon"
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_airports",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E14"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 4
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_airports"
+      ],
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 2811,
+        "total_tokens": 2829
+      }
+    },
+    {
+      "tool": "search_airports",
+      "state": "started",
+      "inputs": {
+        "query": "Madrid"
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_airports",
+      "state": "returned",
+      "count": 2,
+      "evidence": [
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 5
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "search_flights"
+      ],
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 4814,
+        "total_tokens": 4896
+      }
+    },
+    {
+      "tool": "search_flights",
+      "state": "started",
+      "inputs": {
+        "slices": [
+          {
+            "origin": "STN",
+            "destination": "LIS",
+            "departure_date": "2027-03-09"
+          },
+          {
+            "origin": "LIS",
+            "destination": "MAD",
+            "departure_date": "2027-03-12"
+          },
+          {
+            "origin": "MAD",
+            "destination": "STN",
+            "departure_date": "2027-03-15"
+          }
+        ],
+        "adults": 1
+      },
+      "actor": "model"
+    },
+    {
+      "tool": "search_flights",
+      "state": "returned",
+      "count": 3,
+      "evidence": [
+        "E17",
+        "E18",
+        "E19"
+      ],
+      "fares": {
+        "E17": {
+          "name": "Ryanair · STN–LIS",
+          "amount": "53.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "separate",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-09T06:05:00+00:00",
+              "end": "2027-03-09T08:55:00+00:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E18": {
+          "name": "TAP Portugal · LIS–MAD",
+          "amount": "44.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "separate",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-12T07:10:00+00:00",
+              "end": "2027-03-12T09:30:00+01:00",
+              "stops": 0
+            }
+          ]
+        },
+        "E19": {
+          "name": "Ryanair · MAD–STN",
+          "amount": "48.0",
+          "currency": "USD",
+          "basis": "party total",
+          "ticket": "separate",
+          "slices": [
+            {
+              "slice_index": 0,
+              "start": "2027-03-15T13:20:00+01:00",
+              "end": "2027-03-15T14:50:00+00:00",
+              "stops": 0
+            }
+          ]
+        }
+      },
+      "message": ""
+    },
+    {
+      "tool": "model",
+      "state": "reasoning",
+      "round": 6
+    },
+    {
+      "tool": "model",
+      "state": "called",
+      "functions": [
+        "assemble_journey"
+      ],
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 3293,
+        "total_tokens": 3318
+      }
+    },
+    {
+      "tool": "assemble_journey",
+      "state": "validating",
+      "actor": "model",
+      "inputs": {
+        "activity": "museums",
+        "priority": "balanced"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "London"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Lisbon"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29"
+      ]
+    },
+    {
+      "tool": "resolve_location",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "Madrid"
+      }
+    },
+    {
+      "tool": "resolve_location",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34"
+      ]
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in Lisbon, Portugal",
+        "osm_tag": null,
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E45",
+        "E46",
+        "E47",
+        "E48",
+        "E49"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "start": "2027-03-09",
+        "end": "2027-03-12"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "search_hotels",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1
+      }
+    },
+    {
+      "tool": "search_hotels",
+      "state": "returned",
+      "count": 5,
+      "evidence": [
+        "E50",
+        "E51",
+        "E52",
+        "E53",
+        "E54"
+      ]
+    },
+    {
+      "tool": "visit_hours",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "query": "museums in Madrid, Spain",
+        "osm_tag": null,
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "radius_km": 12.0
+      }
+    },
+    {
+      "tool": "visit_hours",
+      "state": "returned",
+      "count": 10,
+      "evidence": [
+        "E55",
+        "E56",
+        "E57",
+        "E58",
+        "E59",
+        "E60",
+        "E61",
+        "E62",
+        "E63",
+        "E64"
+      ]
+    },
+    {
+      "tool": "forecast",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "start": "2027-03-12",
+        "end": "2027-03-15"
+      }
+    },
+    {
+      "tool": "forecast",
+      "state": "unavailable",
+      "message": "Weather uncertain outside the 16-day forecast window."
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 51.50853,
+          "longitude": -0.12574
+        },
+        "destination": {
+          "latitude": 51.885,
+          "longitude": 0.235
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E65"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 51.885,
+          "longitude": 0.235
+        },
+        "destination": {
+          "latitude": 51.50853,
+          "longitude": -0.12574
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E66"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.7813,
+          "longitude": -9.13592
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E67"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.7813,
+          "longitude": -9.13592
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E68"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.6958741,
+          "longitude": -9.2090914
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E69"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.6958741,
+          "longitude": -9.2090914
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E70"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.737812399999996,
+          "longitude": -9.1535455
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E71"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.737812399999996,
+          "longitude": -9.1535455
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E72"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.6958561,
+          "longitude": -9.193311999999999
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E73"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 38.6958561,
+          "longitude": -9.193311999999999
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E74"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.4936,
+          "longitude": -3.56676
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E75"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.4936,
+          "longitude": -3.56676
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E76"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.413781799999995,
+          "longitude": -3.6921271
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E77"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.413781799999995,
+          "longitude": -3.6921271
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E78"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.416040599999995,
+          "longitude": -3.6949254
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E79"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.416040599999995,
+          "longitude": -3.6949254
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E80"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.4079123,
+          "longitude": -3.6945569
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E81"
+      ]
+    },
+    {
+      "tool": "get_route",
+      "state": "started",
+      "actor": "controller",
+      "inputs": {
+        "origin": {
+          "latitude": 40.4079123,
+          "longitude": -3.6945569
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null
+      }
+    },
+    {
+      "tool": "get_route",
+      "state": "returned",
+      "count": 1,
+      "evidence": [
+        "E82"
+      ]
+    },
+    {
+      "tool": "validate",
+      "state": "checked",
+      "candidate": 1,
+      "issues": [],
+      "gaps": [
+        "Combined itinerary fare unavailable. Separate tickets only.",
+        "Unpriced: City center → departure airport",
+        "Unpriced: Arrival airport → home city center",
+        "Unpriced: Lisbon airport → hotel",
+        "Unpriced: Lisbon hotel → airport",
+        "Unpriced: Hotel → Museum of Contemporary Art – MAC/CCB",
+        "Unpriced: Museum of Contemporary Art – MAC/CCB",
+        "Unpriced: Museum of Contemporary Art – MAC/CCB → hotel",
+        "Unpriced: Hotel → Calouste Gulbenkian Museum",
+        "Unpriced: Calouste Gulbenkian Museum",
+        "Unpriced: Calouste Gulbenkian Museum → hotel",
+        "Unpriced: Hotel → MAAT - Museum of Art, Architecture and Technology",
+        "Unpriced: MAAT - Museum of Art, Architecture and Technology",
+        "Unpriced: MAAT - Museum of Art, Architecture and Technology → hotel",
+        "Unpriced: Madrid airport → hotel",
+        "Unpriced: Madrid hotel → airport",
+        "Unpriced: Hotel → Museo Nacional del Prado",
+        "Unpriced: Museo Nacional del Prado",
+        "Unpriced: Museo Nacional del Prado → hotel",
+        "Unpriced: Hotel → Thyssen-Bornemisza National Museum",
+        "Unpriced: Thyssen-Bornemisza National Museum",
+        "Unpriced: Thyssen-Bornemisza National Museum → hotel",
+        "Unpriced: Hotel → Museo Nacional Centro de Arte Reina Sofía",
+        "Unpriced: Museo Nacional Centro de Arte Reina Sofía",
+        "Unpriced: Museo Nacional Centro de Arte Reina Sofía → hotel"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "kind": "web",
+      "name": "Lisbon to Madrid by Train | Book Overnight Tickets",
+      "provider": "Google via SerpApi",
+      "source": "https://www.thetrainline.com/en-us/train-times/lisbon-to-madrid",
+      "retrieved": "2026-12-13T23:56:56.060843Z",
+      "details": {
+        "snippet": "Depending on the operator, train tickets from Lisbon to Madrid usually go on sale between three and six months before the date of travel. Booking in advance ...",
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E2": {
+      "kind": "web",
+      "name": "Lisbon to Madrid train tickets from US$27.76",
+      "provider": "Google via SerpApi",
+      "source": "https://www.raileurope.com/en-us/destinations/lisbon-madrid-train",
+      "retrieved": "2026-12-13T23:56:56.061073Z",
+      "details": {
+        "snippet": "Find the key information for travelling by train from Lisbon to Madrid, including journey times, fares and operators serving the route. Compare your options ...",
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E3": {
+      "kind": "web",
+      "name": "Train travel in Spain 2026: Trains, tickets & rail passes",
+      "provider": "Google via SerpApi",
+      "source": "https://www.seat61.com/train-travel-in-spain.htm",
+      "retrieved": "2026-12-13T23:56:56.061127Z",
+      "details": {
+        "snippet": "A practical guide to train travel in Spain, explaining AVE, Alvia, EuroMed train types, rail passes and the best way to buy tickets between ...",
+        "date": "Jun 10, 2026",
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E4": {
+      "kind": "web",
+      "name": "Public Transport in Portugal: Trains, Buses, Metro",
+      "provider": "Google via SerpApi",
+      "source": "https://www.portugalist.com/public-transport/",
+      "retrieved": "2026-12-13T23:56:56.061154Z",
+      "details": {
+        "snippet": "This guide covers how the transportation system works, how to buy train and bus tickets, getting around Lisbon and Porto, and when Uber or Bolt is the better ...",
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E5": {
+      "kind": "web",
+      "name": "Lisbon to Madrid Train Tickets",
+      "provider": "Google via SerpApi",
+      "source": "https://www.acprail.com/train-tickets/lisbon-madrid",
+      "retrieved": "2026-12-13T23:56:56.061174Z",
+      "details": {
+        "snippet": "Each day, one Renfe Trenhotel train leaves at 9:25pm from Lisbon Santa Apolonia and at 9:34pm from Lisbon Oriente, arriving at Madrid Chamartin at 8:40am the ...",
+        "query": "Official passenger rail, bus or ferry operator timetable and fare pages for travel from Lisbon to Madrid during 2027-03-09 to 2027-03-15. Identify the operator, stations, timetable validity and whether dated tickets are on sale."
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E6": {
+      "kind": "airport",
+      "name": "London Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.843764Z",
+      "details": {
+        "iata_code": "YXU",
+        "iata_country_code": "CA",
+        "time_zone": "America/Toronto",
+        "latitude": 43.0356,
+        "longitude": -81.1539,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E7": {
+      "kind": "airport",
+      "name": "London Luton Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844053Z",
+      "details": {
+        "iata_code": "LTN",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.8747,
+        "longitude": -0.36833,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E8": {
+      "kind": "airport",
+      "name": "London Biggin Hill Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844075Z",
+      "details": {
+        "iata_code": "BQH",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.3308,
+        "longitude": 0.0325,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E9": {
+      "kind": "airport",
+      "name": "London Gatwick Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844087Z",
+      "details": {
+        "iata_code": "LGW",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.1481,
+        "longitude": -0.19028,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E10": {
+      "kind": "airport",
+      "name": "London City Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844099Z",
+      "details": {
+        "iata_code": "LCY",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.5053,
+        "longitude": 0.05528,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E11": {
+      "kind": "airport",
+      "name": "London Heathrow Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844116Z",
+      "details": {
+        "iata_code": "LHR",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.4706,
+        "longitude": -0.46194,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E12": {
+      "kind": "airport",
+      "name": "London Stansted Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844154Z",
+      "details": {
+        "iata_code": "STN",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.885,
+        "longitude": 0.235,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E13": {
+      "kind": "airport",
+      "name": "RAF Northolt",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:56.844173Z",
+      "details": {
+        "iata_code": "NHT",
+        "iata_country_code": "GB",
+        "time_zone": "Europe/London",
+        "latitude": 51.553,
+        "longitude": -0.41817,
+        "city_name": "London"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E14": {
+      "kind": "airport",
+      "name": "Lisbon Portela Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:57.472927Z",
+      "details": {
+        "iata_code": "LIS",
+        "iata_country_code": "PT",
+        "time_zone": "Europe/Lisbon",
+        "latitude": 38.7813,
+        "longitude": -9.13592,
+        "city_name": "Lisbon"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E15": {
+      "kind": "airport",
+      "name": "Madrid Barajas International Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:58.083939Z",
+      "details": {
+        "iata_code": "MAD",
+        "iata_country_code": "ES",
+        "time_zone": "Europe/Madrid",
+        "latitude": 40.4936,
+        "longitude": -3.56676,
+        "city_name": "Madrid"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E16": {
+      "kind": "airport",
+      "name": "Torrejon Airport",
+      "provider": "airportsdata",
+      "source": "https://github.com/mborsetti/airportsdata",
+      "retrieved": "2026-12-13T23:56:58.084067Z",
+      "details": {
+        "iata_code": "TOJ",
+        "iata_country_code": "ES",
+        "time_zone": "Europe/Madrid",
+        "latitude": 40.4967,
+        "longitude": -3.44587,
+        "city_name": "Madrid"
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E17": {
+      "kind": "flight",
+      "name": "Ryanair · STN–LIS",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/2z84gr8dp7",
+      "retrieved": "2026-12-13T23:56:59.289577Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "STN",
+                  "iata_country_code": "GB",
+                  "time_zone": "Europe/London",
+                  "latitude": 51.885,
+                  "longitude": 0.235
+                },
+                "destination": {
+                  "iata_code": "LIS",
+                  "iata_country_code": "PT",
+                  "time_zone": "Europe/Lisbon",
+                  "latitude": 38.7813,
+                  "longitude": -9.13592
+                },
+                "departing_at": "2027-03-09T06:05:00+00:00",
+                "arriving_at": "2027-03-09T08:55:00+00:00",
+                "airline": "Ryanair",
+                "marketing_carrier_flight_number": "FR715",
+                "duration_minutes": 170.0
+              }
+            ],
+            "duration_minutes": 170.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "separate",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 53.0,
+            "priceFormatted": "53 USD",
+            "tripType": "oneway",
+            "outbound": {
+              "from": "STN",
+              "to": "LIS",
+              "departureTime": "2027-03-09T06:05:00",
+              "arrivalTime": "2027-03-09T08:55:00"
+            }
+          }
+        },
+        "requested_legs": 3
+      },
+      "amount": "53.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E18": {
+      "kind": "flight",
+      "name": "TAP Portugal · LIS–MAD",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/bt7y32vcq5",
+      "retrieved": "2026-12-13T23:56:59.721801Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "LIS",
+                  "iata_country_code": "PT",
+                  "time_zone": "Europe/Lisbon",
+                  "latitude": 38.7813,
+                  "longitude": -9.13592
+                },
+                "destination": {
+                  "iata_code": "MAD",
+                  "iata_country_code": "ES",
+                  "time_zone": "Europe/Madrid",
+                  "latitude": 40.4936,
+                  "longitude": -3.56676
+                },
+                "departing_at": "2027-03-12T07:10:00+00:00",
+                "arriving_at": "2027-03-12T09:30:00+01:00",
+                "airline": "TAP Portugal",
+                "marketing_carrier_flight_number": "TP1010",
+                "duration_minutes": 80.0
+              }
+            ],
+            "duration_minutes": 80.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "separate",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 44.0,
+            "priceFormatted": "44 USD",
+            "tripType": "oneway",
+            "outbound": {
+              "from": "LIS",
+              "to": "MAD",
+              "departureTime": "2027-03-12T07:10:00",
+              "arrivalTime": "2027-03-12T09:30:00"
+            }
+          }
+        },
+        "requested_legs": 3
+      },
+      "amount": "44.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E19": {
+      "kind": "flight",
+      "name": "Ryanair · MAD–STN",
+      "provider": "Kiwi.com",
+      "source": "https://kiwi.com/u/txpn26u3rs",
+      "retrieved": "2026-12-13T23:57:00.321928Z",
+      "details": {
+        "slices": [
+          {
+            "segments": [
+              {
+                "origin": {
+                  "iata_code": "MAD",
+                  "iata_country_code": "ES",
+                  "time_zone": "Europe/Madrid",
+                  "latitude": 40.4936,
+                  "longitude": -3.56676
+                },
+                "destination": {
+                  "iata_code": "STN",
+                  "iata_country_code": "GB",
+                  "time_zone": "Europe/London",
+                  "latitude": 51.885,
+                  "longitude": 0.235
+                },
+                "departing_at": "2027-03-15T13:20:00+01:00",
+                "arriving_at": "2027-03-15T14:50:00+00:00",
+                "airline": "Ryanair",
+                "marketing_carrier_flight_number": "FR5993",
+                "duration_minutes": 150.0
+              }
+            ],
+            "duration_minutes": 150.0
+          }
+        ],
+        "adults": 1,
+        "ticket": "separate",
+        "provider_response": {
+          "passengers": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          },
+          "currency": "USD",
+          "resultsCount": 15,
+          "itinerary": {
+            "price": 48.0,
+            "priceFormatted": "48 USD",
+            "tripType": "oneway",
+            "outbound": {
+              "from": "MAD",
+              "to": "STN",
+              "departureTime": "2027-03-15T13:20:00",
+              "arrivalTime": "2027-03-15T14:50:00"
+            }
+          }
+        },
+        "requested_legs": 3
+      },
+      "amount": "48.0",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Confirm price and availability with the seller."
+    },
+    "E20": {
+      "kind": "location",
+      "name": "London",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.404963Z",
+      "details": {
+        "latitude": 51.50853,
+        "longitude": -0.12574,
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin1": "England",
+        "timezone": "Europe/London",
+        "id": 2643743
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E21": {
+      "kind": "location",
+      "name": "London",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.405146Z",
+      "details": {
+        "latitude": 42.98339,
+        "longitude": -81.23304,
+        "country": "Canada",
+        "country_code": "CA",
+        "admin1": "Ontario",
+        "timezone": "America/Toronto",
+        "id": 6058560
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E22": {
+      "kind": "location",
+      "name": "London",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.405217Z",
+      "details": {
+        "latitude": 39.88645,
+        "longitude": -83.44825,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Ohio",
+        "timezone": "America/New_York",
+        "id": 4517009
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E23": {
+      "kind": "location",
+      "name": "London",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.405254Z",
+      "details": {
+        "latitude": 37.12898,
+        "longitude": -84.08326,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Kentucky",
+        "timezone": "America/New_York",
+        "id": 4298960
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E24": {
+      "kind": "location",
+      "name": "London",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.405286Z",
+      "details": {
+        "latitude": 35.32897,
+        "longitude": -93.25296,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Arkansas",
+        "timezone": "America/Chicago",
+        "id": 4119617
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E25": {
+      "kind": "location",
+      "name": "Lisbon",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Lisbon&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.532228Z",
+      "details": {
+        "latitude": 38.72509,
+        "longitude": -9.1498,
+        "country": "Portugal",
+        "country_code": "PT",
+        "admin1": "Lisbon District",
+        "timezone": "Europe/Lisbon",
+        "id": 2267057
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E26": {
+      "kind": "location",
+      "name": "Lisbon",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Lisbon&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.532331Z",
+      "details": {
+        "latitude": 40.772,
+        "longitude": -80.76813,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Ohio",
+        "timezone": "America/New_York",
+        "id": 5160951
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E27": {
+      "kind": "location",
+      "name": "Lisbon",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Lisbon&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.532358Z",
+      "details": {
+        "latitude": 46.44163,
+        "longitude": -97.68121,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "North Dakota",
+        "timezone": "America/Chicago",
+        "id": 5060162
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E28": {
+      "kind": "location",
+      "name": "Lisbon",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Lisbon&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.532380Z",
+      "details": {
+        "latitude": 44.03146,
+        "longitude": -70.1045,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Maine",
+        "timezone": "America/New_York",
+        "id": 4969622
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E29": {
+      "kind": "location",
+      "name": "Lisbon",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Lisbon&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.532403Z",
+      "details": {
+        "latitude": 41.92112,
+        "longitude": -91.38545,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Iowa",
+        "timezone": "America/Chicago",
+        "id": 4864990
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E30": {
+      "kind": "location",
+      "name": "Madrid",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.655296Z",
+      "details": {
+        "latitude": 40.4165,
+        "longitude": -3.70256,
+        "country": "Spain",
+        "country_code": "ES",
+        "admin1": "Madrid",
+        "timezone": "Europe/Madrid",
+        "id": 3117735
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E31": {
+      "kind": "location",
+      "name": "Madrid",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.655388Z",
+      "details": {
+        "latitude": 4.73245,
+        "longitude": -74.26419,
+        "country": "Colombia",
+        "country_code": "CO",
+        "admin1": "Cundinamarca",
+        "timezone": "America/Bogota",
+        "id": 3675707
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E32": {
+      "kind": "location",
+      "name": "Madrid",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.655407Z",
+      "details": {
+        "latitude": 9.26211,
+        "longitude": 125.96437,
+        "country": "Philippines",
+        "country_code": "PH",
+        "admin1": "Caraga",
+        "timezone": "Asia/Manila",
+        "id": 1704129
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E33": {
+      "kind": "location",
+      "name": "Madrid",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.655425Z",
+      "details": {
+        "latitude": 41.87665,
+        "longitude": -93.82328,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Iowa",
+        "timezone": "America/Chicago",
+        "id": 4865871
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E34": {
+      "kind": "location",
+      "name": "Madrid",
+      "provider": "Open-Meteo / GeoNames",
+      "source": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=5&language=en",
+      "retrieved": "2026-12-13T23:57:01.655442Z",
+      "details": {
+        "latitude": 44.75034,
+        "longitude": -75.13104,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "New York",
+        "timezone": "America/New_York",
+        "id": 5125646
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E35": {
+      "kind": "hotel",
+      "name": "Lisbon Wine House - Rooms & Suites",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.lisbonwinehouse.com/",
+      "retrieved": "2026-12-13T23:57:03.437227Z",
+      "details": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "14:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.7241867,
+          "longitude": -9.1360332
+        },
+        "total_rate": {
+          "display_price": "$137",
+          "extracted_display_price": 137,
+          "lowest": "$159",
+          "extracted_lowest": 159,
+          "before_taxes_fees": "$137",
+          "extracted_before_taxes_fees": 137,
+          "after_taxes_fees": "$159",
+          "extracted_after_taxes_fees": 159
+        },
+        "check_in_time": "2:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:02.628Z"
+      },
+      "amount": "159",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E36": {
+      "kind": "hotel",
+      "name": "Ritz & Freud B&B",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.google.com/travel/search",
+      "retrieved": "2026-12-13T23:57:03.437698Z",
+      "details": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "02:30:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.711038599999995,
+          "longitude": -9.152151199999999
+        },
+        "total_rate": {
+          "display_price": "$150",
+          "extracted_display_price": 150,
+          "lowest": "$159",
+          "extracted_lowest": 159,
+          "before_taxes_fees": "$150",
+          "extracted_before_taxes_fees": 150,
+          "after_taxes_fees": "$159",
+          "extracted_after_taxes_fees": 159
+        },
+        "check_in_time": "2:30 AM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:02.628Z"
+      },
+      "amount": "159",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E37": {
+      "kind": "hotel",
+      "name": "ibis Lisboa Centro Saldanha",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://all.accor.com/lien_externe.svlt",
+      "retrieved": "2026-12-13T23:57:03.438259Z",
+      "details": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "14:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.7320748,
+          "longitude": -9.142391199999999
+        },
+        "total_rate": {
+          "display_price": "$190",
+          "extracted_display_price": 190,
+          "lowest": "$227",
+          "extracted_lowest": 227,
+          "before_taxes_fees": "$190",
+          "extracted_before_taxes_fees": 190,
+          "after_taxes_fees": "$227",
+          "extracted_after_taxes_fees": 227
+        },
+        "check_in_time": "2:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:02.628Z"
+      },
+      "amount": "227",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E38": {
+      "kind": "hotel",
+      "name": "Lx SoHo Boutique Hotel",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.lxsohoboutiquehotel.com/",
+      "retrieved": "2026-12-13T23:57:03.437813Z",
+      "details": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "14:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "total_rate": {
+          "display_price": "$213",
+          "extracted_display_price": 213,
+          "lowest": "$239",
+          "extracted_lowest": 239,
+          "before_taxes_fees": "$213",
+          "extracted_before_taxes_fees": 213,
+          "after_taxes_fees": "$239",
+          "extracted_after_taxes_fees": 239
+        },
+        "check_in_time": "2:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:02.628Z"
+      },
+      "amount": "239",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E39": {
+      "kind": "hotel",
+      "name": "Ibis Styles Lisboa Centro Marquês de Pombal",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://all.accor.com/lien_externe.svlt",
+      "retrieved": "2026-12-13T23:57:03.437927Z",
+      "details": {
+        "city": "Lisbon, Portugal",
+        "center": {
+          "latitude": 38.72509,
+          "longitude": -9.1498
+        },
+        "check_in": "2027-03-09",
+        "check_out": "2027-03-12",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "14:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 38.727995,
+          "longitude": -9.148818
+        },
+        "total_rate": {
+          "display_price": "$234",
+          "extracted_display_price": 234,
+          "lowest": "$261",
+          "extracted_lowest": 261,
+          "before_taxes_fees": "$234",
+          "extracted_before_taxes_fees": 234,
+          "after_taxes_fees": "$261",
+          "extracted_after_taxes_fees": 261
+        },
+        "check_in_time": "2:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:02.628Z"
+      },
+      "amount": "261",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E40": {
+      "kind": "place",
+      "name": "Calouste Gulbenkian Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Calouste+Gulbenkian+Museum&query_place_id=ChIJNTZ10A0zGQ0ROwhyCh2mkwg",
+      "retrieved": "2026-12-13T23:57:03.460920Z",
+      "details": {
+        "address": "Av. de Berna 45A, 1067-001 Lisboa, Portugal",
+        "website": "https://gulbenkian.pt/museu/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "10 AM–6 PM",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–6 PM",
+          "saturday": "10 AM–9 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.737812399999996,
+          "longitude": -9.1535455
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E41": {
+      "kind": "place",
+      "name": "Museum of Contemporary Art – MAC/CCB",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museum+of+Contemporary+Art+%E2%80%93+MAC%2FCCB&query_place_id=ChIJW51RQkPLHg0RudqetTf2TKQ",
+      "retrieved": "2026-12-13T23:57:03.461311Z",
+      "details": {
+        "address": "Praça do Império, 1449-003 Lisboa, Portugal",
+        "website": "http://www.ccb.pt/macccb",
+        "operating_hours": {
+          "sunday": "10 AM–6:30 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6:30 PM",
+          "wednesday": "10 AM–6:30 PM",
+          "thursday": "10 AM–6:30 PM",
+          "friday": "10 AM–6:30 PM",
+          "saturday": "10 AM–6:30 PM"
+        },
+        "type": "Modern art museum",
+        "location": {
+          "latitude": 38.6958741,
+          "longitude": -9.2090914
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E42": {
+      "kind": "place",
+      "name": "MAAT - Museum of Art, Architecture and Technology",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=MAAT+-+Museum+of+Art%2C+Architecture+and+Technology&query_place_id=ChIJkfTl003LHg0RxFtZGUxQE8s",
+      "retrieved": "2026-12-13T23:57:03.462110Z",
+      "details": {
+        "address": "Av. Brasília, 1300-598 Lisboa, Portugal",
+        "website": "https://www.maat.pt/pt",
+        "operating_hours": {
+          "sunday": "10 AM–7 PM",
+          "monday": "10 AM–7 PM",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–7 PM",
+          "thursday": "10 AM–7 PM",
+          "friday": "10 AM–7 PM",
+          "saturday": "10 AM–7 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.6958561,
+          "longitude": -9.193311999999999
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 19,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E43": {
+      "kind": "place",
+      "name": "Fado Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Fado+Museum&query_place_id=ChIJeZYlNnQ0GQ0RU4WDGSc3yDg",
+      "retrieved": "2026-12-13T23:57:03.462738Z",
+      "details": {
+        "address": "Alfama, Largo do Chafariz de Dentro 1, 1100-139 Lisboa, Portugal",
+        "website": "http://www.museudofado.pt/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6 PM",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–6 PM",
+          "saturday": "10 AM–6 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.7111258,
+          "longitude": -9.127616
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E44": {
+      "kind": "place",
+      "name": "National Coach Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Coach+Museum&query_place_id=ChIJT2UiYkXLHg0RvagnSnJttwE",
+      "retrieved": "2026-12-13T23:57:03.463520Z",
+      "details": {
+        "address": "Av. da Índia 136, 1300-300 Lisboa, Portugal",
+        "website": "http://museudoscoches.gov.pt/pt/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6 PM",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–6 PM",
+          "saturday": "10 AM–6 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.6965545,
+          "longitude": -9.197485
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E45": {
+      "kind": "place",
+      "name": "National Museum of Ancient Art",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Ancient+Art&query_place_id=ChIJGXuOYpk0GQ0RJCutP__xMsk",
+      "retrieved": "2026-12-13T23:57:03.464159Z",
+      "details": {
+        "address": "R. das Janelas Verdes, 1249-017 Lisboa, Portugal",
+        "website": "https://mnaa.pt/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6 PM",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–6 PM",
+          "saturday": "10 AM–6 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.7048412,
+          "longitude": -9.1614643
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E46": {
+      "kind": "place",
+      "name": "Medeiros e Almeida",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Medeiros+e+Almeida&query_place_id=ChIJidRNx3kzGQ0Rr6VxE4EqhMY",
+      "retrieved": "2026-12-13T23:57:03.464866Z",
+      "details": {
+        "address": "R. Mouzinho da Silveira 4, 1250-194 Lisboa, Portugal",
+        "website": "http://www.museumedeirosealmeida.pt/",
+        "operating_hours": {
+          "sunday": "Closed",
+          "monday": "10 AM–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.7215679,
+          "longitude": -9.1490289
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E47": {
+      "kind": "place",
+      "name": "Museum of the Orient",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museum+of+the+Orient&query_place_id=ChIJEZ47qKM0GQ0RKDX2uFZS2BM",
+      "retrieved": "2026-12-13T23:57:03.465507Z",
+      "details": {
+        "address": "Doca de Alcantara, Norte, Av. Brasília, 1350-352 Lisboa, Portugal",
+        "website": "https://www.foriente.pt/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6 PM",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–8 PM",
+          "saturday": "10 AM–6 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 38.7028828,
+          "longitude": -9.1705943
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E48": {
+      "kind": "place",
+      "name": "Puppet Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Puppet+Museum&query_place_id=ChIJla7fT4M0GQ0RjtIMqs69DfE",
+      "retrieved": "2026-12-13T23:57:03.466069Z",
+      "details": {
+        "address": "Rua da Esperança 146, 1200-660 Lisboa, Portugal",
+        "website": "https://www.museudamarioneta.pt/",
+        "operating_hours": {
+          "sunday": "10 AM–6 PM",
+          "monday": "Closed",
+          "tuesday": "10 AM–6 PM",
+          "wednesday": "10 AM–6 PM",
+          "thursday": "10 AM–6 PM",
+          "friday": "10 AM–6 PM",
+          "saturday": "10 AM–6 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.707972,
+          "longitude": -9.155776
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E49": {
+      "kind": "place",
+      "name": "Museu de Marinha",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museu+de+Marinha&query_place_id=ChIJublmJ0PLHg0RM4CZ-KMulGA",
+      "retrieved": "2026-12-13T23:57:03.467056Z",
+      "details": {
+        "address": "Praça do Império, Santa Maria de Belém, 1400-206 Lisboa, Portugal",
+        "website": "https://ccm.marinha.pt/pt/museu",
+        "operating_hours": {
+          "sunday": "10 AM–5 PM",
+          "monday": "1–5 PM",
+          "tuesday": "10 AM–5 PM",
+          "wednesday": "10 AM–5 PM",
+          "thursday": "10 AM–5 PM",
+          "friday": "10 AM–5 PM",
+          "saturday": "10 AM–5 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 38.6969438,
+          "longitude": -9.2091554
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 17,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 17,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:05 UTC",
+        "timeZone": {
+          "id": "Europe/Lisbon"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E50": {
+      "kind": "hotel",
+      "name": "LATROUPE Prado Hostel Madrid",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.latroupe.com/en/latroupe-prado/hostel/",
+      "retrieved": "2026-12-13T23:57:05.237362Z",
+      "details": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "14:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 40.4068476,
+          "longitude": -3.6930662999999995
+        },
+        "total_rate": {
+          "display_price": "$92",
+          "extracted_display_price": 92,
+          "lowest": "$101",
+          "extracted_lowest": 101,
+          "before_taxes_fees": "$92",
+          "extracted_before_taxes_fees": 92,
+          "after_taxes_fees": "$101",
+          "extracted_after_taxes_fees": 101
+        },
+        "check_in_time": "2:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:57:04.401Z"
+      },
+      "amount": "101",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E51": {
+      "kind": "hotel",
+      "name": "The Loft House Madrid",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.theloft.house/es/madrid",
+      "retrieved": "2026-12-13T23:57:05.236388Z",
+      "details": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "total_rate": {
+          "display_price": "$95",
+          "extracted_display_price": 95,
+          "lowest": "$105",
+          "extracted_lowest": 105,
+          "before_taxes_fees": "$95",
+          "extracted_before_taxes_fees": 95,
+          "after_taxes_fees": "$105",
+          "extracted_after_taxes_fees": 105
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:57:04.401Z"
+      },
+      "amount": "105",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E52": {
+      "kind": "hotel",
+      "name": "The Hat Madrid",
+      "provider": "Google Hotels via SerpApi",
+      "source": "http://www.thehatmadrid.com/",
+      "retrieved": "2026-12-13T23:57:05.235900Z",
+      "details": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "12:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 40.41431,
+          "longitude": -3.70707
+        },
+        "total_rate": {
+          "display_price": "$127",
+          "extracted_display_price": 127,
+          "lowest": "$127",
+          "extracted_lowest": 127,
+          "before_taxes_fees": "$127",
+          "extracted_before_taxes_fees": 127,
+          "after_taxes_fees": "$127",
+          "extracted_after_taxes_fees": 127
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "12:00 PM",
+        "created_at": "2026-12-13T23:57:04.401Z"
+      },
+      "amount": "127",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E53": {
+      "kind": "hotel",
+      "name": "TOC Hostel Madrid",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://www.google.com/travel/search",
+      "retrieved": "2026-12-13T23:57:05.236788Z",
+      "details": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 40.4172139,
+          "longitude": -3.7058719
+        },
+        "total_rate": {
+          "display_price": "$119",
+          "extracted_display_price": 119,
+          "lowest": "$131",
+          "extracted_lowest": 131,
+          "before_taxes_fees": "$119",
+          "extracted_before_taxes_fees": 119,
+          "after_taxes_fees": "$131",
+          "extracted_after_taxes_fees": 131
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:57:04.401Z"
+      },
+      "amount": "131",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E54": {
+      "kind": "hotel",
+      "name": "LooP Alcalá Only Adults",
+      "provider": "Google Hotels via SerpApi",
+      "source": "https://hotels.cloudbeds.com/es/reservation/6afh57",
+      "retrieved": "2026-12-13T23:57:05.235739Z",
+      "details": {
+        "city": "Madrid, Spain",
+        "center": {
+          "latitude": 40.4165,
+          "longitude": -3.70256
+        },
+        "check_in": "2027-03-12",
+        "check_out": "2027-03-15",
+        "adults": 1,
+        "rooms": 1,
+        "check_in_information": {
+          "check_in_after_time": "15:00:00",
+          "check_out_before_time": "11:00:00"
+        },
+        "taxes_included": true,
+        "gps_coordinates": {
+          "latitude": 40.438010999999996,
+          "longitude": -3.6320678
+        },
+        "total_rate": {
+          "display_price": "$196",
+          "extracted_display_price": 196,
+          "lowest": "$196",
+          "extracted_lowest": 196,
+          "before_taxes_fees": "$196",
+          "extracted_before_taxes_fees": 196,
+          "after_taxes_fees": "$196",
+          "extracted_after_taxes_fees": 196
+        },
+        "check_in_time": "3:00 PM",
+        "check_out_time": "11:00 AM",
+        "created_at": "2026-12-13T23:57:04.401Z"
+      },
+      "amount": "196",
+      "currency": "USD",
+      "basis": "party total",
+      "price_status": "published",
+      "availability": "Availability and final price require confirmation with the seller"
+    },
+    "E55": {
+      "kind": "place",
+      "name": "Museo Nacional del Prado",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museo+Nacional+del+Prado&query_place_id=ChIJ7aLYZp0oQg0RWoitk33wlBA",
+      "retrieved": "2026-12-13T23:57:05.261385Z",
+      "details": {
+        "address": "Retiro, 28014 Madrid, Spain",
+        "website": "https://www.museodelprado.es/",
+        "operating_hours": {
+          "monday": "10 AM–8 PM",
+          "tuesday": "10 AM–8 PM",
+          "wednesday": "10 AM–8 PM",
+          "thursday": "10 AM–8 PM",
+          "friday": "10 AM–8 PM",
+          "saturday": "10 AM–8 PM",
+          "sunday": "10 AM–7 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 40.413781799999995,
+          "longitude": -3.6921271
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E56": {
+      "kind": "place",
+      "name": "Thyssen-Bornemisza National Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Thyssen-Bornemisza+National+Museum&query_place_id=ChIJv-yiGoMoQg0Rj1LLgnhKk1o",
+      "retrieved": "2026-12-13T23:57:05.261862Z",
+      "details": {
+        "address": "P.º del Prado, 8, Centro, 28014 Madrid, Spain",
+        "website": "https://www.museothyssen.org/",
+        "operating_hours": {
+          "monday": "12–4 PM",
+          "tuesday": "10 AM–7 PM",
+          "wednesday": "10 AM–7 PM",
+          "thursday": "10 AM–7 PM",
+          "friday": "10 AM–7 PM",
+          "saturday": "10 AM–11 PM",
+          "sunday": "10 AM–7 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 40.416040599999995,
+          "longitude": -3.6949254
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 23,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E57": {
+      "kind": "place",
+      "name": "Museo Nacional Centro de Arte Reina Sofía",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museo+Nacional+Centro+de+Arte+Reina+Sof%C3%ADa&query_place_id=ChIJvQc62ygmQg0Rcb-6WdEUmDA",
+      "retrieved": "2026-12-13T23:57:05.262301Z",
+      "details": {
+        "address": "C. de Sta. Isabel, 52, Centro, 28012 Madrid, Spain",
+        "website": "https://www.museoreinasofia.es/",
+        "operating_hours": {
+          "monday": "10 AM–9 PM",
+          "tuesday": "Closed",
+          "wednesday": "10 AM–9 PM",
+          "thursday": "10 AM–9 PM",
+          "friday": "10 AM–9 PM",
+          "saturday": "10 AM–9 PM",
+          "sunday": "10 AM–2:30 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 40.4079123,
+          "longitude": -3.6945569
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 14,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 21,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 21,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E58": {
+      "kind": "place",
+      "name": "Sorolla Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Sorolla+Museum&query_place_id=ChIJiymaZO0oQg0RIuMgSth17No",
+      "retrieved": "2026-12-13T23:57:05.262696Z",
+      "details": {
+        "address": "Calle de Zurbano, 68, Chamberí, 28010 Madrid, Spain",
+        "website": "http://www.culturaydeporte.gob.es/msorolla/inicio.html",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "9:30 AM–8 PM",
+          "wednesday": "9:30 AM–8 PM",
+          "thursday": "9:30 AM–8 PM",
+          "friday": "9:30 AM–8 PM",
+          "saturday": "9:30 AM–8 PM",
+          "sunday": "10 AM–3 PM"
+        },
+        "type": "Art museum",
+        "location": {
+          "latitude": 40.4353134,
+          "longitude": -3.6923974
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E59": {
+      "kind": "place",
+      "name": "Cerralbo Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Cerralbo+Museum&query_place_id=ChIJwzjYwG8oQg0RqHNjv78udl0",
+      "retrieved": "2026-12-13T23:57:05.263073Z",
+      "details": {
+        "address": "C. de Ventura Rodríguez, 17, Moncloa - Aravaca, 28008 Madrid, Spain",
+        "website": "https://www.cultura.gob.es/mcerralbo/home.html",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "9:30 AM–2 PM",
+          "wednesday": "9:30 AM–2 PM",
+          "thursday": "9:30 AM–2 PM, 5–7 PM",
+          "friday": "9:30 AM–2 PM",
+          "saturday": "9:30 AM–2 PM",
+          "sunday": "10 AM–2 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 40.4237732,
+          "longitude": -3.7145417
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 14,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 14,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E60": {
+      "kind": "place",
+      "name": "CaixaForum Madrid",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=CaixaForum+Madrid&query_place_id=ChIJmUm3eSgmQg0R6kTeCcnVsjQ",
+      "retrieved": "2026-12-13T23:57:05.263417Z",
+      "details": {
+        "address": "P.º del Prado, 36, Centro, 28014 Madrid, Spain",
+        "website": "https://caixaforum.es/es/madrid/home",
+        "operating_hours": {
+          "monday": "10 AM–8 PM",
+          "tuesday": "10 AM–8 PM",
+          "wednesday": "10 AM–8 PM",
+          "thursday": "10 AM–8 PM",
+          "friday": "10 AM–8 PM",
+          "saturday": "10 AM–8 PM",
+          "sunday": "10 AM–8 PM"
+        },
+        "type": "Cultural center",
+        "location": {
+          "latitude": 40.411111999999996,
+          "longitude": -3.693571
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 1,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 1,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E61": {
+      "kind": "place",
+      "name": "Museo del Romanticismo",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Museo+del+Romanticismo&query_place_id=ChIJdbewIIkoQg0RZS3cT1ZMzSc",
+      "retrieved": "2026-12-13T23:57:05.263706Z",
+      "details": {
+        "address": "C. de San Mateo, 13, Centro, 28004 Madrid, Spain",
+        "website": "http://www.museoromanticismo.es/",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "9:30 AM–6:30 PM",
+          "wednesday": "9:30 AM–6:30 PM",
+          "thursday": "9:30 AM–6:30 PM",
+          "friday": "9:30 AM–6:30 PM",
+          "saturday": "9:30 AM–6:30 PM",
+          "sunday": "10 AM–3 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 40.4258946,
+          "longitude": -3.6987642999999997
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 18,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 18,
+                "minute": 30
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E62": {
+      "kind": "place",
+      "name": "National Museum of Archaeology",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Archaeology&query_place_id=ChIJySfBCJooQg0Ry8Qhx3Mk3zs",
+      "retrieved": "2026-12-13T23:57:05.263965Z",
+      "details": {
+        "address": "C. de Serrano, 13, Salamanca, 28001 Madrid, Spain",
+        "website": "http://man.es/",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "9:30 AM–8 PM",
+          "wednesday": "9:30 AM–8 PM",
+          "thursday": "9:30 AM–8 PM",
+          "friday": "9:30 AM–8 PM",
+          "saturday": "9:30 AM–8 PM",
+          "sunday": "9:30 AM–3 PM"
+        },
+        "type": "Archaeological museum",
+        "location": {
+          "latitude": 40.4233265,
+          "longitude": -3.6888235
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 20,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 20,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E63": {
+      "kind": "place",
+      "name": "Lázaro Galdiano Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=L%C3%A1zaro+Galdiano+Museum&query_place_id=ChIJtR1HpesoQg0RqUnZcYUk7q4",
+      "retrieved": "2026-12-13T23:57:05.264374Z",
+      "details": {
+        "address": "C. de Serrano, 122, Salamanca, 28006 Madrid, Spain",
+        "website": "http://www.museolazarogaldiano.es/",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "9:30 AM–3 PM, 4:30–7:30 PM",
+          "wednesday": "9:30 AM–3 PM, 4:30–7:30 PM",
+          "thursday": "9:30 AM–3 PM, 4:30–7:30 PM",
+          "friday": "9:30 AM–3 PM, 4:30–7:30 PM",
+          "saturday": "9:30 AM–3 PM",
+          "sunday": "9:30 AM–3 PM"
+        },
+        "type": "Museum",
+        "location": {
+          "latitude": 40.4369187,
+          "longitude": -3.6857512
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 0,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 4,
+                "minute": 30
+              },
+              "close": {
+                "day": 2,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 4,
+                "minute": 30
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 4,
+                "minute": 30
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 15,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 4,
+                "minute": 30
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 30
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 9,
+                "minute": 30
+              },
+              "close": {
+                "day": 6,
+                "hour": 15,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E64": {
+      "kind": "place",
+      "name": "Naval Museum",
+      "provider": "Google Maps via SerpApi",
+      "source": "https://www.google.com/maps/search/?api=1&query=Naval+Museum&query_place_id=ChIJTfzMspwoQg0RNgubC1KTTB0",
+      "retrieved": "2026-12-13T23:57:05.264687Z",
+      "details": {
+        "address": "P.º del Prado, 3, Retiro, 28014 Madrid, Spain",
+        "website": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaorgano/prefLang-es/01cienciamuseo",
+        "operating_hours": {
+          "monday": "Closed",
+          "tuesday": "10 AM–7 PM",
+          "wednesday": "10 AM–7 PM",
+          "thursday": "10 AM–7 PM",
+          "friday": "10 AM–7 PM",
+          "saturday": "10 AM–7 PM",
+          "sunday": "10 AM–7 PM"
+        },
+        "type": "Maritime museum",
+        "location": {
+          "latitude": 40.4177611,
+          "longitude": -3.6927336
+        },
+        "regularOpeningHours": {
+          "periods": [
+            {
+              "open": {
+                "day": 0,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 0,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 2,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 2,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 3,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 3,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 4,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 4,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 5,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 5,
+                "hour": 19,
+                "minute": 0
+              }
+            },
+            {
+              "open": {
+                "day": 6,
+                "hour": 10,
+                "minute": 0
+              },
+              "close": {
+                "day": 6,
+                "hour": 19,
+                "minute": 0
+              }
+            }
+          ]
+        },
+        "search_created_at": "2026-12-13 23:55:09 UTC",
+        "timeZone": {
+          "id": "Europe/Madrid"
+        }
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E65": {
+      "kind": "route",
+      "name": "City center → departure airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-0.12574,51.50853;0.235,51.885",
+      "retrieved": "2026-12-13T23:57:05.590104Z",
+      "details": {
+        "origin": {
+          "latitude": 51.50853,
+          "longitude": -0.12574
+        },
+        "destination": {
+          "latitude": 51.885,
+          "longitude": 0.235
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 4749.9,
+        "meters": 62655.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E66": {
+      "kind": "route",
+      "name": "Arrival airport → home city center",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/0.235,51.885;-0.12574,51.50853",
+      "retrieved": "2026-12-13T23:57:05.699914Z",
+      "details": {
+        "origin": {
+          "latitude": 51.885,
+          "longitude": 0.235
+        },
+        "destination": {
+          "latitude": 51.50853,
+          "longitude": -0.12574
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 4760.1,
+        "meters": 63916.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E67": {
+      "kind": "route",
+      "name": "Lisbon airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.13592,38.7813;-9.1347528,38.7269408",
+      "retrieved": "2026-12-13T23:57:05.810919Z",
+      "details": {
+        "origin": {
+          "latitude": 38.7813,
+          "longitude": -9.13592
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1005.8,
+        "meters": 12213.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E68": {
+      "kind": "route",
+      "name": "Lisbon hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.1347528,38.7269408;-9.13592,38.7813",
+      "retrieved": "2026-12-13T23:57:05.916482Z",
+      "details": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.7813,
+          "longitude": -9.13592
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 772.9,
+        "meters": 7260.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E69": {
+      "kind": "route",
+      "name": "Hotel → Museum of Contemporary Art – MAC/CCB",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.1347528,38.7269408;-9.2090914,38.6958741",
+      "retrieved": "2026-12-13T23:57:06.066602Z",
+      "details": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.6958741,
+          "longitude": -9.2090914
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 711.1,
+        "meters": 8867.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E70": {
+      "kind": "route",
+      "name": "Museum of Contemporary Art – MAC/CCB → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.2090914,38.6958741;-9.1347528,38.7269408",
+      "retrieved": "2026-12-13T23:57:06.174078Z",
+      "details": {
+        "origin": {
+          "latitude": 38.6958741,
+          "longitude": -9.2090914
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 668.1,
+        "meters": 8544.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E71": {
+      "kind": "route",
+      "name": "Hotel → Calouste Gulbenkian Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.1347528,38.7269408;-9.1535455,38.737812399999996",
+      "retrieved": "2026-12-13T23:57:06.283119Z",
+      "details": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.737812399999996,
+          "longitude": -9.1535455
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 380.1,
+        "meters": 3724.8
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E72": {
+      "kind": "route",
+      "name": "Calouste Gulbenkian Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.1535455,38.737812399999996;-9.1347528,38.7269408",
+      "retrieved": "2026-12-13T23:57:06.477915Z",
+      "details": {
+        "origin": {
+          "latitude": 38.737812399999996,
+          "longitude": -9.1535455
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 408,
+        "meters": 3454.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E73": {
+      "kind": "route",
+      "name": "Hotel → MAAT - Museum of Art, Architecture and Technology",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.1347528,38.7269408;-9.193311999999999,38.6958561",
+      "retrieved": "2026-12-13T23:57:06.585079Z",
+      "details": {
+        "origin": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "destination": {
+          "latitude": 38.6958561,
+          "longitude": -9.193311999999999
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 592.1,
+        "meters": 7357.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E74": {
+      "kind": "route",
+      "name": "MAAT - Museum of Art, Architecture and Technology → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-9.193311999999999,38.6958561;-9.1347528,38.7269408",
+      "retrieved": "2026-12-13T23:57:06.689808Z",
+      "details": {
+        "origin": {
+          "latitude": 38.6958561,
+          "longitude": -9.193311999999999
+        },
+        "destination": {
+          "latitude": 38.7269408,
+          "longitude": -9.1347528
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 547.1,
+        "meters": 6975.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E75": {
+      "kind": "route",
+      "name": "Madrid airport → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.56676,40.4936;-3.7005002000000005,40.410109",
+      "retrieved": "2026-12-13T23:57:06.796635Z",
+      "details": {
+        "origin": {
+          "latitude": 40.4936,
+          "longitude": -3.56676
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1545.2,
+        "meters": 23295.7
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E76": {
+      "kind": "route",
+      "name": "Madrid hotel → airport",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.7005002000000005,40.410109;-3.56676,40.4936",
+      "retrieved": "2026-12-13T23:57:06.902485Z",
+      "details": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.4936,
+          "longitude": -3.56676
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 1616.2,
+        "meters": 24461.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E77": {
+      "kind": "route",
+      "name": "Hotel → Museo Nacional del Prado",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.7005002000000005,40.410109;-3.6921271,40.413781799999995",
+      "retrieved": "2026-12-13T23:57:07.006837Z",
+      "details": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.413781799999995,
+          "longitude": -3.6921271
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 402.3,
+        "meters": 2600.3
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E78": {
+      "kind": "route",
+      "name": "Museo Nacional del Prado → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.6921271,40.413781799999995;-3.7005002000000005,40.410109",
+      "retrieved": "2026-12-13T23:57:07.111274Z",
+      "details": {
+        "origin": {
+          "latitude": 40.413781799999995,
+          "longitude": -3.6921271
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 452.8,
+        "meters": 3012.5
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E79": {
+      "kind": "route",
+      "name": "Hotel → Thyssen-Bornemisza National Museum",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.7005002000000005,40.410109;-3.6949254,40.416040599999995",
+      "retrieved": "2026-12-13T23:57:07.217865Z",
+      "details": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.416040599999995,
+          "longitude": -3.6949254
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 409.6,
+        "meters": 2861.9
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E80": {
+      "kind": "route",
+      "name": "Thyssen-Bornemisza National Museum → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.6949254,40.416040599999995;-3.7005002000000005,40.410109",
+      "retrieved": "2026-12-13T23:57:07.322542Z",
+      "details": {
+        "origin": {
+          "latitude": 40.416040599999995,
+          "longitude": -3.6949254
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 370.9,
+        "meters": 2312.1
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E81": {
+      "kind": "route",
+      "name": "Hotel → Museo Nacional Centro de Arte Reina Sofía",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.7005002000000005,40.410109;-3.6945569,40.4079123",
+      "retrieved": "2026-12-13T23:57:07.432593Z",
+      "details": {
+        "origin": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "destination": {
+          "latitude": 40.4079123,
+          "longitude": -3.6945569
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 238.6,
+        "meters": 1279.2
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    },
+    "E82": {
+      "kind": "route",
+      "name": "Museo Nacional Centro de Arte Reina Sofía → hotel",
+      "provider": "OSRM / OpenStreetMap",
+      "source": "https://router.project-osrm.org/route/v1/driving/-3.6945569,40.4079123;-3.7005002000000005,40.410109",
+      "retrieved": "2026-12-13T23:57:07.539677Z",
+      "details": {
+        "origin": {
+          "latitude": 40.4079123,
+          "longitude": -3.6945569
+        },
+        "destination": {
+          "latitude": 40.410109,
+          "longitude": -3.7005002000000005
+        },
+        "mode": "DRIVE",
+        "departure": null,
+        "seconds": 247.6,
+        "meters": 1247.4
+      },
+      "amount": null,
+      "currency": null,
+      "basis": "unknown",
+      "price_status": "unavailable",
+      "availability": "unverified"
+    }
+  },
+  "request": "Plan one adult's trip from London to Lisbon and Madrid. Three separate flights: STN to LIS departing 2027-03-09, LIS to MAD on 2027-03-12, MAD to STN returning 2027-03-15. Budget USD 3000. Include hotels, car transfers from and to each airport, city center airport access, daily museum sightseeing where time permits. Research intercity options. My planning allowances are USD 65 per person per day for food, USD 55 per ride, USD 40 per visit and USD 150 for contingency.",
+  "ui": "Streamlit AppTest → FastAPI /plan/stream",
+  "elapsed_seconds": 18.4,
+  "credentials": [
+    "GROQ_API_KEY",
+    "SERPAPI_API_KEY"
+  ],
+  "metrics": [
+    "USD 489.00",
+    "USD 2324.00",
+    "USD 3000"
+  ],
+  "recorded_at": "2026-12-13T23:57:08.908968+00:00"
+}

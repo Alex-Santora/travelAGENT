@@ -17,7 +17,7 @@ def clock(value):
     return datetime.strptime(text, "%I:%M%p" if ":" in text else "%I%p").time()
 
 
-def audit(report):
+def audit(report, model="openai/gpt-oss-20b"):
     assert "trip" in report, report.get("error", "No trip returned")
     trip = report["trip"]
     data = report["evidence"]
@@ -31,7 +31,9 @@ def audit(report):
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", report["request"])
     assert dates[0] == trip["start"] and dates[-1] == trip["end"]
     assert report["metrics"][0] == "USD " + choice["known_total"]
-    assert report["model"] == "openai/gpt-oss-20b" and report["api_mode"] == "chat"
+    assert report["model"] == model and report["api_mode"] == "chat"
+    if report["provider"] == "openai":
+        assert report["response_model"] == model
     assert set(report["credentials"]) == {"GROQ_API_KEY", "SERPAPI_API_KEY"}
     assert any(e["tool"] == "search_web" and e.get("count") for e in report["trace"])
     assert all(

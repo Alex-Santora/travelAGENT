@@ -26,8 +26,6 @@ def audit_budget(choice, trip, prompt, evidence):
         "known_total"
     ]:
         choice["issues"].append("Ledger failed independent recalculation")
-    if not ledger:
-        return
     days = (
         date.fromisoformat(trip["end"]) - date.fromisoformat(trip["start"])
     ).days + 1
@@ -43,10 +41,15 @@ def audit_budget(choice, trip, prompt, evidence):
         ("per visit", sum(i["kind"] == "place" for i in unpriced) * trip["adults"]),
         ("for contingency", 1),
     ]:
-        match = re.search(
-            rf"\b{currency}\s+(\d+(?:\.\d{{1,2}})?)\s+{label}\b", prompt, re.IGNORECASE
+        matches = list(
+            re.finditer(
+                rf"\b{currency}\s+(\d+(?:\.\d{{1,2}})?)\s+{label}\b",
+                prompt,
+                re.IGNORECASE,
+            )
         )
-        if match and units:
+        if matches and units:
+            match = matches[-1]
             amount = Decimal(match[1]) * units
             reserves.append(
                 {
@@ -59,7 +62,12 @@ def audit_budget(choice, trip, prompt, evidence):
     if reserves:
         planned = total + sum(Decimal(r["amount"]) for r in reserves)
         choice.update(reserves=reserves, planning_subtotal=f"{planned:.2f}")
-        if trip["budget"] is not None and planned > Decimal(trip["budget"]):
+        if (
+            trip["budget"] is not None
+            and planned > Decimal(trip["budget"])
+            and "Priced items plus requested reserves exceed budget"
+            not in choice["issues"]
+        ):
             choice["issues"].append(
                 "Priced items plus requested reserves exceed budget"
             )

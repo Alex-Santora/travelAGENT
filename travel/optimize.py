@@ -1,11 +1,12 @@
 import itertools
 import re
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 
 from .fares import current_fare, model_fare_claim
 from .geography import distance_km
+from .request import explicit_flight_legs
 from .schedule import airport_buffer, checked_times
 
 
@@ -34,50 +35,108 @@ def sourced_web_visit(row, slot):
     )
 
 
+def city_label(value):
+    return re.sub(r"\s+d\.?c\.?$", "", value.casefold().split(",")[0].strip())
+
+
+def matches_flight_route(term, events, evidence, trip):
+    prefix = re.match(r"(?:round[ -]trip(?: flights?)?|flights?)(?:\s+|$)", term)
+    if not prefix:
+        return None
+    requested = term[prefix.end() :]
+    requested, returns = re.subn(r"\s+and (?:return(?: flight)?|back)$", "", requested)
+    round_trip = prefix[0].startswith("round") or bool(returns)
+    between = re.fullmatch(r"between (.+) and (.+)", requested)
+    pair = between or re.fullmatch(r"(?:from )?(.+) to (.+)", requested)
+    if requested and not pair:
+        return None
+
+    def airport_matches(name, airport):
+        code = re.search(r"\(([a-z]{3})\)$", name)
+        if code:
+            return airport["iata_code"].casefold() == code[1]
+        return airport["iata_code"].casefold() == name or any(
+            row.kind == "location"
+            and city_label(row.name) == city_label(name)
+            and distance_km(row.details, airport) <= 100
+            for row in evidence.values()
+        )
+
+    flown = []
+    for event in events:
+        if event["kind"] == "flight":
+            segments = evidence[event["evidence"]].details["slices"][
+                event["slice_index"]
+            ]["segments"]
+            flown.append((segments[0]["origin"], segments[-1]["destination"]))
+    if not pair:
+        return len(flown) == len(trip.destinations) + 1 and (
+            not round_trip or flown[0][0]["iata_code"] == flown[-1][1]["iata_code"]
+        )
+    source, destination = pair.groups()
+    outbound = any(
+        airport_matches(source, a) and airport_matches(destination, b) for a, b in flown
+    )
+    inbound = any(
+        airport_matches(destination, a) and airport_matches(source, b) for a, b in flown
+    )
+    return (
+        outbound and inbound if round_trip else outbound or (bool(between) and inbound)
+    )
+
+
 def matches_requirement(term, events, evidence, trip):
     """Check common transport and sightseeing constraints against actual events."""
+    term = re.sub(r"^(?:include|provide|arrange)\s+(?:an?\s+)?", "", term)
     routes = [evidence[i["evidence"]] for i in events if i["kind"] == "route"]
     visits = [i for i in events if i["kind"] == "place"]
-    match = re.fullmatch(r"flights? (?:from )?([a-z]{3}) to ([a-z]{3})", term)
-    if match:
+    if "flight" in term and (requested_legs := explicit_flight_legs(term)):
+        scheduled = set()
         for event in events:
-            if event["kind"] != "flight":
-                continue
-            leg = evidence[event["evidence"]].details["slices"][event["slice_index"]][
-                "segments"
-            ]
-            if (
-                leg[0]["origin"]["iata_code"].lower(),
-                leg[-1]["destination"]["iata_code"].lower(),
-            ) == match.groups():
-                return True
-        return False
+            if event["kind"] == "flight":
+                segments = evidence[event["evidence"]].details["slices"][
+                    event["slice_index"]
+                ]["segments"]
+                scheduled.add(
+                    (
+                        segments[0]["origin"]["iata_code"],
+                        segments[-1]["destination"]["iata_code"],
+                        date.fromisoformat(event["start"][:10]),
+                    )
+                )
+        return requested_legs <= scheduled
+    if re.fullmatch(r"research intercity (?:options|transport|transportation)", term):
+        return (
+            all(
+                any(
+                    row.kind == "web"
+                    and f"from {a} to {b}".casefold()
+                    in row.details.get("query", "").casefold()
+                    for row in evidence.values()
+                )
+                for a, b in itertools.pairwise(trip.destinations)
+            )
+            and len(trip.destinations) > 1
+        )
+    flight = matches_flight_route(term, events, evidence, trip)
+    if flight is not None:
+        return flight
     if term.startswith("hotel in "):
-        name = term.removeprefix("hotel in ")
+        name = city_label(term.removeprefix("hotel in "))
         return any(
             i["kind"] == "hotel"
-            and evidence[i["evidence"]]
-            .details.get("city", "")
-            .casefold()
-            .split(",")[0]
-            .removesuffix(" d.c.")
-            == name.removesuffix(" d.c.")
+            and city_label(evidence[i["evidence"]].details.get("city", "")) == name
             for i in events
         )
-    if term in {
-        "flight",
-        "flights",
-        "both flights",
-        "round trip flights",
-        "round-trip flights",
-        "outbound and return flights",
-    }:
+    if term in {"both flights", "outbound and return flights"}:
         return sum(i["kind"] == "flight" for i in events) == len(trip.destinations) + 1
     if term in {"hotel", "hotels", "accommodation", "lodging"}:
         return sum(i["kind"] == "hotel" for i in events) == len(trip.destinations)
     if term in {
         "car transfers",
         "car transfer",
+        "car transfers from and to each airport",
+        "car transfers to and from each airport",
         "car",
         "airport transfer",
         "transfers",
